@@ -1,5 +1,3 @@
-<p align="center"><img src="https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/fanart.jpg" alt="MEDIA Studio artwork" width="100%"></p>
-
 <h1 align="center">MEDIA Studio</h1>
 <p align="center"><strong>Pure Black OLED · Cinematic browsing · Kodi 22</strong></p>
 <p align="center">
@@ -8,14 +6,13 @@
 <a href="INSTALLATION.md">Installation guide</a>
 </p>
 
+[![MEDIA Studio — Home preview](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-01.jpg)](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-01.jpg)
+
 **MEDIA Studio** is a native XML skin for Kodi 22 (Piers), designed for OLED televisions, Android TV and remote-control navigation. Enjoy a cinematic interface for your movie and TV library with customizable colors, layouts and playback controls.
 
 > Requires Kodi 22 (Piers), `xbmc.gui 5.18.0`. Kodi 21 and earlier are not supported.
 
 ## See MEDIA Studio in action
-
-### Home — OLED Glass
-[![MEDIA Studio Home](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-01.jpg)](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-01.jpg)
 
 ### Cinematic movie library
 [![Cinematic movie library](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-02.jpg)](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-02.jpg)
