@@ -1,0 +1,19 @@
+MEDIA Studio — Licensing Overview
+
+This project builds a custom Kodi 22 skin (`skin.mediastudio`) based on the
+structural window architecture of Kodi's official default skin Estuary 4.1.0
+(`xbmc/skin.estuary`, `xbmc.gui` 5.18.0).
+
+Applicable upstream & bundled licenses:
+- Skin XML / Python helper derived from Kodi & Estuary: GNU General Public License v2.0 or later (GPL-2.0-or-later)
+  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+- Phosphor Bold / Fill icons (`phosphor-icons/core`): MIT License
+  Bundled at `skin.mediastudio/media/icons/phosphor/LICENSE-MIT.txt`
+- Typography (`Radio Canada Big`, `Plus Jakarta Sans`, `Noto Sans Mono`): SIL Open Font License 1.1 (SIL-OFL-1.1)
+  Bundled in `skin.mediastudio/fonts/`
+- Original MEDIA Studio UI textures & assets: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Full license notices are bundled inside `skin.mediastudio/` (`LICENSE.txt`, `NOTICE.txt`,
+`media/icons/phosphor/LICENSE-MIT.txt`, and `fonts/OFL-*.txt`).
+No CC BY-NC / non-commercial assets from third-party skins are included in this repository.

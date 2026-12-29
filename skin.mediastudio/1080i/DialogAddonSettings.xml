@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol>5</defaultcontrol>
+    <controls>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="cc000000">colors/white.png</texture></control>
+        <control type="group">
+            <left>70</left><top>70</top><width>1780</width><height>940</height>
+            <control type="image"><width>1780</width><height>940</height><texture border="16">ui/glass_modal.png</texture></control>
+
+            <!-- Titolo dialogo (id="2") -->
+            <control type="label" id="2"><left>40</left><top>28</top><width>1400</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor></control>
+            <control type="image"><left>40</left><top>84</top><width>1700</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Categorie SX (id="3") + Livello (id="20") -->
+            <control type="grouplist" id="3">
+                <left>40</left><top>104</top><width>340</width><height>616</height>
+                <orientation>vertical</orientation><itemgap>8</itemgap>
+                <onleft>9000</onleft><onright>5</onright><onup>20</onup><ondown>20</ondown>
+            </control>
+            <control type="button" id="10">
+                <width>340</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx>
+                <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus>
+            </control>
+            <control type="radiobutton" id="20">
+                <left>40</left><top>736</top><width>340</width><height>56</height>
+                <align>left</align><textoffsetx>52</textoffsetx><font>ms_label_md</font>
+                <radioposx>16</radioposx><radioposy>15</radioposy><radiowidth>24</radiowidth><radioheight>24</radioheight>
+                <textureradioonfocus colordiffuse="ms_text_primary">icons/phosphor/sliders.png</textureradioonfocus>
+                <textureradioonnofocus colordiffuse="ms_focus">icons/phosphor/sliders.png</textureradioonnofocus>
+                <textureradioofffocus colordiffuse="ms_text_primary">icons/phosphor/sliders.png</textureradioofffocus>
+                <textureradiooffnofocus colordiffuse="ms_focus">icons/phosphor/sliders.png</textureradiooffnofocus>
+                <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                <onleft>9000</onleft><onright>5</onright><onup>3</onup><ondown>3</ondown>
+                <onclick>SettingsLevelChange</onclick>
+            </control>
+
+            <!-- Controlli centro (id="5") + Scrollbar (60) -->
+            <control type="grouplist" id="5">
+                <left>408</left><top>104</top><width>1060</width><height>692</height>
+                <orientation>vertical</orientation><itemgap>8</itemgap>
+                <pagecontrol>60</pagecontrol>
+                <onleft>3</onleft><onright>60</onright><onup>5</onup><ondown>5</ondown>
+            </control>
+            <control type="scrollbar" id="60">
+                <left>1482</left><top>104</top><width>8</width><height>692</height>
+                <orientation>vertical</orientation><onleft>5</onleft><onright>9000</onright><showonepage>false</showonepage>
+            </control>
+
+            <!-- Template controls 7..15 -->
+            <control type="button" id="7"><height>56</height><font>ms_title_md</font><align>left</align><textoffsetx>20</textoffsetx><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+            <control type="radiobutton" id="8"><height>56</height><font>ms_title_md</font><align>left</align><textoffsetx>20</textoffsetx><radioposx>980</radioposx><radiowidth>54</radiowidth><radioheight>28</radioheight><textureradioonfocus colordiffuse="ms_accent">ui/toggle_on.png</textureradioonfocus><textureradioonnofocus colordiffuse="ms_accent">ui/toggle_on.png</textureradioonnofocus><textureradioofffocus>ui/toggle_off.png</textureradioofffocus><textureradiooffnofocus>ui/toggle_off.png</textureradiooffnofocus><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+            <control type="spincontrolex" id="9"><height>56</height></control>
+            <control type="image" id="11"><height>2</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="edit" id="12"><height>56</height><font>ms_title_md</font><align>left</align><textoffsetx>20</textoffsetx><textcolor>ms_text_primary</textcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+            <control type="sliderex" id="13"><height>56</height><textwidth>620</textwidth><sliderwidth>220</sliderwidth></control>
+            <control type="label" id="14"><height>38</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><textoffsetx>20</textoffsetx></control>
+            <control type="colorbutton" id="15"><height>56</height><font>ms_title_md</font><align>left</align><textoffsetx>20</textoffsetx><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+
+            <!-- Azioni DX (28 OK, 29 Annulla, 30 Predefiniti) -->
+            <control type="grouplist" id="9000">
+                <left>1516</left><top>104</top><width>224</width><height>320</height>
+                <orientation>vertical</orientation><itemgap>12</itemgap>
+                <onleft>5</onleft><onright>3</onright>
+                <control type="button" id="28"><width>224</width><height>54</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+                <control type="button" id="29"><width>224</width><height>54</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+                <control type="button" id="30"><width>224</width><height>54</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+            </control>
+
+            <!-- Descrizione inferiore (id="6") -->
+            <control type="image"><left>40</left><top>816</top><width>1700</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="textbox" id="6"><left>40</left><top>832</top><width>1700</width><height>88</height><font>ms_body_md</font><textcolor>ms_focus</textcolor></control>
+        </control>
+    </controls>
+</window>

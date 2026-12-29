@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.mediastudio" version="1.0.0" name="MEDIA Studio" provider-name="MEDIA Studio">
+    <requires>
+        <import addon="xbmc.gui" version="5.18.0"/>
+    </requires>
+    <extension point="xbmc.gui.skin" debugging="false">
+        <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <platform>all</platform>
+        <license>GPL-2.0-or-later</license>
+        <source>https://github.com/bubiweb75/skin.mediastudio</source>
+        <website>https://github.com/bubiweb75/skin.mediastudio</website>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+            <screenshot>resources/screenshots/screenshot-01.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-02.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-03.jpg</screenshot>
+            <screenshot>resources/screenshots/screenshot-04.jpg</screenshot>
+        </assets>
+        <summary lang="it_IT">MEDIA Studio — Skin OLED cinematografica premium per Kodi 22</summary>
+        <summary lang="en_GB">MEDIA Studio — Premium Pure Black OLED cinematic skin for Kodi 22</summary>
+        <description lang="it_IT">MEDIA Studio è una skin nativa XML per Kodi 22 (Piers) progettata per TV OLED 4K e navigazione D-pad da telecomando: sfondo Pure Black OLED, Theme Engine con 8 palette e colore HEX personalizzato, Home configurabile a 8 righe, caroselli Exact-Fit con indicatori OLED Glass, esperienza Serie TV dedicata, Collection Studio e Player OSD HDR/Dolby Vision-safe con timeline interattiva e capitoli reali.</description>
+        <description lang="en_GB">MEDIA Studio is a native XML skin for Kodi 22 (Piers) crafted for 4K OLED TVs and D-pad remote navigation: Pure Black OLED canvas, Theme Engine with 8 curated palettes and custom HEX accent, 8-row customizable Home, Exact-Fit carousels with OLED Glass chevrons, dedicated TV Shows &amp; Seasons experience, Collection Studio, and HDR/Dolby Vision-safe Player OSD with interactive timeline and real chapters.</description>
+        <news>v1.0.0 (MS-12): First stable release of MEDIA Studio for Kodi 22 (Piers), promoted without UI or functional changes from v1.0.0-RC1 (35/35 cumulative Sony Bravia XR-55A80J OLED 4K verification checks PASS). Features Pure Black OLED &amp; OLED Glass design, Theme Engine (8 palettes + custom HEX + 5 Ambient Glow levels), 8-row customizable Home, Exact-Fit carousels, dedicated TV Shows/Seasons/Episodes views with Spoiler Guard, Collection Studio, Apple TV-style HDR/Dolby Vision-safe Player OSD with interactive D-pad timeline and real chapters, Kodi 22 Weather and Up Next compatibility, complete IT/EN localization, and full kodi-addon-checker compliance.</news>
+    </extension>
+</addon>

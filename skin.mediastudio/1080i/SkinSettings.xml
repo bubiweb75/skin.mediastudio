@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- P1.6: Apple TV Borderless Skin Settings — Theme Engine, 5 Individual Effect Toggles + 3 Profiles, Home Customizer, 9 Curated Kodi 22 Add-on Integrations -->
+    <defaultcontrol always="true">9500</defaultcontrol>
+    <onload>SetProperty(ms_set_cat,aspect,home)</onload>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
+        </control>
+
+        <control type="group">
+            <include>MS_SidebarSlideContent</include>
+            <include>MS_AmbientGlow</include>
+
+            <!-- Header -->
+            <control type="group">
+                <include>MS_SafeAreaHeaderAlign</include><top>30</top><width>1120</width><height>72</height>
+                <control type="label"><width>900</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Impostazioni MEDIA Studio</label></control>
+                <control type="label"><top>44</top><width>1120</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_muted</textcolor><label>v$INFO[System.AddonVersion(skin.mediastudio)] · Palette $VAR[ActiveThemeNameVar] · Profilo $VAR[PerfProfileLabelVar]</label></control>
+            </control>
+            <control type="label">
+                <left>1520</left><top>44</top><width>240</width><height>36</height>
+                <align>right</align><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor>
+                <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
+                <visible>!ControlGroup(9000).HasFocus</visible>
+            </control>
+            <control type="label">
+                <left>1768</left><top>44</top><width>104</width><height>36</height>
+                <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[System.Time(HH:mm)]</label>
+            </control>
+            <control type="image"><left>152</left><top>116</top><width>1720</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Colonna SX borderless (x=152..512) -->
+            <control type="label"><left>166</left><top>136</top><width>320</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>MEDIA STUDIO</label></control>
+
+            <!-- Evidenziazione attiva tema-adattiva quando focus è a destra -->
+            <control type="image"><left>152</left><top>170</top><width>360</width><height>54</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>[String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))] + !Control.HasFocus(9201)</visible></control>
+            <control type="image"><left>152</left><top>230</top><width>360</width><height>54</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects) + !Control.HasFocus(9205)</visible></control>
+            <control type="image"><left>152</left><top>290</top><width>360</width><height>54</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home) + !Control.HasFocus(9202)</visible></control>
+            <control type="image"><left>152</left><top>350</top><width>360</width><height>54</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),library) + !Control.HasFocus(9203)</visible></control>
+            <control type="image"><left>152</left><top>410</top><width>360</width><height>54</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),playback) + !Control.HasFocus(9204)</visible></control>
+            <control type="image"><left>152</left><top>470</top><width>360</width><height>54</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons) + !Control.HasFocus(9207)</visible></control>
+            <control type="image"><left>152</left><top>530</top><width>360</width><height>54</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),advanced) + !Control.HasFocus(9206)</visible></control>
+
+            <control type="grouplist" id="9500">
+                <left>152</left><top>170</top><width>360</width><height>460</height>
+                <orientation>vertical</orientation><itemgap>6</itemgap>
+                <onright>700</onright><include>MS_OnLeftSidebar</include><ondown>712</ondown>
+                <control type="button" id="9201"><width>360</width><height>54</height><align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font><label>Aspetto &amp; Temi</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_set_cat,aspect,home)</onfocus><onclick>SetProperty(ms_set_cat,aspect,home)</onclick><onclick>SetFocus(700)</onclick></control>
+                <control type="button" id="9205"><width>360</width><height>54</height><align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font><label>Effetti &amp; Prestazioni</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_set_cat,effects,home)</onfocus><onclick>SetProperty(ms_set_cat,effects,home)</onclick><onclick>SetFocus(700)</onclick></control>
+                <control type="button" id="9202"><width>360</width><height>54</height><align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font><label>Home &amp; Widget</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_set_cat,home,home)</onfocus><onclick>SetProperty(ms_set_cat,home,home)</onclick><onclick>SetFocus(700)</onclick></control>
+                <control type="button" id="9203"><width>360</width><height>54</height><align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font><label>Libreria &amp; Serie TV</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_set_cat,library,home)</onfocus><onclick>SetProperty(ms_set_cat,library,home)</onclick><onclick>SetFocus(700)</onclick></control>
+                <control type="button" id="9204"><width>360</width><height>54</height><align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font><label>Riproduzione &amp; OSD</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_set_cat,playback,home)</onfocus><onclick>SetProperty(ms_set_cat,playback,home)</onclick><onclick>SetFocus(700)</onclick></control>
+                <control type="button" id="9207"><width>360</width><height>54</height><align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font><label>Add-on &amp; Integrazioni</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_set_cat,addons,home)</onfocus><onclick>SetProperty(ms_set_cat,addons,home)</onclick><onclick>SetFocus(700)</onclick></control>
+                <control type="button" id="9206"><width>360</width><height>54</height><align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font><label>Avanzate</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_set_cat,advanced,home)</onfocus><onclick>SetProperty(ms_set_cat,advanced,home)</onclick><onclick>SetFocus(700)</onclick></control>
+            </control>
+
+            <!-- Icone Phosphor categorie -->
+            <control type="image"><left>168</left><top>184</top><width>26</width><height>26</height><texture colordiffuse="ms_focus">icons/phosphor/palette.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible></control>
+            <control type="image"><left>168</left><top>184</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/palette.png</texture><visible>!String.IsEqual(Window(Home).Property(ms_set_cat),aspect) + !String.IsEmpty(Window(Home).Property(ms_set_cat))</visible></control>
+
+            <control type="image"><left>168</left><top>244</top><width>26</width><height>26</height><texture colordiffuse="ms_focus">icons/phosphor/cpu.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible></control>
+            <control type="image"><left>168</left><top>244</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/cpu.png</texture><visible>!String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible></control>
+
+            <control type="image"><left>168</left><top>304</top><width>26</width><height>26</height><texture colordiffuse="ms_focus">icons/phosphor/home_fill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible></control>
+            <control type="image"><left>168</left><top>304</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/home.png</texture><visible>!String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible></control>
+
+            <control type="image"><left>168</left><top>364</top><width>26</width><height>26</height><texture colordiffuse="ms_focus">icons/phosphor/movies_fill.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),library)</visible></control>
+            <control type="image"><left>168</left><top>364</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/movies.png</texture><visible>!String.IsEqual(Window(Home).Property(ms_set_cat),library)</visible></control>
+
+            <control type="image"><left>168</left><top>424</top><width>26</width><height>26</height><texture colordiffuse="ms_focus">icons/phosphor/play.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),playback)</visible></control>
+            <control type="image"><left>168</left><top>424</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/play.png</texture><visible>!String.IsEqual(Window(Home).Property(ms_set_cat),playback)</visible></control>
+
+            <control type="image"><left>168</left><top>484</top><width>26</width><height>26</height><texture colordiffuse="ms_focus">icons/phosphor/puzzle.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible></control>
+            <control type="image"><left>168</left><top>484</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/puzzle.png</texture><visible>!String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible></control>
+
+            <control type="image"><left>168</left><top>544</top><width>26</width><height>26</height><texture colordiffuse="ms_focus">icons/phosphor/options.png</texture><visible>String.IsEqual(Window(Home).Property(ms_set_cat),advanced)</visible></control>
+            <control type="image"><left>168</left><top>544</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/options.png</texture><visible>!String.IsEqual(Window(Home).Property(ms_set_cat),advanced)</visible></control>
+
+            <!-- Impostazioni Sistema Kodi in basso a SX -->
+            <control type="image"><left>152</left><top>900</top><width>360</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="button" id="712">
+                <left>152</left><top>924</top><width>360</width><height>54</height>
+                <align>left</align><textoffsetx>54</textoffsetx><font>ms_btn_md</font>
+                <label>Impostazioni Kodi</label>
+                <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
+                <include>MS_OnLeftSidebar</include><onright>700</onright><onup>9206</onup>
+                <onclick>ActivateWindow(Settings)</onclick>
+            </control>
+            <control type="image"><left>168</left><top>938</top><width>26</width><height>26</height><texture colordiffuse="ddffffff">icons/phosphor/settings.png</texture></control>
+            <control type="image"><left>476</left><top>940</top><width>22</width><height>22</height><texture colordiffuse="ms_text_muted">icons/phosphor/external.png</texture></control>
+
+            <!-- Singolo divisore verticale hairline Apple TV -->
+            <control type="image"><left>544</left><top>136</top><width>1</width><height>896</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Colonna DX borderless (x=588..1872) -->
+            <control type="label"><left>588</left><top>144</top><width>1284</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$VAR[SettingsCatTitleVar]</label></control>
+            <control type="label"><left>588</left><top>190</top><width>1284</width><height>28</height><font>ms_body_md</font><textcolor>ms_text_muted</textcolor><label>$VAR[SettingsCatSubtitleVar]</label></control>
+            <control type="image"><left>588</left><top>232</top><width>1284</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <control type="grouplist" id="700">
+                <left>588</left><top>252</top><width>1284</width><height>620</height>
+                <orientation>vertical</orientation><itemgap>6</itemgap>
+                <scrolltime tween="cubic" easing="out">200</scrolltime>
+                <onleft>9500</onleft>
+
+                <!-- ===================== ASPETTO & THEME ENGINE ===================== -->
+                <control type="button" id="7001">
+                    <visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible>
+                    <width>1284</width><height>64</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_btn_md</font><label>Apri Theme Engine</label><label2>$VAR[ActiveThemeNameVar] · Glow $VAR[ActiveGlowIntensityVar]</label2>
+                    <textcolor>ms_text_primary</textcolor><focusedcolor>ms_cta_fg</focusedcolor>
+                    <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus border="10">ui/row_idle_subtle.png</texturenofocus>
+                    <onclick>ActivateWindow(1116)</onclick>
+                </control>
+                <control type="button" id="7005">
+                    <visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible>
+                    <width>1284</width><height>56</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_btn_md</font><label>Modalità ClearLogo</label><label2>$VAR[ClearLogoModeLabelVar]</label2>
+                    <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
+                    <onclick>RunScript(special://skin/scripts/ms_actions.py,action=cycle_clearlogo)</onclick>
+                </control>
+                <control type="button" id="7004"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Colore personalizzato HEX (#RRGGBB)…</label><label2>$VAR[ActiveThemeNameVar]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_theme,theme=custom)</onclick></control>
+                <control type="radiobutton" id="701"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible><width>1284</width><height>58</height><radioposx>1204</radioposx><label>Sfondo Soft Dark (#0A0C12)</label><selected>Skin.HasSetting(ms_soft_dark)</selected><onclick>Skin.ToggleSetting(ms_soft_dark)</onclick></control>
+                <control type="radiobutton" id="702"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible><width>1284</width><height>58</height><radioposx>1204</radioposx><label>Accento dinamico da artwork</label><selected>Skin.HasSetting(ms_dynamic_artwork_accent)</selected><onclick>Skin.ToggleSetting(ms_dynamic_artwork_accent)</onclick></control>
+                <control type="radiobutton" id="7021"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible><width>1284</width><height>58</height><radioposx>1204</radioposx><label>Mostra Meteo nell'intestazione Home (se configurato in Kodi)</label><selected>!Skin.HasSetting(ms_hide_weather)</selected><onclick>Skin.ToggleSetting(ms_hide_weather)</onclick></control>
+
+                <!-- ===================== EFFETTI PREMIUM & PROFILI ===================== -->
+                <control type="label" id="7300"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>28</height><textoffsetx>20</textoffsetx><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>PROFILI PRESTAZIONALI (PRESET)</label></control>
+                <control type="button" id="730"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Light — Effetti ridotti, massima reattività (disattiva animazioni e glow)</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_profile,profile=light)</onclick></control>
+                <control type="button" id="731"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Balanced (Predefinito TV OLED) — Focus dinamico, Glass e Glow 50%</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_profile,profile=balanced)</onclick></control>
+                <control type="button" id="732"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Premium — Effetti completi con doppio Ambient Glow 75% e transizioni estese</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_profile,profile=premium)</onclick></control>
+
+                <control type="label" id="7310"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>36</height><textoffsetx>20</textoffsetx><textoffsety>10</textoffsety><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>CONTROLLO INDIVIDUALE EFFETTI (OVERRIDE)</label></control>
+                <control type="radiobutton" id="7311"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Focus Dinamico (ingrandimento morbido + glow perimetrale esterno)</label><selected>!Skin.HasSetting(ms_fx_no_focus)</selected><onclick>Skin.ToggleSetting(ms_fx_no_focus)</onclick></control>
+                <control type="radiobutton" id="7312"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Ambient Glow 2.0 (intensità attuale: $VAR[ActiveGlowIntensityVar])</label><selected>!Skin.HasSetting(ms_fx_no_ambient)</selected><onclick>Skin.ToggleSetting(ms_fx_no_ambient)</onclick></control>
+                <control type="radiobutton" id="7313"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Superfici OLED Glass traslucide (Sidebar, pannello Opzioni, dialoghi)</label><selected>!Skin.HasSetting(ms_fx_no_glass)</selected><onclick>Skin.ToggleSetting(ms_fx_no_glass)</onclick></control>
+                <control type="radiobutton" id="7314"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Transizioni Cinematografiche (crossfade fanart, slide pannelli, scroll fluido)</label><selected>!Skin.HasSetting(ms_fx_no_transitions)</selected><onclick>Skin.ToggleSetting(ms_fx_no_transitions)</onclick></control>
+                <control type="radiobutton" id="7315"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Microinterazioni (elevazione CTA, feedback visivo pulsanti e stati)</label><selected>!Skin.HasSetting(ms_fx_no_micro)</selected><onclick>Skin.ToggleSetting(ms_fx_no_micro)</onclick></control>
+
+                <!-- ===================== HOME & WIDGET (8 RIGHE) ===================== -->
+                <control type="button" id="7030">
+                    <visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible>
+                    <width>1284</width><height>64</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_btn_md</font><label>Apri Personalizzazione Home (Riordina, sorgenti, Poster/Landscape, 8 righe)</label>
+                    <textcolor>ms_text_primary</textcolor><focusedcolor>ms_cta_fg</focusedcolor>
+                    <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus border="10">ui/row_idle_subtle.png</texturenofocus>
+                    <onclick>ActivateWindow(1117)</onclick>
+                </control>
+                <control type="radiobutton" id="703"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 1: $VAR[HomeSlotTitle1]</label><selected>!Skin.HasSetting(ms_h1_hide)</selected><onclick>Skin.ToggleSetting(ms_h1_hide)</onclick></control>
+                <control type="radiobutton" id="704"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 2: $VAR[HomeSlotTitle2]</label><selected>!Skin.HasSetting(ms_h2_hide)</selected><onclick>Skin.ToggleSetting(ms_h2_hide)</onclick></control>
+                <control type="radiobutton" id="705"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 3: $VAR[HomeSlotTitle3]</label><selected>!Skin.HasSetting(ms_h3_hide)</selected><onclick>Skin.ToggleSetting(ms_h3_hide)</onclick></control>
+                <control type="radiobutton" id="706"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 4: $VAR[HomeSlotTitle4]</label><selected>!Skin.HasSetting(ms_h4_hide)</selected><onclick>Skin.ToggleSetting(ms_h4_hide)</onclick></control>
+                <control type="radiobutton" id="707"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 5: $VAR[HomeSlotTitle5]</label><selected>!Skin.HasSetting(ms_h5_hide)</selected><onclick>Skin.ToggleSetting(ms_h5_hide)</onclick></control>
+                <control type="radiobutton" id="7076"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 6: $VAR[HomeSlotTitle6]</label><selected>!Skin.HasSetting(ms_h6_hide)</selected><onclick>Skin.ToggleSetting(ms_h6_hide)</onclick></control>
+                <control type="radiobutton" id="7077"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 7: $VAR[HomeSlotTitle7]</label><selected>!Skin.HasSetting(ms_h7_hide)</selected><onclick>Skin.ToggleSetting(ms_h7_hide)</onclick></control>
+                <control type="radiobutton" id="7078"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),home)</visible><width>1284</width><height>56</height><radioposx>1204</radioposx><label>Riga 8: $VAR[HomeSlotTitle8]</label><selected>!Skin.HasSetting(ms_h8_hide)</selected><onclick>Skin.ToggleSetting(ms_h8_hide)</onclick></control>
+
+                <!-- ===================== LIBRERIA & SERIE TV ===================== -->
+                <control type="radiobutton" id="708"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),library)</visible><width>1284</width><height>58</height><radioposx>1204</radioposx><label>Protezione spoiler per episodi non ancora visti (trama e miniatura)</label><selected>Skin.HasSetting(ms_spoiler_guard)</selected><onclick>Skin.ToggleSetting(ms_spoiler_guard)</onclick></control>
+                <control type="radiobutton" id="713"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),library)</visible><width>1284</width><height>58</height><radioposx>1204</radioposx><label>Usa Episode Timeline come vista predefinita episodi</label><selected>String.IsEqual(Skin.String(ms_view_episodes),56)</selected><onclick condition="!String.IsEqual(Skin.String(ms_view_episodes),56)">Skin.SetString(ms_view_episodes,56)</onclick><onclick condition="!String.IsEqual(Skin.String(ms_view_episodes),56)">Skin.SetBool(ms_ep_timeline)</onclick><onclick condition="String.IsEqual(Skin.String(ms_view_episodes),56)">Skin.SetString(ms_view_episodes,57)</onclick><onclick condition="String.IsEqual(Skin.String(ms_view_episodes),56)">Skin.Reset(ms_ep_timeline)</onclick></control>
+
+                <!-- ===================== RIPRODUZIONE & OSD ===================== -->
+                <control type="button" id="720"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),playback)</visible><width>1284</width><height>58</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Riproduzione Diretta con OK (riprende subito se in corso, dettagli dal menu)</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_direct_play,enabled=1)</onclick></control>
+                <control type="button" id="721"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),playback)</visible><width>1284</width><height>58</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Modalità classica: OK apre prima la schermata Dettagli</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_direct_play,enabled=0)</onclick></control>
+                <control type="radiobutton" id="709"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),playback)</visible><width>1284</width><height>58</height><radioposx>1204</radioposx><label>OSD video compatto (nasconde titolo esteso durante la riproduzione)</label><selected>Skin.HasSetting(ms_osd_compact)</selected><onclick>Skin.ToggleSetting(ms_osd_compact)</onclick></control>
+                <control type="radiobutton" id="7091"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),playback)</visible><width>1284</width><height>58</height><radioposx>1204</radioposx><label>Mostra indicatore capitoli nel Player OSD (quando il video contiene capitoli)</label><selected>!Skin.HasSetting(ms_osd_hide_chapters)</selected><onclick>Skin.ToggleSetting(ms_osd_hide_chapters)</onclick></control>
+
+                <!-- ===================== ADD-ON & INTEGRAZIONI KODI 22 (LIVE STATUS!) ===================== -->
+                <control type="button" id="740">
+                    <visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible>
+                    <width>1284</width><height>60</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_btn_md</font><label>Apri Browser Add-on (Installati, Repository, Aggiornamenti, Installa da ZIP)</label>
+                    <textcolor>ms_text_primary</textcolor><focusedcolor>ms_cta_fg</focusedcolor>
+                    <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus border="10">ui/row_idle_subtle.png</texturenofocus>
+                    <onclick>ActivateWindow(AddonBrowser)</onclick>
+                </control>
+                <control type="button" id="741"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Up Next (Prossimo episodio stile Netflix)</label><label2>$VAR[AddonStatusUpNext]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(service.upnext)">Addon.OpenSettings(service.upnext)</onclick><onclick condition="!System.HasAddon(service.upnext)">InstallAddon(service.upnext)</onclick></control>
+                <control type="button" id="742"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Global Search (Ricerca globale Film, Serie, Episodi, Cast)</label><label2>$VAR[AddonStatusGlobalSearch]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(script.globalsearch)">RunScript(script.globalsearch)</onclick><onclick condition="!System.HasAddon(script.globalsearch)">InstallAddon(script.globalsearch)</onclick></control>
+                <control type="button" id="743"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>OpenSubtitles.com (Sottotitoli in italiano Kodi 22)</label><label2>$VAR[AddonStatusOpenSub]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(service.subtitles.opensubtitles-com)">Addon.OpenSettings(service.subtitles.opensubtitles-com)</onclick><onclick condition="!System.HasAddon(service.subtitles.opensubtitles-com)">InstallAddon(service.subtitles.opensubtitles-com)</onclick></control>
+                <control type="button" id="744"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Trakt (Scrobbling e sincronizzazione stato visione)</label><label2>$VAR[AddonStatusTrakt]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(script.trakt)">Addon.OpenSettings(script.trakt)</onclick><onclick condition="!System.HasAddon(script.trakt)">InstallAddon(script.trakt)</onclick></control>
+                <control type="button" id="745"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>TMDb Helper (Metadati estesi, collezioni e dettagli)</label><label2>$VAR[AddonStatusTmdb]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(plugin.video.themoviedb.helper)">Addon.OpenSettings(plugin.video.themoviedb.helper)</onclick><onclick condition="!System.HasAddon(plugin.video.themoviedb.helper)">InstallAddon(plugin.video.themoviedb.helper)</onclick></control>
+                <control type="button" id="746"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Keymap Editor (Personalizzazione tasti telecomando TV)</label><label2>$VAR[AddonStatusKeymap]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(script.keymap)">RunScript(script.keymap)</onclick><onclick condition="!System.HasAddon(script.keymap)">InstallAddon(script.keymap)</onclick></control>
+                <control type="button" id="747"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Library Auto Update (Aggiornamento programmato libreria NAS)</label><label2>$VAR[AddonStatusAutoUpdate]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(service.libraryautoupdate)">Addon.OpenSettings(service.libraryautoupdate)</onclick><onclick condition="!System.HasAddon(service.libraryautoupdate)">InstallAddon(service.libraryautoupdate)</onclick></control>
+                <control type="button" id="748"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>YouTube (Riproduzione trailer ufficiali dalla scheda Dettagli)</label><label2>$VAR[AddonStatusYouTube]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(plugin.video.youtube)">Addon.OpenSettings(plugin.video.youtube)</onclick><onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)</onclick></control>
+                <control type="button" id="749"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),addons)</visible><width>1284</width><height>54</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Artwork Dump (Download locale artwork cinematografici HD/4K)</label><label2>$VAR[AddonStatusArtworkDump]</label2><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick condition="System.HasAddon(script.artwork.dump)">Addon.OpenSettings(script.artwork.dump)</onclick><onclick condition="!System.HasAddon(script.artwork.dump)">InstallAddon(script.artwork.dump)</onclick></control>
+
+                <!-- ===================== AVANZATE ===================== -->
+                <control type="button" id="711"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),advanced)</visible><width>1284</width><height>58</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Ripristina tutte le impostazioni MEDIA Studio ai valori predefiniti</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>Skin.ResetSettings</onclick><onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_theme,theme=defaults)</onclick></control>
+                <control type="button" id="714"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),advanced)</visible><width>1284</width><height>58</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>Apri Impostazioni di sistema Kodi (Interfaccia, Video, Audio, Rete, Add-on)</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><onclick>ActivateWindow(Settings)</onclick></control>
+            </control>
+
+            <!-- P1.8 Settings UX: Contextual Help & Impact Footer (explains focused option, state, performance impact & prerequisites!) -->
+            <control type="image"><left>588</left><top>886</top><width>1284</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="group">
+                <left>588</left><top>900</top><width>1284</width><height>132</height>
+                <control type="label"><top>0</top><width>1284</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>DETTAGLIO OPZIONE &amp; IMPATTO PRESTAZIONALE</label></control>
+                <control type="textbox"><top>34</top><width>1284</width><height>96</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><autoscroll>false</autoscroll><label>$VAR[SettingsFocusedDescVar]</label></control>
+            </control>
+
+            <!-- Check verde Phosphor sul profilo attivo -->
+            <control type="image"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects) + Skin.HasSetting(ms_perf_light)</visible><left>1824</left><top>300</top><width>26</width><height>26</height><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture></control>
+            <control type="image"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects) + !Skin.HasSetting(ms_perf_light) + !Skin.HasSetting(ms_perf_premium)</visible><left>1824</left><top>362</top><width>26</width><height>26</height><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture></control>
+            <control type="image"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),effects) + Skin.HasSetting(ms_perf_premium)</visible><left>1824</left><top>424</top><width>26</width><height>26</height><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture></control>
+        </control>
+
+        <include>MS_Sidebar</include>
+    </controls>
+</window>

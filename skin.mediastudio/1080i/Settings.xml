@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- P1.6: Apple TV Borderless Two-Column Settings Hub — ZERO giant panel boxes, ZERO nested admin cards, crisp 1px hairline divider -->
+    <defaultcontrol always="true">9500</defaultcontrol>
+    <onload>SetProperty(ms_hub_cat,skin,home)</onload>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
+        </control>
+        <control type="group">
+            <include>MS_SidebarSlideContent</include>
+            <include>MS_AmbientGlow</include>
+
+            <!-- Header -->
+            <control type="group">
+                <include>MS_SafeAreaHeaderAlign</include><top>30</top><width>1180</width><height>72</height>
+                <control type="label"><width>900</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Impostazioni</label></control>
+                <control type="label"><top>44</top><width>1180</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_muted</textcolor><label>MEDIA Studio v$INFO[System.AddonVersion(skin.mediastudio)] · Palette $VAR[ActiveThemeNameVar] · Profilo $VAR[PerfProfileLabelVar]</label></control>
+            </control>
+            <control type="label">
+                <left>1520</left><top>44</top><width>240</width><height>36</height>
+                <align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
+                <visible>!ControlGroup(9000).HasFocus</visible>
+            </control>
+            <control type="label">
+                <left>1768</left><top>44</top><width>104</width><height>36</height>
+                <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[System.Time(HH:mm)]</label>
+            </control>
+            <control type="image"><left>152</left><top>116</top><width>1720</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Colonna SX borderless (x=152..532) -->
+            <control type="grouplist" id="9500">
+                <left>152</left><top>136</top><width>380</width><height>900</height>
+                <orientation>vertical</orientation><itemgap>4</itemgap>
+                <include>MS_OnLeftSidebar</include><onright>9600</onright><onup>9500</onup><ondown>9500</ondown>
+
+                <control type="label" id="9581"><width>380</width><height>28</height><textoffsetx>14</textoffsetx><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>MEDIA STUDIO</label></control>
+                <control type="button" id="9501"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Personalizzazione Skin</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,skin,home)</onfocus><onclick>ActivateWindow(SkinSettings)</onclick></control>
+                <control type="button" id="9502"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Add-on &amp; Repository</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,addons,home)</onfocus><onclick>ActivateWindow(AddonBrowser)</onclick></control>
+
+                <control type="label" id="9582"><width>380</width><height>38</height><textoffsetx>14</textoffsetx><textoffsety>10</textoffsety><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>SISTEMA KODI</label></control>
+                <control type="button" id="9503"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Interfaccia</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,interface,home)</onfocus><onclick>ActivateWindow(InterfaceSettings)</onclick></control>
+                <control type="button" id="9504"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Player</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,player,home)</onfocus><onclick>ActivateWindow(PlayerSettings)</onclick></control>
+                <control type="button" id="9505"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Media &amp; Libreria</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,media,home)</onfocus><onclick>ActivateWindow(MediaSettings)</onclick></control>
+                <control type="button" id="9506"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Sistema (Display &amp; Audio)</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,system,home)</onfocus><onclick>ActivateWindow(SystemSettings)</onclick></control>
+                <control type="button" id="9507"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Servizi &amp; Rete</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,services,home)</onfocus><onclick>ActivateWindow(ServiceSettings)</onclick></control>
+                <control type="button" id="9508"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Profili</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,profiles,home)</onfocus><onclick>ActivateWindow(Profiles)</onclick></control>
+                <control type="button" id="9509"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>File manager</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,filemanager,home)</onfocus><onclick>ActivateWindow(FileManager)</onclick></control>
+                <control type="button" id="9510"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Informazioni sistema</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,sysinfo,home)</onfocus><onclick>ActivateWindow(SystemInfo)</onclick></control>
+                <control type="button" id="9511"><width>380</width><height>54</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Registro eventi</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onfocus>SetProperty(ms_hub_cat,eventlog,home)</onfocus><onclick>ActivateWindow(EventLog)</onclick></control>
+            </control>
+
+            <!-- Icone Phosphor 22x22 otticamente centrate rispetto alle 11 voci da 54px (step=58px!) -->
+            <control type="image"><left>170</left><top>184</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/palette.png</texture></control>
+            <control type="image"><left>170</left><top>242</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/puzzle.png</texture></control>
+            <control type="image"><left>170</left><top>342</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/sliders.png</texture></control>
+            <control type="image"><left>170</left><top>400</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/play.png</texture></control>
+            <control type="image"><left>170</left><top>458</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/movies.png</texture></control>
+            <control type="image"><left>170</left><top>516</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/tv_display.png</texture></control>
+            <control type="image"><left>170</left><top>574</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/wifi.png</texture></control>
+            <control type="image"><left>170</left><top>632</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/users.png</texture></control>
+            <control type="image"><left>170</left><top>690</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/folder.png</texture></control>
+            <control type="image"><left>170</left><top>748</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/info.png</texture></control>
+            <control type="image"><left>170</left><top>806</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/chart.png</texture></control>
+
+            <!-- Singolo divisore verticale hairline Apple TV -->
+            <control type="image"><left>560</left><top>136</top><width>1</width><height>896</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Colonna DX borderless (x=604..1872) -->
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),skin) | String.IsEmpty(Window(Home).Property(ms_hub_cat))</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Personalizzazione MEDIA Studio</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Theme Engine con 8 palette e colore HEX, Ambient Glow 2.0, Effetti Premium, Home personalizzabile a 8 righe, protezione spoiler e integrazioni add-on Kodi 22.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),addons)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Add-on &amp; Repository</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Gestisci gli add-on installati, verifica gli aggiornamenti, installa pacchetti dal repository ufficiale Kodi 22 o da file ZIP.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),interface)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Interfaccia Kodi</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Cambio skin, tema colori nativo, lingua italiana, formato 24 ore, salvaschermo OLED e avvio rapido.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),player)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Player Video &amp; Sottotitoli</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Accelerazione hardware, frequenza di aggiornamento 4K HDR, lingue audio/sottotitoli preferite e stile sottotitoli.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),media)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Media &amp; Libreria</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Sorgenti NAS (SMB/NFS), scansione Film e Serie TV, azione predefinita OK, pulizia database e collezioni.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),system)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Sistema, Display &amp; Audio</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Risoluzione GUI, whitelist 4K/24p, passthrough audio HDMI Dolby/DTS, telecomando CEC e log di debug.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),services)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Servizi &amp; Rete</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Controllo remoto LAN (JSON-RPC / HTTP), UPnP/DLNA, AirPlay e client SMB per NAS di rete locale.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),profiles)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Profili Utente</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Gestisci profili familiari separati, schermata di accesso e blocco PIN.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),filemanager)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>File Manager</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Esplora cartelle locali, condivisioni di rete e sorgenti per copiare ZIP, sottotitoli o configurazioni.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),sysinfo)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Informazioni di Sistema</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Hardware, memoria RAM, spazio libero su archiviazione, indirizzo IP LAN e versione Kodi.</label></control>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),eventlog)</visible>
+                <left>604</left><top>148</top><width>1268</width><height>180</height>
+                <control type="label"><width>1100</width><height>46</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Registro Eventi</label></control>
+                <control type="textbox"><top>56</top><width>1180</width><height>90</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>Cronologia degli eventi recenti di sistema, scansioni libreria e aggiornamenti add-on.</label></control>
+            </control>
+
+            <control type="image"><left>604</left><top>336</top><width>1268</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Riepilogo Stato Live Borderless (3 colonne separate da hairline, ZERO box!) -->
+            <control type="group">
+                <left>604</left><top>364</top><width>1268</width><height>112</height>
+                <control type="group">
+                    <width>396</width><height>104</height>
+                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>TEMA &amp; PROFILO</label></control>
+                    <control type="label"><top>30</top><width>380</width><height>34</height><font>ms_title_lg</font><textcolor>ms_focus</textcolor><label>$VAR[ActiveThemeNameVar] · $VAR[PerfProfileLabelVar]</label></control>
+                    <control type="label"><top>68</top><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>Ambient Glow $VAR[ActiveGlowIntensityVar] · GUI $INFO[System.ScreenResolution]</label></control>
+                </control>
+                <control type="image"><left>414</left><top>4</top><width>1</width><height>88</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+                <control type="group">
+                    <left>444</left><width>396</width><height>104</height>
+                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>MEMORIA DI SISTEMA</label></control>
+                    <control type="label"><top>30</top><width>380</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Memory(used.percent)] in uso</label></control>
+                    <control type="label"><top>68</top><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$INFO[System.Memory(used)] / $INFO[System.Memory(total)]</label></control>
+                </control>
+                <control type="image"><left>858</left><top>4</top><width>1</width><height>88</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+                <control type="group">
+                    <left>888</left><width>380</width><height>104</height>
+                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>RETE &amp; VERSIONE</label></control>
+                    <control type="label"><top>30</top><width>380</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>Kodi $INFO[System.BuildVersionShort]</label></control>
+                    <control type="label"><top>68</top><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>IP LAN: $INFO[Network.IPAddress]</label></control>
+                </control>
+            </control>
+
+            <control type="image"><left>604</left><top>494</top><width>1268</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Azioni Rapide Dirette (colonna destra navigabile, borderless Apple TV rows!) -->
+            <control type="label"><left>604</left><top>522</top><width>500</width><height>26</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>ACCESSO RAPIDO</label></control>
+            <control type="grouplist" id="9600">
+                <left>604</left><top>560</top><width>1268</width><height>420</height>
+                <orientation>vertical</orientation><itemgap>6</itemgap>
+                <onleft>9500</onleft>
+                <control type="button" id="9601">
+                    <width>1268</width><height>62</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_title_md</font><label>Apri Theme Engine (8 palette, colore HEX, Ambient Glow 2.0)</label>
+                    <textcolor>ms_text_primary</textcolor><focusedcolor>ms_cta_fg</focusedcolor>
+                    <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus border="10">ui/row_idle_subtle.png</texturenofocus>
+                    <onclick>ActivateWindow(1116)</onclick>
+                </control>
+                <control type="button" id="9602">
+                    <width>1268</width><height>62</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_title_md</font><label>Personalizza le 8 righe della Home (ordine, sorgenti, layout)</label>
+                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                    <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
+                    <onclick>ActivateWindow(1117)</onclick>
+                </control>
+                <control type="button" id="9603">
+                    <width>1268</width><height>62</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_title_md</font><label>Configura MEDIA Studio (Effetti, Libreria, Riproduzione, Add-on)</label>
+                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                    <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
+                    <onclick>ActivateWindow(SkinSettings)</onclick>
+                </control>
+                <control type="button" id="9604">
+                    <width>1268</width><height>62</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_title_md</font><label>Gestisci Add-on installati, aggiornamenti e installazione da ZIP</label>
+                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                    <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
+                    <onclick>ActivateWindow(AddonBrowser)</onclick>
+                </control>
+                <control type="button" id="9605">
+                    <width>1268</width><height>62</height><align>left</align><textoffsetx>20</textoffsetx>
+                    <font>ms_title_md</font><label>Aggiorna la libreria video dal NAS adesso</label>
+                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                    <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
+                    <onclick>UpdateLibrary(video)</onclick>
+                </control>
+            </control>
+        </control>
+        <include>MS_Sidebar</include>
+    </controls>
+</window>

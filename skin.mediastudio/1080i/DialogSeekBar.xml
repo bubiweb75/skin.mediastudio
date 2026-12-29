@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-10.3 P0.1: OLED Glass SeekBar with Target Position Slider 401, Real Chapter Ticks & Target/Delta Readout -->
+    <visible>Player.Seeking | Player.DisplayAfterSeek | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding</visible>
+    <visible>!Window.IsVisible(videoosd) + !Window.IsVisible(playerprocessinfo) + !Window.IsVisible(sliderdialog)</visible>
+    <controls>
+        <control type="group">
+            <left>460</left><top>920</top><width>1000</width><height>118</height>
+            <animation effect="fade" start="0" end="100" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowClose</animation>
+
+            <control type="image"><width>1000</width><height>118</height><texture border="14">ui/glass_toast.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>1000</width><height>118</height><texture border="10" colordiffuse="ff0c1018">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <control type="label">
+                <left>28</left><top>16</top><width>610</width><height>30</height>
+                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[VideoPlayer.Title]</label>
+            </control>
+            <control type="label">
+                <left>650</left><top>16</top><width>322</width><height>30</height>
+                <align>right</align><font>ms_mono_sm</font><textcolor>ms_focus</textcolor>
+                <label>$VAR[SeekBarTimeVar]</label>
+            </control>
+
+            <!-- Real Position Progress (sleek 6px rounded bar) -->
+            <control type="progress">
+                <left>28</left><top>61</top><width>944</width><height>6</height>
+                <info>Player.Progress</info>
+                <texturebg border="3">ui/prog_track.png</texturebg>
+                <midtexture border="3" colordiffuse="ms_progress">ui/prog_fill.png</midtexture>
+            </control>
+            <!-- Discrete Real Chapter Ticks -->
+            <control type="ranges">
+                <visible>Integer.IsGreater(Player.ChapterCount,1) + !Skin.HasSetting(ms_osd_hide_chapters)</visible>
+                <left>28</left><top>61</top><width>944</width><height>6</height>
+                <texturebg>colors/transparent.png</texturebg>
+                <righttexture colordiffuse="88ffffff">colors/white.png</righttexture>
+                <info>Player.Chapters</info>
+            </control>
+            <!-- Native Kodi Seek Target Circular Cursor (id="401") -->
+            <control type="slider" id="401">
+                <visible>Player.SeekEnabled</visible>
+                <left>28</left><top>52</top><width>944</width><height>24</height>
+                <texturesliderbar colordiffuse="00FFFFFF">ui/seek_bar_clear.png</texturesliderbar>
+                <textureslidernib colordiffuse="ms_focus">ui/seek_dot_focus.png</textureslidernib>
+                <textureslidernibfocus colordiffuse="ms_focus">ui/seek_dot_focus.png</textureslidernibfocus>
+            </control>
+
+            <control type="label">
+                <left>28</left><top>82</top><width>520</width><height>24</height>
+                <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                <label>$VAR[SeekBarStatusVar]</label>
+            </control>
+            <control type="label">
+                <left>560</left><top>82</top><width>412</width><height>24</height>
+                <align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                <label>$INFO[Player.FinishTime(HH:mm),$LOCALIZE[31055] ]</label>
+            </control>
+        </control>
+    </controls>
+</window>

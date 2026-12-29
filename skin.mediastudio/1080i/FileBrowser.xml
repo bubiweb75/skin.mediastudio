@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">450</defaultcontrol>
+    <controls>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="cc000000">colors/white.png</texture></control>
+        <control type="group">
+            <left>260</left><top>104</top><width>1400</width><height>872</height>
+            <control type="image"><width>1400</width><height>872</height><texture border="16">ui/glass_modal.png</texture></control>
+
+            <control type="label" id="411"><left>40</left><top>28</top><width>1320</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor></control>
+            <control type="image"><left>40</left><top>84</top><width>1320</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Lista file/cartelle (id="450" e "451") -->
+            <control type="panel" id="450">
+                <left>40</left><top>104</top><width>1000</width><height>684</height>
+                <pagecontrol>60</pagecontrol><scrolltime>200</scrolltime>
+                <onleft>9000</onleft><onright>60</onright><onup>450</onup><ondown>450</ondown>
+                <itemlayout width="1000" height="62">
+                    <control type="image"><width>984</width><height>54</height><texture border="10">ui/badge_bg.png</texture></control>
+                    <control type="image"><left>14</left><top>9</top><width>36</width><height>36</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>64</left><width>904</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </itemlayout>
+                <focusedlayout width="1000" height="62">
+                    <control type="image"><width>984</width><height>54</height><texture border="10">ui/row_focus.png</texture></control>
+                    <control type="image"><left>14</left><top>9</top><width>36</width><height>36</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>64</left><width>904</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </focusedlayout>
+            </control>
+            <control type="panel" id="451">
+                <left>40</left><top>104</top><width>1000</width><height>684</height>
+                <pagecontrol>60</pagecontrol><scrolltime>200</scrolltime>
+                <onleft>9000</onleft><onright>60</onright><onup>451</onup><ondown>451</ondown>
+                <itemlayout width="1000" height="62">
+                    <control type="image"><width>984</width><height>54</height><texture border="10">ui/badge_bg.png</texture></control>
+                    <control type="image"><left>14</left><top>9</top><width>36</width><height>36</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>64</left><width>904</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </itemlayout>
+                <focusedlayout width="1000" height="62">
+                    <control type="image"><width>984</width><height>54</height><texture border="10">ui/row_focus.png</texture></control>
+                    <control type="image"><left>14</left><top>9</top><width>36</width><height>36</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>64</left><width>904</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </focusedlayout>
+            </control>
+            <control type="scrollbar" id="60">
+                <left>1046</left><top>104</top><width>8</width><height>684</height>
+                <orientation>vertical</orientation><onleft>450</onleft><onright>9000</onright><showonepage>false</showonepage>
+            </control>
+
+            <!-- Azioni DX (413 OK, 414 Annulla, 415 Nuova cartella, 416 Anteprima) -->
+            <control type="grouplist" id="9000">
+                <left>1084</left><top>104</top><width>276</width><height>340</height>
+                <orientation>vertical</orientation><itemgap>12</itemgap>
+                <onleft>450</onleft><onright>450</onright>
+                <control type="button" id="413"><width>276</width><height>52</height><font>ms_label_md</font><label>$LOCALIZE[186]</label><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+                <control type="button" id="414"><width>276</width><height>52</height><font>ms_label_md</font><label>$LOCALIZE[222]</label><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+                <control type="button" id="415"><visible>Control.IsEnabled(415)</visible><width>276</width><height>52</height><font>ms_label_md</font><label>$LOCALIZE[119]</label><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+                <control type="button" id="416"><visible>Control.IsEnabled(416)</visible><width>276</width><height>52</height><font>ms_label_md</font><label>$LOCALIZE[749]</label><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+            </control>
+            <control type="image"><left>1084</left><top>440</top><width>276</width><height>340</height><texture background="true">$INFO[ListItem.Icon]</texture><aspectratio aligny="bottom">keep</aspectratio></control>
+
+            <!-- Percorso corrente (id="412") -->
+            <control type="image"><left>40</left><top>808</top><width>1320</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="label" id="412"><left>40</left><top>822</top><width>1320</width><height>32</height><haspath>true</haspath><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+        </control>
+    </controls>
+</window>

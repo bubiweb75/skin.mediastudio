@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-10.3 P0.1: Interactive Remote Timeline Seek (Estuary-proven button id=87 + StepBack/StepForward + visible seek cursor + real Player.Chapters ticks + Adaptive OLED Glass Tech Badges) -->
+    <defaultcontrol always="true">603</defaultcontrol>
+    <controls>
+        <control type="group">
+            <visible>!Window.IsVisible(osdvideosettings) + !Window.IsVisible(osdaudiosettings) + !Window.IsVisible(osdsubtitlesettings) + !Window.IsVisible(osdcmssettings) + !Window.IsVisible(sliderdialog) + !Window.IsVisible(playerprocessinfo) + !Window.IsVisible(videobookmarks) + !Window.IsVisible(dialogselectaudio) + !Window.IsVisible(dialogselectsubtitle) + !Window.IsVisible(dialogselectvideo)</visible>
+            <left>0</left><top>740</top><width>1920</width><height>340</height>
+
+            <!-- Pure-black HDR/Dolby Vision-safe bottom gradient ONLY behind lower controls -->
+            <control type="image">
+                <left>0</left><top>20</top><width>1920</width><height>320</height>
+                <texture>colors/scrim_osd_bottom.png</texture>
+                <aspectratio>stretch</aspectratio>
+            </control>
+
+            <!-- Row 1: ClearLogo or Title (left) + Chapter & Finish Time (right) -->
+            <control type="image">
+                <left>56</left><top>34</top><width>360</width><height>68</height>
+                <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                <texture background="true">$INFO[VideoPlayer.Art(clearlogo)]</texture>
+                <visible>!Skin.HasSetting(ms_osd_compact) + !String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEmpty(VideoPlayer.Art(clearlogo))</visible>
+            </control>
+            <control type="label">
+                <left>56</left><top>34</top><width>1180</width><height>26</height>
+                <font>ms_label_md</font><textcolor>ms_focus</textcolor>
+                <label>$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season, · S]$INFO[VideoPlayer.Episode,×E]</label>
+                <visible>!Skin.HasSetting(ms_osd_compact) + !String.IsEmpty(VideoPlayer.TVShowTitle) + [String.IsEqual(Skin.String(ms_clearlogo_mode),text) | String.IsEmpty(VideoPlayer.Art(clearlogo))]</visible>
+            </control>
+            <control type="label">
+                <left>56</left><top>60</top><width>1180</width><height>46</height>
+                <font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
+                <label>$INFO[VideoPlayer.Title]</label>
+                <visible>!Skin.HasSetting(ms_osd_compact) + [String.IsEqual(Skin.String(ms_clearlogo_mode),text) | String.IsEmpty(VideoPlayer.Art(clearlogo))]</visible>
+            </control>
+
+            <!-- Real Chapter indicator (ONLY when real chapters exist and not disabled!) -->
+            <control type="group">
+                <visible>Integer.IsGreater(Player.ChapterCount,1) + !Skin.HasSetting(ms_osd_hide_chapters)</visible>
+                <left>900</left><top>66</top><width>600</width><height>30</height>
+                <control type="label">
+                    <width>600</width><height>30</height><align>right</align>
+                    <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><shadowcolor>cc000000</shadowcolor>
+                    <label>$LOCALIZE[31150] $INFO[Player.Chapter]/$INFO[Player.ChapterCount]$INFO[Player.ChapterName, · ]</label>
+                </control>
+            </control>
+            <control type="label">
+                <left>1520</left><top>66</top><width>344</width><height>30</height>
+                <align>right</align><font>ms_btn_lg</font><textcolor>ms_text_secondary</textcolor><shadowcolor>cc000000</shadowcolor>
+                <label>$INFO[Player.FinishTime(HH:mm),$LOCALIZE[31055] ]</label>
+            </control>
+
+            <!-- Row 2: Adaptive Neutral OLED Glass Technical Badges (stay visible on timeline focus; hide ONLY during active seek preview!) -->
+            <control type="grouplist">
+                <visible>!Player.Seeking + !Player.DisplayAfterSeek</visible>
+                <left>56</left><top>116</top><width>1240</width><height>28</height>
+                <orientation>horizontal</orientation><itemgap>8</itemgap>
+                <control type="button">
+                    <visible>!String.IsEmpty(VideoPlayer.VideoResolution)</visible>
+                    <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                    <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                    <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                    <label>$VAR[OsdResVar]</label>
+                </control>
+                <control type="button">
+                    <visible>!String.IsEmpty(VideoPlayer.VideoResolution)</visible>
+                    <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                    <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                    <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                    <label>$VAR[OsdHdrVar]</label>
+                </control>
+                <control type="button">
+                    <visible>!String.IsEmpty(VideoPlayer.VideoCodec)</visible>
+                    <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                    <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                    <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                    <label>$VAR[OsdVCodecVar]</label>
+                </control>
+                <control type="button">
+                    <visible>!String.IsEmpty(VideoPlayer.AudioCodec)</visible>
+                    <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                    <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                    <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                    <label>$VAR[OsdAudioVar]</label>
+                </control>
+                <control type="button">
+                    <visible>!String.IsEmpty(Player.Process(videofps))</visible>
+                    <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                    <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                    <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                    <label>$INFO[Player.Process(videofps),, fps]</label>
+                </control>
+            </control>
+
+            <!-- Apple TV Seek Target Pill (visible ONLY during actual seek, zero redundant 'Timeline attiva' label!) -->
+            <control type="group">
+                <visible>[Player.Seeking | Player.DisplayAfterSeek] + [!String.IsEmpty(Player.SeekStepSize) | !String.IsEmpty(Player.SeekOffset)]</visible>
+                <left>56</left><top>112</top><width>1240</width><height>34</height>
+                <control type="button">
+                    <enable>false</enable><width>auto</width><height>32</height><textoffsetx>16</textoffsetx>
+                    <font>ms_btn_md</font><disabledcolor>ms_focus</disabledcolor>
+                    <texturenofocus border="8">ui/badge_glass.png</texturenofocus>
+                    <label>$VAR[OsdSeekPreviewVar]</label>
+                </control>
+            </control>
+
+            <!-- Separate Output Readout on right (hidden when unavailable) -->
+            <control type="label">
+                <left>1304</left><top>116</top><width>560</width><height>28</height>
+                <align>right</align><font>ms_mono_sm</font><textcolor>ms_text_muted</textcolor><shadowcolor>cc000000</shadowcolor>
+                <label>$VAR[OsdOutputVar]</label>
+                <visible>!String.IsEmpty(Player.Process(videodecoder)) | !String.IsEmpty(Player.Process(audiodecoder))</visible>
+            </control>
+
+            <!-- Row 3: Apple TV Premium Timeline (thin rounded bar, ZERO rectangular focus box, crisp circular cursor highlights focus, discrete real chapter ticks, unchanged D-pad button id=87!) -->
+            <control type="label">
+                <left>56</left><top>166</top><width>112</width><height>28</height>
+                <font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
+                <label>$INFO[Player.Time]</label>
+            </control>
+
+            <!-- Cache progress (subtle rounded background) -->
+            <control type="progress">
+                <left>176</left><top>177</top><width>1568</width><height>6</height>
+                <texturebg border="3">ui/prog_track.png</texturebg>
+                <midtexture border="3" colordiffuse="33ffffff">ui/prog_fill.png</midtexture>
+                <info>Player.ProgressCache</info>
+            </control>
+
+            <!-- Real playback position bar (sleek 6px idle / 8px focused, rounded ends!) -->
+            <control type="progress">
+                <visible>!Control.HasFocus(87) + !Player.Seeking</visible>
+                <left>176</left><top>177</top><width>1568</width><height>6</height>
+                <texturebg border="3">ui/prog_track.png</texturebg>
+                <midtexture border="3" colordiffuse="ms_progress">ui/prog_fill.png</midtexture>
+                <info>Player.Progress</info>
+            </control>
+            <control type="progress">
+                <visible>Control.HasFocus(87) | Player.Seeking</visible>
+                <left>176</left><top>176</top><width>1568</width><height>8</height>
+                <texturebg border="4" colordiffuse="55ffffff">ui/prog_track.png</texturebg>
+                <midtexture border="4" colordiffuse="ms_focus">ui/prog_fill.png</midtexture>
+                <info>Player.Progress</info>
+            </control>
+
+            <!-- Discrete Real Chapter Ticks (contained neatly inside the bar, 100% native Player.Chapters!) -->
+            <control type="ranges">
+                <visible>Integer.IsGreater(Player.ChapterCount,1) + !Skin.HasSetting(ms_osd_hide_chapters)</visible>
+                <left>176</left><top>177</top><width>1568</width><height>6</height>
+                <texturebg>colors/transparent.png</texturebg>
+                <righttexture colordiffuse="88ffffff">colors/white.png</righttexture>
+                <info>Player.Chapters</info>
+            </control>
+            <!-- Real Bookmarks Ticks -->
+            <control type="ranges">
+                <left>176</left><top>177</top><width>1568</width><height>6</height>
+                <texturebg>colors/transparent.png</texturebg>
+                <righttexture colordiffuse="ms_watched_green">colors/white.png</righttexture>
+                <info>Player.Bookmarks</info>
+            </control>
+
+            <!-- Crisp Circular Seek Cursor (idle 12px dot / focused 18px glowing dot -> clear Apple TV focus cue without any box!) -->
+            <control type="slider">
+                <visible>Player.SeekEnabled + !Control.HasFocus(87) + !Player.Seeking</visible>
+                <left>176</left><top>168</top><width>1568</width><height>24</height>
+                <texturesliderbar colordiffuse="00FFFFFF">ui/seek_bar_clear.png</texturesliderbar>
+                <textureslidernib colordiffuse="ddffffff">ui/seek_dot_idle.png</textureslidernib>
+                <textureslidernibfocus colordiffuse="ms_focus">ui/seek_dot_focus.png</textureslidernibfocus>
+                <info>Player.Progress</info>
+                <action>seek</action>
+                <ondown>201</ondown>
+            </control>
+            <control type="slider">
+                <visible>Player.SeekEnabled + [Control.HasFocus(87) | Player.Seeking]</visible>
+                <left>176</left><top>168</top><width>1568</width><height>24</height>
+                <texturesliderbar colordiffuse="00FFFFFF">ui/seek_bar_clear.png</texturesliderbar>
+                <textureslidernib colordiffuse="ms_focus">ui/seek_dot_focus.png</textureslidernib>
+                <textureslidernibfocus colordiffuse="ms_focus">ui/seek_dot_focus.png</textureslidernibfocus>
+                <info>Player.Progress</info>
+                <action>seek</action>
+                <ondown>201</ondown>
+            </control>
+
+            <!-- Native Estuary-pattern Remote Control Focus Target id="87": Up selects without seeking, Left/Right executes Kodi StepBack/StepForward (with SeekTime/SeekOffset preview), OK commits, Back cancels, Down returns to transport! -->
+            <control type="button" id="87">
+                <visible>Player.SeekEnabled</visible>
+                <left>176</left><top>168</top><width>1568</width><height>24</height>
+                <label/>
+                <texturefocus/>
+                <texturenofocus/>
+                <onup>87</onup>
+                <ondown>201</ondown>
+                <onleft>StepBack</onleft>
+                <onright>StepForward</onright>
+                <onclick condition="!Player.Seeking">noop</onclick>
+            </control>
+
+            <control type="label">
+                <left>1752</left><top>166</top><width>112</width><height>28</height>
+                <align>right</align><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><shadowcolor>cc000000</shadowcolor>
+                <label>$INFO[Player.TimeRemaining,-]</label>
+            </control>
+
+            <!-- Row 4: Transport Controls (Up goes to Timeline 87 without advancing film!) -->
+            <control type="grouplist" id="201">
+                <left>56</left><top>230</top><width>480</width><height>60</height>
+                <orientation>horizontal</orientation><itemgap>12</itemgap>
+                <onup>87</onup><onright>202</onright>
+                <control type="button" id="600"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Previous)</onclick></control>
+                <control type="button" id="601"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Rewind)</onclick></control>
+                <control type="button" id="603"><width>68</width><height>56</height><label/><texturefocus border="10" colordiffuse="ffe2e8f0">ui/cta_white.png</texturefocus><texturenofocus border="10" colordiffuse="cc141824">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Play)</onclick></control>
+                <control type="button" id="602"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Stop)</onclick></control>
+                <control type="button" id="606"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Forward)</onclick></control>
+                <control type="button" id="607"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Next)</onclick></control>
+            </control>
+
+            <control type="image"><left>71</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/prev.png</texture></control>
+            <control type="image"><left>139</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/rew.png</texture></control>
+            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/pause.png</texture><visible>!Player.Paused + Control.HasFocus(603)</visible></control>
+            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/pause.png</texture><visible>!Player.Paused + !Control.HasFocus(603)</visible></control>
+            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/play.png</texture><visible>Player.Paused + Control.HasFocus(603)</visible></control>
+            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/play.png</texture><visible>Player.Paused + !Control.HasFocus(603)</visible></control>
+            <control type="image"><left>287</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/stop.png</texture></control>
+            <control type="image"><left>355</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/fwd.png</texture></control>
+            <control type="image"><left>423</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/next.png</texture></control>
+
+            <!-- Quick OSD Settings Buttons (Right) -->
+            <control type="grouplist" id="202">
+                <left>820</left><top>232</top><width>1044</width><height>56</height>
+                <orientation>horizontal</orientation><itemgap>10</itemgap>
+                <onup>87</onup><onleft>201</onleft>
+                <control type="button" id="70040"><width>164</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31151]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(OSDAudioSettings)</onclick></control>
+                <control type="button" id="70041"><width>216</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31054]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(OSDSubtitleSettings)</onclick></control>
+                <control type="button" id="70042"><width>164</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31152]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(OSDVideoSettings)</onclick></control>
+                <control type="button" id="70044"><width>230</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31153]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(videobookmarks)</onclick></control>
+                <control type="button" id="70043"><width>230</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31154]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(PlayerProcessInfo)</onclick></control>
+            </control>
+
+            <control type="image"><left>834</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/audio.png</texture></control>
+            <control type="image"><left>1008</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/subtitles.png</texture></control>
+            <control type="image"><left>1234</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/video.png</texture></control>
+            <control type="image"><left>1408</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/layers.png</texture></control>
+            <control type="image"><left>1648</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/chart.png</texture></control>
+        </control>
+    </controls>
+</window>

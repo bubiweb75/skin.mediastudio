@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol>120</defaultcontrol>
+    <controls>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="aa000000">colors/white.png</texture></control>
+        <control type="group" id="250">
+            <left>100</left><top>140</top><width>1720</width><height>800</height>
+            <control type="image"><width>1720</width><height>800</height><texture border="16">ui/glass_modal.png</texture></control>
+            <control type="label" id="100"><left>40</left><top>28</top><width>900</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[24012]</label></control>
+            <control type="label"><left>960</left><top>34</top><width>720</width><height>32</height><align>right</align><font>ms_label_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[Player.Filename]</label></control>
+            <control type="image"><left>40</left><top>84</top><width>1640</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Colonna SX: Servizi sottotitoli (id="150") + logo (id="110") -->
+            <control type="label"><left>40</left><top>104</top><width>320</width><height>28</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[24018]</label></control>
+            <control type="list" id="150">
+                <left>40</left><top>140</top><width>320</width><height>460</height>
+                <onright>120</onright><onleft>160</onleft><onup>150</onup><ondown>150</ondown>
+                <itemlayout width="320" height="58">
+                    <control type="image"><width>310</width><height>50</height><texture border="10">ui/badge_bg.png</texture></control>
+                    <control type="label"><left>16</left><width>278</width><height>50</height><font>ms_label_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </itemlayout>
+                <focusedlayout width="320" height="58">
+                    <control type="image"><width>310</width><height>50</height><texture border="10">ui/row_focus.png</texture></control>
+                    <control type="label"><left>16</left><width>278</width><height>50</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </focusedlayout>
+            </control>
+            <control type="image" id="110"><left>40</left><top>620</top><width>320</width><height>80</height><aspectratio>keep</aspectratio></control>
+
+            <!-- Colonna Centro: Risultati sottotitoli (id="120") + scrollbar (id="73") -->
+            <control type="list" id="120">
+                <left>388</left><top>104</top><width>940</width><height>652</height>
+                <pagecontrol>73</pagecontrol>
+                <onleft>150</onleft><onright>73</onright><onup>120</onup><ondown>120</ondown>
+                <itemlayout width="940" height="82">
+                    <control type="image"><width>924</width><height>72</height><texture border="10">ui/badge_bg.png</texture></control>
+                    <control type="label"><left>18</left><top>10</top><width>120</width><height>52</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>148</left><top>10</top><width>756</width><height>52</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                </itemlayout>
+                <focusedlayout width="940" height="82">
+                    <control type="image"><width>924</width><height>72</height><texture border="10">ui/row_focus.png</texture></control>
+                    <control type="label"><left>18</left><top>10</top><width>120</width><height>52</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>148</left><top>10</top><width>756</width><height>52</height><font>ms_body_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                </focusedlayout>
+            </control>
+            <control type="scrollbar" id="73"><left>1336</left><top>104</top><width>8</width><height>652</height><orientation>vertical</orientation><onleft>120</onleft><onright>160</onright><showonepage>false</showonepage></control>
+
+            <!-- Colonna DX: Ricerca manuale (160), stato (140), nessun servizio (130) -->
+            <control type="button" id="160">
+                <left>1376</left><top>104</top><width>304</width><height>56</height>
+                <font>ms_label_md</font><label>$LOCALIZE[24120]</label>
+                <textcolor>ms_text_primary</textcolor>
+                <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                <onleft>73</onleft><onright>150</onright>
+            </control>
+            <control type="label" id="140"><left>1376</left><top>190</top><width>304</width><height>120</height><align>center</align><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline></control>
+            <control type="grouplist" id="130">
+                <left>1376</left><top>580</top><width>304</width><height>140</height>
+                <orientation>vertical</orientation><itemgap>10</itemgap>
+                <control type="image"><width>304</width><height>40</height><aspectratio align="center">keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/subtitles.png</texture></control>
+                <control type="label"><width>304</width><height>56</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>Installa OpenSubtitles.com da Add-on</label></control>
+            </control>
+        </control>
+    </controls>
+</window>

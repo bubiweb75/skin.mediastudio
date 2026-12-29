@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+    <!-- MEDIA Studio 0.9.0-beta Theme Engine — Palette: Titanium -->
+    <!-- Core OLED Surfaces -->
+    <color name="ms_bg_base">ff000000</color>
+    <color name="ms_bg_low">ff0a0c12</color>
+    <color name="ms_bg_surface">ff12151e</color>
+    <color name="ms_bg_high">ff1b1f2c</color>
+    <color name="ms_bg_highest">ff252a3a</color>
+
+    <!-- Centralized Dynamic Theme Tokens -->
+    <color name="ms_accent">ff64748b</color>
+    <color name="ms_accent_light">ffcbd5e1</color>
+    <color name="ms_accent_dark">ff475569</color>
+    <color name="ms_royal_blue">ff64748b</color>
+    <color name="ms_focus">ffe2e8f0</color>
+    <color name="ms_active_bg">ff1e293b</color>
+    <color name="ms_selected_bg">ff1e293b</color>
+    <color name="ms_selected_text">fff1f5f9</color>
+    <color name="ms_progress">ff94a3b8</color>
+    <color name="ms_progress_focus">ffe2e8f0</color>
+    <color name="ms_glow">ff64748b</color>
+    <color name="ms_inprogress_blue">ffcbd5e1</color>
+
+    <!-- Alpha variants for Ambient Glow 2.0 & Perimeter Focus Glow -->
+    <color name="ms_glow_25">2264748b</color>
+    <color name="ms_glow_50">3b64748b</color>
+    <color name="ms_glow_75">5564748b</color>
+    <color name="ms_glow_100">7264748b</color>
+    <color name="ms_focus_glow">aa64748b</color>
+    <color name="ms_active_soft">5564748b</color>
+
+    <!-- Apple TV Primary CTA Tokens (Crisp White Fill + Dark Ink) -->
+    <color name="ms_cta_bg">ffffffff</color>
+    <color name="ms_cta_fg">ff090b10</color>
+
+    <!-- Semantic Status Colors (Independent of Theme!) -->
+    <color name="ms_watched_green">ff22c55e</color>
+    <color name="ms_warning">fffbbf24</color>
+    <color name="ms_error">fff87171</color>
+
+    <!-- Typography & Hairlines -->
+    <color name="ms_text_primary">ffffffff</color>
+    <color name="ms_text_secondary">ffd2d8e4</color>
+    <color name="ms_text_muted">ff8d96ab</color>
+    <color name="ms_text_disabled">52ffffff</color>
+
+    <color name="ms_divider">22ffffff</color>
+    <color name="ms_outline">ff5c657a</color>
+    <color name="ms_outline_variant">26ffffff</color>
+
+    <!-- Scrims -->
+    <color name="ms_scrim_strong">d9000000</color>
+    <color name="ms_scrim_mid">99000000</color>
+    <color name="ms_scrim_soft">55000000</color>
+    <color name="ms_transparent">00000000</color>
+</colors>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- P1.6: Apple TV Borderless SettingsCategory — ZERO giant panel boxes, clean 1px hairline divider, all Kodi 22 template IDs preserved -->
+    <defaultcontrol>3</defaultcontrol>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
+        </control>
+
+        <control type="group">
+            <include>MS_AmbientGlow</include>
+
+            <!-- Header -->
+            <control type="button" id="9598">
+                <left>48</left><top>36</top><width>48</width><height>48</height>
+                <label/>
+                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus>
+                <texturenofocus/>
+                <onright>3</onright><ondown>3</ondown>
+                <onclick>Action(Back)</onclick>
+            </control>
+            <control type="image"><left>58</left><top>46</top><width>28</width><height>28</height><texture colordiffuse="ms_text_primary">icons/phosphor/arrow_left.png</texture></control>
+
+            <control type="label">
+                <left>116</left><top>36</top><width>1100</width><height>48</height>
+                <font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$LOCALIZE[5]$INFO[Control.GetLabel(2), · ]</label>
+            </control>
+            <control type="label" id="2"><visible>false</visible></control>
+
+            <control type="label">
+                <left>1520</left><top>42</top><width>240</width><height>36</height>
+                <align>right</align><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor>
+                <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
+            </control>
+            <control type="label">
+                <left>1768</left><top>42</top><width>104</width><height>36</height>
+                <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[System.Time(HH:mm)]</label>
+            </control>
+            <control type="image"><left>48</left><top>104</top><width>1824</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Colonna SX borderless: Categorie (id="3") + Livello (id="20") -->
+            <control type="grouplist" id="3">
+                <description>Categories Area</description>
+                <left>48</left><top>124</top><width>380</width><height>780</height>
+                <orientation>vertical</orientation><itemgap>4</itemgap>
+                <onleft>5</onleft><onright>5</onright><onup>3</onup><ondown>20</ondown>
+            </control>
+            <control type="button" id="10">
+                <description>Default Category Button</description>
+                <width>380</width><height>54</height>
+                <align>left</align><textoffsetx>20</textoffsetx>
+                <font>ms_btn_md</font>
+                <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <texturefocus border="10">ui/row_focus.png</texturefocus>
+                <texturenofocus/>
+            </control>
+
+            <control type="image"><left>48</left><top>922</top><width>380</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="radiobutton" id="20">
+                <left>48</left><top>940</top><width>380</width><height>54</height>
+                <align>left</align><aligny>center</aligny><textoffsetx>56</textoffsetx>
+                <font>ms_btn_md</font>
+                <textcolor>ms_focus</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <texturefocus border="10">ui/row_focus.png</texturefocus>
+                <texturenofocus/>
+                <radioposx>18</radioposx><radioposy>15</radioposy><radiowidth>26</radiowidth><radioheight>26</radioheight>
+                <textureradioonfocus colordiffuse="ms_text_primary">icons/phosphor/sliders.png</textureradioonfocus>
+                <textureradioonnofocus colordiffuse="ms_focus">icons/phosphor/sliders.png</textureradioonnofocus>
+                <textureradioofffocus colordiffuse="ms_text_primary">icons/phosphor/sliders.png</textureradioofffocus>
+                <textureradiooffnofocus colordiffuse="ms_focus">icons/phosphor/sliders.png</textureradiooffnofocus>
+                <onleft>5</onleft><onright>5</onright><onup>3</onup><ondown>3</ondown>
+                <onclick>SettingsLevelChange</onclick>
+            </control>
+
+            <!-- Singolo divisore verticale hairline Apple TV -->
+            <control type="image"><left>460</left><top>124</top><width>1</width><height>904</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Colonna DX borderless: Controlli (id="5") + Descrizione (id="6") -->
+            <control type="grouplist" id="5">
+                <description>control area</description>
+                <left>496</left><top>124</top><width>1352</width><height>756</height>
+                <orientation>vertical</orientation><itemgap>4</itemgap>
+                <pagecontrol>60</pagecontrol>
+                <onleft>3</onleft><onright>60</onright><onup>5</onup><ondown>5</ondown>
+            </control>
+
+            <control type="scrollbar" id="60">
+                <left>1866</left><top>124</top><width>6</width><height>756</height>
+                <orientation>vertical</orientation>
+                <onleft>5</onleft><onright>3</onright>
+                <showonepage>false</showonepage>
+            </control>
+
+            <!-- Template cloning Kodi 22 (IDs 7, 8, 9, 11, 12, 13, 14, 15) — Borderless Apple TV -->
+            <control type="button" id="7">
+                <height>54</height>
+                <font>ms_btn_md</font><align>left</align><textoffsetx>20</textoffsetx>
+                <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <texturefocus border="10">ui/row_focus.png</texturefocus>
+                <texturenofocus/>
+            </control>
+            <control type="radiobutton" id="8">
+                <height>54</height>
+                <font>ms_btn_md</font><align>left</align><textoffsetx>20</textoffsetx>
+                <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <radioposx>1272</radioposx><radiowidth>54</radiowidth><radioheight>28</radioheight>
+                <textureradioonfocus colordiffuse="ms_accent_light">ui/toggle_on.png</textureradioonfocus>
+                <textureradioonnofocus colordiffuse="ms_accent">ui/toggle_on.png</textureradioonnofocus>
+                <textureradioofffocus>ui/toggle_off.png</textureradioofffocus>
+                <textureradiooffnofocus>ui/toggle_off.png</textureradiooffnofocus>
+                <texturefocus border="10">ui/row_focus.png</texturefocus>
+                <texturenofocus/>
+            </control>
+            <control type="spincontrolex" id="9"><height>54</height></control>
+            <control type="image" id="11"><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="edit" id="12">
+                <height>54</height>
+                <font>ms_btn_md</font><align>left</align><textoffsetx>20</textoffsetx>
+                <textcolor>ms_text_primary</textcolor>
+                <texturefocus border="10">ui/row_focus.png</texturefocus>
+                <texturenofocus/>
+            </control>
+            <control type="sliderex" id="13">
+                <height>54</height><textwidth>820</textwidth><sliderwidth>240</sliderwidth>
+            </control>
+            <control type="label" id="14">
+                <height>40</height><textoffsetx>20</textoffsetx><textoffsety>8</textoffsety>
+                <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+            </control>
+            <control type="colorbutton" id="15">
+                <height>54</height>
+                <font>ms_btn_md</font><align>left</align><textoffsetx>20</textoffsetx>
+                <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <texturefocus border="10">ui/row_focus.png</texturefocus>
+                <texturenofocus/>
+            </control>
+
+            <!-- Descrizione opzione focalizzata (id="6") -->
+            <control type="image"><left>496</left><top>900</top><width>1376</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="textbox" id="6">
+                <description>description area</description>
+                <left>496</left><top>918</top><width>1376</width><height>106</height>
+                <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                <autoscroll time="3000" delay="4000" repeat="4000">true</autoscroll>
+            </control>
+        </control>
+    </controls>
+</window>

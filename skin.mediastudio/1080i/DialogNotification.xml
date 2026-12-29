@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-09.1 P1.10: Unified OLED Glass Toast Notification (fadelabel 401/402 for long add-on messages, zero collision with ExtendedProgressBar) -->
+    <controls>
+        <control type="group">
+            <left>1320</left><top>32</top><width>568</width><height>104</height>
+            <animation effect="slide" start="60,0" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowClose</animation>
+
+            <control type="image"><width>568</width><height>104</height><texture border="10" colordiffuse="eb080b12">ui/fill_r10.png</texture></control>
+            <control type="image"><width>568</width><height>104</height><texture border="14">ui/glass_toast.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><left>0</left><top>18</top><width>4</width><height>68</height><texture colordiffuse="ms_accent">colors/white.png</texture></control>
+
+            <control type="image" id="400">
+                <left>22</left><top>26</top><width>52</width><height>52</height>
+                <aspectratio>keep</aspectratio>
+                <texture fallback="icons/phosphor_lg/info.png">icons/phosphor_lg/info.png</texture>
+            </control>
+            <control type="fadelabel" id="401">
+                <left>90</left><top>20</top><width>456</width><height>32</height>
+                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                <scrollout>false</scrollout><pauseatend>2000</pauseatend>
+            </control>
+            <control type="fadelabel" id="402">
+                <left>90</left><top>54</top><width>456</width><height>30</height>
+                <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                <scrollout>false</scrollout><pauseatend>2000</pauseatend>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-10.2 P1 §15: Right-Side OLED Glass Context Drawer with Persistent Selected-Item Header + 100% Native & Add-on Actions (id=996/1000) -->
+    <defaultcontrol>996</defaultcontrol>
+    <coordinates>
+        <left>0</left>
+        <top>0</top>
+        <origin x="1380" y="0">true</origin>
+    </coordinates>
+    <controls>
+        <!-- Dim backdrop scrim + click-outside close -->
+        <control type="image">
+            <left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
+            <texture colordiffuse="99000000">colors/white.png</texture>
+        </control>
+        <control type="button">
+            <left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
+            <texturefocus/><texturenofocus/>
+            <onclick>Action(close)</onclick>
+        </control>
+
+        <!-- Right-Side OLED Glass Panel (origin locked at x=1380, y=0 -> always anchored to right edge!) -->
+        <control type="group">
+            <left>0</left><top>0</top><width>540</width><height>1080</height>
+            <animation effect="slide" start="60,0" end="0,0" time="160" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+
+            <control type="image" id="999">
+                <left>0</left><top>0</top><width>540</width><height>1080</height>
+                <texture>ui/glass_drawer.png</texture>
+                <visible>!Skin.HasSetting(ms_fx_no_glass)</visible>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>540</width><height>1080</height>
+                <texture colordiffuse="ff0b0d14">colors/white.png</texture>
+                <visible>Skin.HasSetting(ms_fx_no_glass)</visible>
+            </control>
+            <control type="image"><left>0</left><top>0</top><width>1</width><height>1080</height><texture colordiffuse="33ffffff">colors/white.png</texture></control>
+
+            <!-- Persistent Selected-Item Header (Poster/Thumb + Title + Year/Duration + Watch Status) -->
+            <control type="group">
+                <left>28</left><top>34</top><width>484</width><height>126</height>
+                <control type="image">
+                    <left>0</left><top>0</top><width>80</width><height>120</height>
+                    <texture diffuse="ui/mask_2x3.png">colors/surface.png</texture>
+                </control>
+                <control type="image">
+                    <left>0</left><top>0</top><width>80</width><height>120</height>
+                    <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="label">
+                    <left>98</left><top>6</top><width>386</width><height>56</height>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><wrapmultiline>true</wrapmultiline>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="label">
+                    <left>98</left><top>66</top><width>386</width><height>26</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins), · , min]</label>
+                    <visible>!String.IsEmpty(ListItem.Year) | Integer.IsGreater(ListItem.Duration(mins),0)</visible>
+                </control>
+                <control type="label">
+                    <left>98</left><top>94</top><width>386</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <label>$VAR[VideoInfoWatchStatusVar]</label>
+                    <visible>!String.IsEmpty(ListItem.DBType)</visible>
+                </control>
+            </control>
+
+            <control type="image"><left>28</left><top>174</top><width>484</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Native Kodi + Add-on Action List (id="996", scrollable, all native actions preserved!) -->
+            <control type="grouplist" id="996">
+                <left>24</left><top>192</top><width>492</width><height>854</height>
+                <orientation>vertical</orientation>
+                <itemgap>4</itemgap>
+                <onup>996</onup>
+                <ondown>996</ondown>
+            </control>
+        </control>
+
+        <!-- Template button id="1000" (Unified Medium 500, crisp focus!) -->
+        <control type="button" id="1000">
+            <width>492</width>
+            <height>52</height>
+            <align>left</align>
+            <textoffsetx>20</textoffsetx>
+            <font>ms_btn_md</font>
+            <textcolor>ms_text_secondary</textcolor>
+            <focusedcolor>ms_text_primary</focusedcolor>
+            <texturefocus border="10">ui/row_focus.png</texturefocus>
+            <texturenofocus/>
+        </control>
+    </controls>
+</window>

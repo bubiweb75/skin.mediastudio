@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-09.1 P1.10: OLED Glass Background Progress Toast (positioned cleanly below DialogNotification, rounded-end progress bar) -->
+    <controls>
+        <control type="group">
+            <left>1320</left><top>148</top><width>568</width><height>106</height>
+            <animation effect="slide" start="60,0" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowClose</animation>
+
+            <control type="image"><width>568</width><height>106</height><texture border="14">ui/glass_toast.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>568</width><height>106</height><texture border="10" colordiffuse="ff0c1018">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><left>0</left><top>18</top><width>4</width><height>70</height><texture colordiffuse="ms_focus">colors/white.png</texture></control>
+
+            <control type="label" id="30">
+                <left>24</left><top>14</top><width>520</width><height>30</height>
+                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+            </control>
+            <control type="label" id="31">
+                <left>24</left><top>44</top><width>520</width><height>26</height>
+                <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+            </control>
+            <control type="progress" id="32">
+                <left>24</left><top>80</top><width>520</width><height>8</height>
+                <texturebg border="3">ui/prog_track.png</texturebg>
+                <midtexture border="3" colordiffuse="ms_progress">ui/prog_fill.png</midtexture>
+            </control>
+        </control>
+    </controls>
+</window>

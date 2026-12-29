@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-10.3: Real Vertical Scrolling Home (8 Configurable Library Rows) + Apple TV Cinematic Hero + Zero-Clipping Glass Sidebar + Kodi 22 Weather Header -->
+    <defaultcontrol always="true">9011</defaultcontrol>
+    <onload condition="!String.IsEmpty(Weather.Plugin) + !Weather.IsFetched">Weather.Refresh</onload>
+    <controls>
+        <!-- Canvas Pure Black OLED -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
+        </control>
+
+        <!-- Dynamic Full-Bleed Fanart Backdrop with Cinematic Crossfade -->
+        <control type="image">
+            <left>104</left><top>0</top><width>1816</width><height>820</height>
+            <texture background="true">$VAR[HeroBackdropVar]</texture>
+            <aspectratio align="right" aligny="top">scale</aspectratio>
+            <fadetime>360</fadetime>
+            <visible>!Skin.HasSetting(ms_perf_light)</visible>
+        </control>
+
+        <!-- Ambient Glow 2.0 -->
+        <include>MS_AmbientGlow</include>
+
+        <!-- Multi-stop Cinematic Scrims (guaranteed readability even on snow/bright sky fanarts!) -->
+        <control type="image"><left>104</left><top>0</top><width>1480</width><height>820</height><texture>colors/scrim_hero_left.png</texture></control>
+        <control type="image"><left>104</left><top>0</top><width>1180</width><height>820</height><texture colordiffuse="88000000">colors/scrim_hero_left.png</texture></control>
+        <control type="image"><left>104</left><top>0</top><width>1816</width><height>820</height><texture>colors/scrim_hero_bottom.png</texture></control>
+        <control type="image"><left>104</left><top>0</top><width>1816</width><height>160</height><texture>colors/scrim_top.png</texture></control>
+
+        <!-- Scroll-reactive Backdrop Dimming when browsing rows 2..8 -->
+        <control type="image">
+            <left>104</left><top>0</top><width>1816</width><height>1080</height>
+            <texture colordiffuse="bb000000">colors/white.png</texture>
+            <visible>Control.HasFocus(502) | Control.HasFocus(512) | Control.HasFocus(503) | Control.HasFocus(513) | Control.HasFocus(504) | Control.HasFocus(514) | Control.HasFocus(505) | Control.HasFocus(515) | Control.HasFocus(506) | Control.HasFocus(516) | Control.HasFocus(507) | Control.HasFocus(517) | Control.HasFocus(508) | Control.HasFocus(518)</visible>
+            <animation effect="fade" start="0" end="100" time="260" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="220" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Hidden</animation>
+        </control>
+
+        <!-- ====================================================================== -->
+        <!-- P0.1 + P0.3: SCROLLABLE VERTICAL GROUPLIST (Hero + 8 Real Configurable Rows + Responsive Sidebar Push!) -->
+        <!-- ====================================================================== -->
+        <control type="grouplist" id="5000">
+            <include>MS_SafeAreaHome</include>
+            <orientation>vertical</orientation>
+            <itemgap>10</itemgap>
+            <scrolltime tween="cubic" easing="out">280</scrolltime>
+            <pagecontrol>5099</pagecontrol>
+            <onleft>9001</onleft>
+
+            <!-- CHILD 0: APPLE TV / MASTERWORK CINEMATIC HERO STAGE (height=526, aligned at x=144 collapsed / 312 expanded) -->
+            <control type="group" id="5001">
+                <left>20</left><width>1680</width><height>526</height>
+
+                <!-- P1.5: Configurable ClearLogo (auto / text / both) + Crisp Shadow over Fanart -->
+                <control type="image">
+                    <left>0</left><top>104</top><width>520</width><height>92</height>
+                    <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                    <texture background="true">$VAR[HeroClearlogoVar]</texture>
+                    <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
+                </control>
+                <control type="label">
+                    <left>0</left><top>128</top><width>1100</width><height>72</height>
+                    <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$VAR[HeroTitleVar]</label>
+                    <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),text) | [String.IsEmpty(Container(502).ListItem.Art(clearlogo)) + String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
+                </control>
+                <control type="label">
+                    <left>2</left><top>198</top><width>1100</width><height>26</height>
+                    <font>ms_label_lg</font><textcolor>ms_text_secondary</textcolor><shadowcolor>99000000</shadowcolor>
+                    <label>$VAR[HeroTitleVar]</label>
+                    <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),both) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
+                </control>
+
+                <!-- Riga 1: Metadati Editoriali (Anno · Genere · 2h 28min · ★ 8.6) -->
+                <control type="grouplist">
+                    <left>2</left><top>226</top><width>1240</width><height>30</height>
+                    <orientation>horizontal</orientation><itemgap>14</itemgap>
+                    <control type="label">
+                        <width>auto</width><height>30</height>
+                        <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>88000000</shadowcolor>
+                        <label>$VAR[HeroMetaEditorialVar]</label>
+                    </control>
+                    <control type="group">
+                        <visible>!String.IsEmpty(Container(502).ListItem.Rating) | !String.IsEmpty(Container(501).ListItem.Rating)</visible>
+                        <width>82</width><height>30</height>
+                        <control type="image"><left>0</left><top>5</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/star_fill.png</texture></control>
+                        <control type="label"><left>26</left><width>54</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><shadowcolor>88000000</shadowcolor><label>$VAR[HeroRatingVar]</label></control>
+                    </control>
+                </control>
+
+                <!-- Riga 2: MS-10.4 Technical Badge System (1:1 active container visibility -> ZERO empty pills ever!) -->
+                <control type="grouplist">
+                    <left>2</left><top>264</top><width>1180</width><height>28</height>
+                    <orientation>horizontal</orientation><itemgap>8</itemgap>
+                    <control type="button">
+                        <visible>[Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.VideoResolution)] | [!Control.HasFocus(501) + !String.IsEmpty(Container(502).ListItem.VideoResolution)]</visible>
+                        <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                        <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                        <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                        <label>$VAR[HeroResOnlyVar]</label>
+                    </control>
+                    <control type="button">
+                        <visible>[Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.HdrType)] | [!Control.HasFocus(501) + !String.IsEmpty(Container(502).ListItem.HdrType)]</visible>
+                        <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                        <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                        <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                        <label>$VAR[HeroHdrOnlyVar]</label>
+                    </control>
+                    <control type="button">
+                        <visible>[Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.VideoCodec)] | [!Control.HasFocus(501) + !String.IsEmpty(Container(502).ListItem.VideoCodec)]</visible>
+                        <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                        <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                        <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                        <label>$VAR[HeroVCodecVar]</label>
+                    </control>
+                    <control type="button">
+                        <visible>[Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.AudioCodec)] | [!Control.HasFocus(501) + !String.IsEmpty(Container(502).ListItem.AudioCodec)]</visible>
+                        <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                        <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                        <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                        <label>$VAR[HeroACodecVar]</label>
+                    </control>
+                    <control type="button">
+                        <visible>[Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.AudioChannels)] | [!Control.HasFocus(501) + !String.IsEmpty(Container(502).ListItem.AudioChannels)]</visible>
+                        <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                        <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                        <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                        <label>$VAR[HeroAChVar]</label>
+                    </control>
+                </control>
+
+                <!-- MS-10.4 E: Exact 4-line plot box (4 x 37.52px = 150.1px -> height=152px, ZERO clipped bottom line before autoscroll!) -->
+                <control type="textbox">
+                    <left>2</left><top>300</top><width>980</width><height>152</height>
+                    <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>88000000</shadowcolor>
+                    <autoscroll delay="4500" time="2200" repeat="6000">true</autoscroll>
+                    <label>$VAR[HeroPlotVar]</label>
+                </control>
+
+                <!-- MS-09.2 P1: Refined Apple TV / MasterWork Primary CTA (46px, Medium 500) + Matching OLED Glass Icon Buttons -->
+                <control type="group">
+                    <left>0</left><top>462</top><width>480</width><height>60</height>
+
+                    <control type="group">
+                        <control type="image">
+                            <left>-20</left><top>-14</top><width>232</width><height>82</height>
+                            <texture border="28">ui/cta_shadow.png</texture>
+                            <visible>Control.HasFocus(9011)</visible>
+                        </control>
+                        <control type="button" id="9011">
+                            <left>0</left><top>4</top><width>192</width>
+                            <include>MS_BtnPrimaryStyle</include>
+                            <align>left</align><textoffsetx>50</textoffsetx><scroll>false</scroll>
+                            <label>$VAR[HeroPlayLabelVar]</label>
+                            <onleft>9001</onleft><onright>9012</onright>
+                            <ondown condition="Control.IsVisible(501)">501</ondown>
+                            <ondown condition="Control.IsVisible(511)">511</ondown>
+                            <ondown condition="Control.IsVisible(502)">502</ondown>
+                            <ondown condition="Control.IsVisible(512)">512</ondown>
+                            <ondown condition="Control.IsVisible(503)">503</ondown>
+                            <ondown condition="Control.IsVisible(513)">513</ondown>
+                            <ondown condition="Control.IsVisible(504)">504</ondown>
+                            <ondown condition="Control.IsVisible(514)">514</ondown>
+                            <ondown condition="Control.IsVisible(505)">505</ondown>
+                            <ondown condition="Control.IsVisible(515)">515</ondown>
+                            <ondown condition="Control.IsVisible(506)">506</ondown>
+                            <ondown condition="Control.IsVisible(516)">516</ondown>
+                            <ondown condition="Control.IsVisible(507)">507</ondown>
+                            <ondown condition="Control.IsVisible(517)">517</ondown>
+                            <ondown condition="Control.IsVisible(508)">508</ondown>
+                            <ondown>518</ondown>
+                            <onclick>PlayMedia($VAR[HeroPlayPathVar],resume)</onclick>
+                        </control>
+                        <control type="image">
+                            <left>22</left><top>18</top><width>18</width><height>18</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="ms_cta_fg">icons/phosphor/play.png</texture>
+                        </control>
+                    </control>
+
+                    <!-- Secondary Glass Icon Button: Dettagli -->
+                    <control type="group">
+                        <left>206</left>
+                        <control type="button" id="9012">
+                            <left>0</left><top>4</top>
+                            <include>MS_BtnIconGlassStyle</include>
+                            <onleft>9011</onleft><onright>9013</onright>
+                            <ondown condition="Control.IsVisible(501)">501</ondown>
+                            <ondown condition="Control.IsVisible(511)">511</ondown>
+                            <ondown condition="Control.IsVisible(502)">502</ondown>
+                            <ondown condition="Control.IsVisible(512)">512</ondown>
+                            <ondown condition="Control.IsVisible(503)">503</ondown>
+                            <ondown condition="Control.IsVisible(504)">504</ondown>
+                            <ondown condition="Control.IsVisible(505)">505</ondown>
+                            <ondown condition="Control.IsVisible(506)">506</ondown>
+                            <ondown condition="Control.IsVisible(507)">507</ondown>
+                            <ondown>508</ondown>
+                            <onclick condition="Control.IsVisible(501)">SetFocus(501)</onclick>
+                            <onclick condition="!Control.IsVisible(501) + Control.IsVisible(511)">SetFocus(511)</onclick>
+                            <onclick condition="!Control.IsVisible(501) + !Control.IsVisible(511) + Control.IsVisible(502)">SetFocus(502)</onclick>
+                            <onclick condition="!Control.IsVisible(501) + !Control.IsVisible(511) + !Control.IsVisible(502) + Control.IsVisible(512)">SetFocus(512)</onclick>
+                            <onclick>Action(Info)</onclick>
+                        </control>
+                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ffffffff">icons/phosphor/info.png</texture></control>
+                    </control>
+
+                    <!-- Secondary Glass Icon Button: Personalizza Home -->
+                    <control type="group">
+                        <left>264</left>
+                        <control type="button" id="9013">
+                            <left>0</left><top>4</top>
+                            <include>MS_BtnIconGlassStyle</include>
+                            <onleft>9012</onleft>
+                            <ondown condition="Control.IsVisible(501)">501</ondown>
+                            <ondown condition="Control.IsVisible(511)">511</ondown>
+                            <ondown condition="Control.IsVisible(502)">502</ondown>
+                            <ondown condition="Control.IsVisible(512)">512</ondown>
+                            <ondown condition="Control.IsVisible(503)">503</ondown>
+                            <ondown condition="Control.IsVisible(504)">504</ondown>
+                            <ondown condition="Control.IsVisible(505)">505</ondown>
+                            <ondown condition="Control.IsVisible(506)">506</ondown>
+                            <ondown condition="Control.IsVisible(507)">507</ondown>
+                            <ondown>508</ondown>
+                            <onclick>ActivateWindow(1117)</onclick>
+                        </control>
+                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ffffffff">icons/phosphor/sliders.png</texture></control>
+                    </control>
+                </control>
+            </control>
+
+            <!-- ====================================================================== -->
+            <!-- ROW 1..8: Exact-Fit Carousels (4x384=1536 Landscape / 6x256=1536 Poster) + Dynamic OLED Glass Chevrons! -->
+            <!-- ====================================================================== -->
+            <control type="label" id="5901">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle1]</label>
+                <visible>!Skin.HasSetting(ms_h1_hide) + !Skin.HasSetting(ms_hide_continue) + [Integer.IsGreater(Container(501).NumItems,0) | Integer.IsGreater(Container(511).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5801">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h1_hide) + !Skin.HasSetting(ms_hide_continue) + !String.IsEqual(Skin.String(ms_h1_layout),poster) + [Integer.IsGreater(Container(501).NumItems,0) | Container(501).IsUpdating]</visible>
+                <control type="panel" id="501">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(502)">502</ondown>
+                    <ondown condition="Control.IsVisible(512)">512</ondown>
+                    <ondown condition="Control.IsVisible(503)">503</ondown>
+                    <ondown condition="Control.IsVisible(513)">513</ondown>
+                    <ondown condition="Control.IsVisible(504)">504</ondown>
+                    <ondown condition="Control.IsVisible(514)">514</ondown>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath1]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="501"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="501"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+            <control type="group" id="5811">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h1_hide) + !Skin.HasSetting(ms_hide_continue) + String.IsEqual(Skin.String(ms_h1_layout),poster) + [Integer.IsGreater(Container(511).NumItems,0) | Container(511).IsUpdating]</visible>
+                <control type="panel" id="511">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(502)">502</ondown>
+                    <ondown condition="Control.IsVisible(512)">512</ondown>
+                    <ondown condition="Control.IsVisible(503)">503</ondown>
+                    <ondown condition="Control.IsVisible(513)">513</ondown>
+                    <ondown condition="Control.IsVisible(504)">504</ondown>
+                    <ondown condition="Control.IsVisible(514)">514</ondown>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath1]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="511"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="511"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+
+            <!-- ROW 2 -->
+            <control type="label" id="5902">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle2]</label>
+                <visible>!Skin.HasSetting(ms_h2_hide) + !Skin.HasSetting(ms_hide_recent_movies) + [Integer.IsGreater(Container(502).NumItems,0) | Integer.IsGreater(Container(512).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5802">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h2_hide) + !Skin.HasSetting(ms_hide_recent_movies) + !String.IsEqual(Skin.String(ms_h2_layout),landscape) + [Integer.IsGreater(Container(502).NumItems,0) | Container(502).IsUpdating]</visible>
+                <control type="panel" id="502">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(503)">503</ondown>
+                    <ondown condition="Control.IsVisible(513)">513</ondown>
+                    <ondown condition="Control.IsVisible(504)">504</ondown>
+                    <ondown condition="Control.IsVisible(514)">514</ondown>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath2]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="502"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="502"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+            <control type="group" id="5812">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h2_hide) + !Skin.HasSetting(ms_hide_recent_movies) + String.IsEqual(Skin.String(ms_h2_layout),landscape) + [Integer.IsGreater(Container(512).NumItems,0) | Container(512).IsUpdating]</visible>
+                <control type="panel" id="512">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(503)">503</ondown>
+                    <ondown condition="Control.IsVisible(513)">513</ondown>
+                    <ondown condition="Control.IsVisible(504)">504</ondown>
+                    <ondown condition="Control.IsVisible(514)">514</ondown>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath2]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="512"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="512"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+
+            <!-- ROW 3 -->
+            <control type="label" id="5903">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle3]</label>
+                <visible>!Skin.HasSetting(ms_h3_hide) + !Skin.HasSetting(ms_hide_next_ep) + [Integer.IsGreater(Container(503).NumItems,0) | Integer.IsGreater(Container(513).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5803">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h3_hide) + !Skin.HasSetting(ms_hide_next_ep) + !String.IsEqual(Skin.String(ms_h3_layout),poster) + [Integer.IsGreater(Container(503).NumItems,0) | Container(503).IsUpdating]</visible>
+                <control type="panel" id="503">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(504)">504</ondown>
+                    <ondown condition="Control.IsVisible(514)">514</ondown>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath3]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="503"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="503"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+            <control type="group" id="5813">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h3_hide) + !Skin.HasSetting(ms_hide_next_ep) + String.IsEqual(Skin.String(ms_h3_layout),poster) + [Integer.IsGreater(Container(513).NumItems,0) | Container(513).IsUpdating]</visible>
+                <control type="panel" id="513">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(504)">504</ondown>
+                    <ondown condition="Control.IsVisible(514)">514</ondown>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath3]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="513"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="513"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+
+            <!-- ROW 4 -->
+            <control type="label" id="5904">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle4]</label>
+                <visible>!Skin.HasSetting(ms_h4_hide) + !Skin.HasSetting(ms_hide_recent_tv) + [Integer.IsGreater(Container(504).NumItems,0) | Integer.IsGreater(Container(514).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5804">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h4_hide) + !Skin.HasSetting(ms_hide_recent_tv) + !String.IsEqual(Skin.String(ms_h4_layout),landscape) + [Integer.IsGreater(Container(504).NumItems,0) | Container(504).IsUpdating]</visible>
+                <control type="panel" id="504">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath4]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="504"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="504"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+            <control type="group" id="5814">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h4_hide) + !Skin.HasSetting(ms_hide_recent_tv) + String.IsEqual(Skin.String(ms_h4_layout),landscape) + [Integer.IsGreater(Container(514).NumItems,0) | Container(514).IsUpdating]</visible>
+                <control type="panel" id="514">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(505)">505</ondown>
+                    <ondown condition="Control.IsVisible(515)">515</ondown>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath4]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="514"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="514"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+
+            <!-- ROW 5 -->
+            <control type="label" id="5905">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle5]</label>
+                <visible>!Skin.HasSetting(ms_h5_hide) + [Integer.IsGreater(Container(505).NumItems,0) | Integer.IsGreater(Container(515).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5805">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h5_hide) + !String.IsEqual(Skin.String(ms_h5_layout),landscape) + [Integer.IsGreater(Container(505).NumItems,0) | Container(505).IsUpdating]</visible>
+                <control type="panel" id="505">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath5]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="505"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="505"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+            <control type="group" id="5815">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h5_hide) + String.IsEqual(Skin.String(ms_h5_layout),landscape) + [Integer.IsGreater(Container(515).NumItems,0) | Container(515).IsUpdating]</visible>
+                <control type="panel" id="515">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(506)">506</ondown>
+                    <ondown condition="Control.IsVisible(516)">516</ondown>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath5]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="515"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="515"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+
+            <!-- ROW 6 -->
+            <control type="label" id="5906">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle6]</label>
+                <visible>!Skin.HasSetting(ms_h6_hide) + [Integer.IsGreater(Container(506).NumItems,0) | Integer.IsGreater(Container(516).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5806">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h6_hide) + !String.IsEqual(Skin.String(ms_h6_layout),landscape) + [Integer.IsGreater(Container(506).NumItems,0) | Container(506).IsUpdating]</visible>
+                <control type="panel" id="506">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup condition="Control.IsVisible(505)">505</onup>
+                    <onup condition="Control.IsVisible(515)">515</onup>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath6]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="506"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="506"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+            <control type="group" id="5816">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h6_hide) + String.IsEqual(Skin.String(ms_h6_layout),landscape) + [Integer.IsGreater(Container(516).NumItems,0) | Container(516).IsUpdating]</visible>
+                <control type="panel" id="516">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup condition="Control.IsVisible(505)">505</onup>
+                    <onup condition="Control.IsVisible(515)">515</onup>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(507)">507</ondown>
+                    <ondown condition="Control.IsVisible(517)">517</ondown>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath6]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="516"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="516"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+
+            <!-- ROW 7 -->
+            <control type="label" id="5907">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle7]</label>
+                <visible>!Skin.HasSetting(ms_h7_hide) + !Skin.HasSetting(ms_hide_suggested) + [Integer.IsGreater(Container(507).NumItems,0) | Integer.IsGreater(Container(517).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5807">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h7_hide) + !Skin.HasSetting(ms_hide_suggested) + !String.IsEqual(Skin.String(ms_h7_layout),landscape) + [Integer.IsGreater(Container(507).NumItems,0) | Container(507).IsUpdating]</visible>
+                <control type="panel" id="507">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup condition="Control.IsVisible(506)">506</onup>
+                    <onup condition="Control.IsVisible(516)">516</onup>
+                    <onup condition="Control.IsVisible(505)">505</onup>
+                    <onup condition="Control.IsVisible(515)">515</onup>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath7]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="507"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="507"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+            <control type="group" id="5817">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h7_hide) + !Skin.HasSetting(ms_hide_suggested) + String.IsEqual(Skin.String(ms_h7_layout),landscape) + [Integer.IsGreater(Container(517).NumItems,0) | Container(517).IsUpdating]</visible>
+                <control type="panel" id="517">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup condition="Control.IsVisible(506)">506</onup>
+                    <onup condition="Control.IsVisible(516)">516</onup>
+                    <onup condition="Control.IsVisible(505)">505</onup>
+                    <onup condition="Control.IsVisible(515)">515</onup>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <ondown condition="Control.IsVisible(508)">508</ondown>
+                    <ondown condition="Control.IsVisible(518)">518</ondown>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath7]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="517"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="517"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+
+            <!-- ROW 8 -->
+            <control type="label" id="5908">
+                <left>20</left><width>900</width><height>34</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$VAR[HomeSlotTitle8]</label>
+                <visible>!Skin.HasSetting(ms_h8_hide) + [Integer.IsGreater(Container(508).NumItems,0) | Integer.IsGreater(Container(518).NumItems,0)]</visible>
+            </control>
+            <control type="group" id="5808">
+                <width>1748</width><height>288</height>
+                <visible>!Skin.HasSetting(ms_h8_hide) + !String.IsEqual(Skin.String(ms_h8_layout),poster) + [Integer.IsGreater(Container(508).NumItems,0) | Container(508).IsUpdating]</visible>
+                <control type="panel" id="508">
+                    <left>8</left><width>1680</width><height>288</height>
+                    <onup condition="Control.IsVisible(507)">507</onup>
+                    <onup condition="Control.IsVisible(517)">517</onup>
+                    <onup condition="Control.IsVisible(506)">506</onup>
+                    <onup condition="Control.IsVisible(516)">516</onup>
+                    <onup condition="Control.IsVisible(505)">505</onup>
+                    <onup condition="Control.IsVisible(515)">515</onup>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath8]</content>
+                    <include content="MS_CardLandscape"><param name="focus_id" value="508"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="508"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="90"/></include>
+            </control>
+            <control type="group" id="5818">
+                <width>1748</width><height>392</height>
+                <visible>!Skin.HasSetting(ms_h8_hide) + String.IsEqual(Skin.String(ms_h8_layout),poster) + [Integer.IsGreater(Container(518).NumItems,0) | Container(518).IsUpdating]</visible>
+                <control type="panel" id="518">
+                    <left>8</left><width>1680</width><height>392</height>
+                    <onup condition="Control.IsVisible(507)">507</onup>
+                    <onup condition="Control.IsVisible(517)">517</onup>
+                    <onup condition="Control.IsVisible(506)">506</onup>
+                    <onup condition="Control.IsVisible(516)">516</onup>
+                    <onup condition="Control.IsVisible(505)">505</onup>
+                    <onup condition="Control.IsVisible(515)">515</onup>
+                    <onup condition="Control.IsVisible(504)">504</onup>
+                    <onup condition="Control.IsVisible(514)">514</onup>
+                    <onup condition="Control.IsVisible(503)">503</onup>
+                    <onup condition="Control.IsVisible(513)">513</onup>
+                    <onup condition="Control.IsVisible(502)">502</onup>
+                    <onup condition="Control.IsVisible(512)">512</onup>
+                    <onup condition="Control.IsVisible(501)">501</onup>
+                    <onup condition="Control.IsVisible(511)">511</onup>
+                    <onup>9011</onup>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9001</onleft>
+                    <content target="videos" limit="15">$VAR[HomeSlotPath8]</content>
+                    <include content="MS_CardPosterHome"><param name="focus_id" value="518"/></include>
+                </control>
+                <include content="MS_CarouselChevrons"><param name="id" value="518"/><param name="left_x" value="0"/><param name="right_x" value="1698"/><param name="top" value="164"/></include>
+            </control>
+
+            <!-- Bottom padding spacer so Row 8 never hugs screen bottom -->
+            <control type="label" id="5999">
+                <width>100</width><height>44</height><label/>
+            </control>
+        </control>
+
+        <!-- Discreet vertical scroll indicator on far right edge (hidden when sidebar expands so zero card overlap) -->
+        <control type="scrollbar" id="5099">
+            <visible>!ControlGroup(9000).HasFocus</visible>
+            <left>1904</left><top>120</top><width>5</width><height>880</height>
+            <orientation>vertical</orientation>
+            <showonepage>false</showonepage>
+        </control>
+
+        <!-- Empty Library State -->
+        <control type="group">
+            <left>152</left><top>580</top><width>900</width><height>180</height>
+            <visible>!Library.HasContent(movies) + !Library.HasContent(tvshows)</visible>
+            <control type="label"><width>860</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31030]</label></control>
+            <control type="label"><top>52</top><width>860</width><height>36</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31032]</label></control>
+        </control>
+
+        <!-- Subtle top gradient behind fixed branding & clock when scrolled -->
+        <control type="image">
+            <left>104</left><top>0</top><width>1816</width><height>96</height>
+            <texture colordiffuse="cc000000">colors/scrim_top.png</texture>
+            <visible>!Control.HasFocus(9011) + !Control.HasFocus(9012) + !Control.HasFocus(9013) + !Control.HasFocus(501) + !Control.HasFocus(511)</visible>
+        </control>
+
+        <!-- Fixed Top-Right Weather (when configured in Kodi), Branding & 24h Clock (NEVER scrolls away!) -->
+        <include>MS_HeaderWeather</include>
+        <control type="label">
+            <left>1580</left><top>38</top><width>180</width><height>36</height>
+            <align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+            <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
+            <visible>!ControlGroup(9000).HasFocus</visible>
+        </control>
+        <control type="label">
+            <left>1768</left><top>38</top><width>104</width><height>36</height>
+            <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+            <label>$INFO[System.Time(HH:mm)]</label>
+        </control>
+
+        <!-- Fixed OLED Glass Sidebar Overlay -->
+        <include>MS_Sidebar</include>
+    </controls>
+</window>

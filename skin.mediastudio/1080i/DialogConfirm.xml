@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- Pattern nativo Estuary 4.1.0: condiviso tra DialogConfirm (12002) e DialogProgress (10101), nessun <defaultcontrol> fisso -->
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="cc000000">colors/white.png</texture>
+        </control>
+        <control type="group">
+            <left>520</left><top>340</top><width>880</width><height>400</height>
+            <control type="image"><width>880</width><height>400</height><texture border="16">ui/glass_modal.png</texture></control>
+            <control type="label" id="1">
+                <left>40</left><top>30</top><width>800</width><height>44</height>
+                <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+            </control>
+            <control type="image"><left>40</left><top>86</top><width>800</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="textbox" id="9">
+                <left>40</left><top>104</top><width>800</width><height>136</height>
+                <font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor>
+                <autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+            </control>
+            <control type="progress" id="20">
+                <left>40</left><top>252</top><width>800</width><height>10</height>
+                <texturebg colordiffuse="44ffffff">colors/white.png</texturebg>
+                <midtexture colordiffuse="ms_progress">colors/white.png</midtexture>
+                <info>System.Progressbar</info>
+            </control>
+            <control type="grouplist" id="9000">
+                <left>40</left><top>300</top><width>800</width><height>56</height>
+                <orientation>horizontal</orientation><itemgap>18</itemgap><align>center</align>
+                <control type="button" id="11">
+                    <width>220</width><height>52</height>
+                    <align>center</align><font>ms_label_lg</font>
+                    <textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus>
+                    <texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                </control>
+                <control type="button" id="10">
+                    <width>220</width><height>52</height>
+                    <align>center</align><font>ms_label_lg</font>
+                    <textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus>
+                    <texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                </control>
+                <control type="button" id="12">
+                    <width>220</width><height>52</height>
+                    <align>center</align><font>ms_label_lg</font>
+                    <textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus>
+                    <texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

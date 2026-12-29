@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">20</defaultcontrol>
+    <controls>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture></control>
+        <control type="group">
+            <include>MS_AmbientGlow</include>
+            <control type="button" id="9598">
+                <left>48</left><top>40</top><width>48</width><height>48</height><label/>
+                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus><texturenofocus/>
+                <onright>20</onright><ondown>20</ondown><onclick>Action(Back)</onclick>
+            </control>
+            <control type="image"><left>58</left><top>50</top><width>28</width><height>28</height><texture colordiffuse="ms_text_primary">icons/phosphor/arrow_left.png</texture></control>
+            <control type="label"><left>116</left><top>38</top><width>900</width><height>48</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[7]</label></control>
+            <control type="label"><left>1780</left><top>44</top><width>96</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
+
+            <!-- Pannello SX (id="20", path id="101") -->
+            <control type="image"><left>48</left><top>116</top><width>896</width><height>916</height><texture border="16">ui/glass_modal.png</texture></control>
+            <control type="label" id="101"><left>76</left><top>136</top><width>760</width><height>34</height><haspath>true</haspath><font>ms_label_md</font><textcolor>ms_focus</textcolor></control>
+            <control type="label"><left>836</left><top>138</top><width>84</width><height>30</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$INFO[Container(20).CurrentItem,,/]$INFO[Container(20).NumItems]</label></control>
+            <control type="image"><left>76</left><top>180</top><width>840</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="list" id="20">
+                <left>72</left><top>198</top><width>836</width><height>804</height>
+                <pagecontrol>60</pagecontrol><scrolltime>200</scrolltime>
+                <onleft>9598</onleft><onright>21</onright><onup>20</onup><ondown>20</ondown>
+                <itemlayout width="836" height="60">
+                    <control type="image"><width>824</width><height>52</height><texture border="10">ui/badge_bg.png</texture></control>
+                    <control type="image"><left>14</left><top>10</top><width>32</width><height>32</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>58</left><width>580</width><height>52</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>648</left><width>158</width><height>52</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                </itemlayout>
+                <focusedlayout width="836" height="60">
+                    <control type="image"><width>824</width><height>52</height><texture border="10">ui/row_focus.png</texture><visible>Control.HasFocus(20)</visible></control>
+                    <control type="image"><width>824</width><height>52</height><texture border="10">ui/sidebar_active_pill.png</texture><visible>!Control.HasFocus(20)</visible></control>
+                    <control type="image"><left>14</left><top>10</top><width>32</width><height>32</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>58</left><width>580</width><height>52</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>648</left><width>158</width><height>52</height><align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                </focusedlayout>
+            </control>
+            <control type="scrollbar" id="60"><left>920</left><top>198</top><width>6</width><height>804</height><orientation>vertical</orientation><showonepage>false</showonepage></control>
+
+            <!-- Pannello DX (id="21", path id="102") -->
+            <control type="image"><left>976</left><top>116</top><width>896</width><height>916</height><texture border="16">ui/glass_modal.png</texture></control>
+            <control type="label" id="102"><left>1004</left><top>136</top><width>760</width><height>34</height><haspath>true</haspath><font>ms_label_md</font><textcolor>ms_focus</textcolor></control>
+            <control type="label"><left>1764</left><top>138</top><width>84</width><height>30</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$INFO[Container(21).CurrentItem,,/]$INFO[Container(21).NumItems]</label></control>
+            <control type="image"><left>1004</left><top>180</top><width>840</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="list" id="21">
+                <left>1000</left><top>198</top><width>836</width><height>804</height>
+                <pagecontrol>61</pagecontrol><scrolltime>200</scrolltime>
+                <onleft>20</onleft><onright>61</onright><onup>21</onup><ondown>21</ondown>
+                <itemlayout width="836" height="60">
+                    <control type="image"><width>824</width><height>52</height><texture border="10">ui/badge_bg.png</texture></control>
+                    <control type="image"><left>14</left><top>10</top><width>32</width><height>32</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>58</left><width>580</width><height>52</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>648</left><width>158</width><height>52</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                </itemlayout>
+                <focusedlayout width="836" height="60">
+                    <control type="image"><width>824</width><height>52</height><texture border="10">ui/row_focus.png</texture><visible>Control.HasFocus(21)</visible></control>
+                    <control type="image"><width>824</width><height>52</height><texture border="10">ui/sidebar_active_pill.png</texture><visible>!Control.HasFocus(21)</visible></control>
+                    <control type="image"><left>14</left><top>10</top><width>32</width><height>32</height><texture fallback="icons/phosphor/folder.png">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
+                    <control type="label"><left>58</left><width>580</width><height>52</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>648</left><width>158</width><height>52</height><align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                </focusedlayout>
+            </control>
+            <control type="scrollbar" id="61"><left>1848</left><top>198</top><width>6</width><height>804</height><orientation>vertical</orientation><showonepage>false</showonepage></control>
+        </control>
+    </controls>
+</window>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-09.1 P1.10: OLED Glass Volume Pill with Phosphor icon & rounded progress bar -->
+    <controls>
+        <control type="group">
+            <left>720</left><top>40</top><width>480</width><height>72</height>
+            <animation effect="fade" start="0" end="100" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowClose</animation>
+
+            <control type="image"><width>480</width><height>72</height><texture border="14">ui/glass_toast.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>480</width><height>72</height><texture border="10" colordiffuse="ff0c1018">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <control type="image">
+                <left>22</left><top>20</top><width>32</width><height>32</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="ms_focus">icons/phosphor/audio.png</texture>
+                <visible>!Player.Muted</visible>
+            </control>
+            <control type="image">
+                <left>22</left><top>20</top><width>32</width><height>32</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="ms_error">icons/phosphor/audio.png</texture>
+                <visible>Player.Muted</visible>
+            </control>
+            <control type="progress" id="1">
+                <left>70</left><top>32</top><width>304</width><height>8</height>
+                <info>Player.Volume</info>
+                <texturebg border="3">ui/prog_track.png</texturebg>
+                <midtexture border="3" colordiffuse="ms_progress">ui/prog_fill.png</midtexture>
+            </control>
+            <control type="label">
+                <left>386</left><top>20</top><width>76</width><height>32</height>
+                <align>right</align><font>ms_label_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[Player.Volume]</label>
+                <visible>!Player.Muted</visible>
+            </control>
+            <control type="label">
+                <left>386</left><top>20</top><width>76</width><height>32</height>
+                <align>right</align><font>ms_label_md</font><textcolor>ms_error</textcolor>
+                <label>Muto</label>
+                <visible>Player.Muted</visible>
+            </control>
+        </control>
+    </controls>
+</window>

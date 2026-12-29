@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include file="Defaults.xml"/>
+    <include file="Variables.xml"/>
+    <include file="Includes_Sidebar.xml"/>
+    <include file="Includes_Cards.xml"/>
+
+    <!-- MS-10.3 P1.6: Responsive Pushing Sidebar (+168px synchronized with 96px -> 264px Sidebar, maximizes usable TV screen width 1680-1708px!) -->
+    <include name="MS_SidebarSlideContent">
+        <animation effect="slide" start="0,0" end="168,0" time="180" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)" reversible="true">Conditional</animation>
+        <animation effect="slide" start="0,0" end="168,0" time="0" condition="ControlGroup(9000).HasFocus + [Skin.HasSetting(ms_fx_no_transitions) | Skin.HasSetting(ms_perf_light)]" reversible="true">Conditional</animation>
+    </include>
+
+    <!-- MS-10.3 P1.6: Optimized Content Safe Area Geometry (1920x1080 TV safe margins 44-54px, zero wasted right/bottom space!) -->
+    <include name="MS_SafeAreaHome">
+        <left>124</left><top>0</top><width>1760</width><height>1080</height>
+        <include>MS_SidebarSlideContent</include>
+    </include>
+    <include name="MS_SafeAreaHeaderAlign">
+        <left>144</left>
+    </include>
+    <include name="MS_SafeAreaCarousel">
+        <left>132</left><width>1680</width>
+    </include>
+    <include name="MS_SafeAreaGrid">
+        <left>132</left><width>1708</width>
+    </include>
+
+    <!-- MS-09.2 P1: Unified Button Design System (Static Medium 500 font, Apple TV / OLED Glass geometry, zero synthetic bold, zero zoom blur) -->
+    <include name="MS_BtnPrimaryStyle">
+        <height>46</height>
+        <font>ms_btn_lg</font>
+        <textcolor>ms_cta_fg</textcolor>
+        <focusedcolor>ms_cta_fg</focusedcolor>
+        <disabledcolor>66080a0f</disabledcolor>
+        <texturefocus border="10">ui/cta_white.png</texturefocus>
+        <texturenofocus border="10" colordiffuse="ccffffff">ui/cta_white.png</texturenofocus>
+    </include>
+    <include name="MS_BtnGlassStyle">
+        <height>46</height>
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_primary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>55ffffff</disabledcolor>
+        <texturefocus border="10">ui/btn_glass_focus.png</texturefocus>
+        <texturenofocus border="10">ui/btn_glass.png</texturenofocus>
+    </include>
+    <include name="MS_BtnIconGlassStyle">
+        <width>46</width><height>46</height>
+        <label/>
+        <texturefocus border="10">ui/btn_glass_focus.png</texturefocus>
+        <texturenofocus border="10">ui/btn_glass.png</texturenofocus>
+    </include>
+    <include name="MS_BtnRowStyle">
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>55ffffff</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+    </include>
+    <include name="MS_BtnTabStyle">
+        <height>44</height>
+        <align>center</align>
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor>
+        <focusedcolor>ms_cta_fg</focusedcolor>
+        <disabledcolor>55ffffff</disabledcolor>
+        <texturefocus border="8">ui/tab_focus.png</texturefocus>
+        <texturenofocus border="8">ui/tab_idle.png</texturenofocus>
+    </include>
+
+    <!-- Non-focusable Dynamic OLED Glass Carousel Scroll Chevrons (visible ONLY when HasPrevious / HasNext, ZERO extra D-pad stops!) -->
+    <include name="MS_CarouselChevrons">
+        <param name="id">501</param>
+        <param name="left_x">0</param>
+        <param name="right_x">1698</param>
+        <param name="top">94</param>
+        <definition>
+            <control type="group">
+                <visible>Control.IsVisible($PARAM[id]) + Container($PARAM[id]).HasPrevious</visible>
+                <left>$PARAM[left_x]</left><top>$PARAM[top]</top><width>44</width><height>44</height>
+                <animation effect="fade" start="0" end="100" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Hidden</animation>
+                <control type="image"><width>44</width><height>44</height><texture>ui/chevron_glass.png</texture></control>
+                <control type="image"><left>12</left><top>12</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/chevron_left.png</texture><visible>Control.HasFocus($PARAM[id])</visible></control>
+                <control type="image"><left>12</left><top>12</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/chevron_left.png</texture><visible>!Control.HasFocus($PARAM[id])</visible></control>
+            </control>
+            <control type="group">
+                <visible>Control.IsVisible($PARAM[id]) + Container($PARAM[id]).HasNext</visible>
+                <left>$PARAM[right_x]</left><top>$PARAM[top]</top><width>44</width><height>44</height>
+                <animation effect="fade" start="0" end="100" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Hidden</animation>
+                <control type="image"><width>44</width><height>44</height><texture>ui/chevron_glass.png</texture></control>
+                <control type="image"><left>12</left><top>12</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/chevron_right.png</texture><visible>Control.HasFocus($PARAM[id])</visible></control>
+                <control type="image"><left>12</left><top>12</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/chevron_right.png</texture><visible>!Control.HasFocus($PARAM[id])</visible></control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Ambient Glow 2.0: Theme-adaptive + configurable intensity (0/25/50/75/100%) + optional Dynamic Artwork Accent -->
+    <include name="MS_AmbientGlow">
+        <control type="group">
+            <visible>!Skin.HasSetting(ms_fx_no_ambient) + !Skin.HasSetting(ms_ambient_off) + !String.IsEqual(Skin.String(ms_glow_intensity),0)</visible>
+            <control type="image">
+                <visible>String.IsEqual(Skin.String(ms_glow_intensity),25)</visible>
+                <left>-240</left><top>-200</top><width>1380</width><height>940</height>
+                <texture colordiffuse="ms_glow_25">ui/tint_glow.png</texture>
+            </control>
+            <control type="image">
+                <visible>String.IsEqual(Skin.String(ms_glow_intensity),50) | String.IsEmpty(Skin.String(ms_glow_intensity))</visible>
+                <left>-240</left><top>-200</top><width>1380</width><height>940</height>
+                <texture colordiffuse="ms_glow_50">ui/tint_glow.png</texture>
+            </control>
+            <control type="image">
+                <visible>String.IsEqual(Skin.String(ms_glow_intensity),75)</visible>
+                <left>-240</left><top>-200</top><width>1420</width><height>980</height>
+                <texture colordiffuse="ms_glow_75">ui/tint_glow.png</texture>
+            </control>
+            <control type="image">
+                <visible>String.IsEqual(Skin.String(ms_glow_intensity),100)</visible>
+                <left>-240</left><top>-200</top><width>1480</width><height>1020</height>
+                <texture colordiffuse="ms_glow_100">ui/tint_glow.png</texture>
+            </control>
+            <control type="image">
+                <visible>Skin.HasSetting(ms_perf_premium) | String.IsEqual(Skin.String(ms_glow_intensity),75) | String.IsEqual(Skin.String(ms_glow_intensity),100)</visible>
+                <left>880</left><top>-240</top><width>1180</width><height>820</height>
+                <texture colordiffuse="ms_glow_25">ui/tint_glow.png</texture>
+            </control>
+            <control type="image">
+                <visible>Skin.HasSetting(ms_dynamic_artwork_accent) + !String.IsEmpty(Window(Home).Property(ms_ambient_dyn_color))</visible>
+                <left>-180</left><top>-180</top><width>1520</width><height>980</height>
+                <texture colordiffuse="$INFO[Window(Home).Property(ms_ambient_dyn_color)]">ui/tint_glow.png</texture>
+                <fadetime>360</fadetime>
+            </control>
+        </control>
+    </include>
+
+    <!-- MS-10.3: Discreet OLED Header Weather Pill (auto-appears when a Kodi weather service is configured & fetched, zero clutter otherwise!) -->
+    <include name="MS_HeaderWeather">
+        <control type="group">
+            <visible>!ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_hide_weather) + [!String.IsEmpty(Weather.Plugin) | Weather.IsFetched | !String.IsEmpty(Window(Weather).Property(Current.Temperature))] + [Weather.IsFetched | !String.IsEmpty(Weather.Data(Current.Temperature)) | !String.IsEmpty(Weather.Temperature) | !String.IsEmpty(Window(Weather).Property(Current.Temperature))]</visible>
+            <left>1060</left><top>38</top><width>516</width><height>36</height>
+            <control type="grouplist">
+                <left>0</left><top>0</top><width>500</width><height>36</height>
+                <orientation>horizontal</orientation><align>right</align><itemgap>10</itemgap>
+                <control type="image">
+                    <top>5</top><width>26</width><height>26</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_focus">$VAR[WeatherIconVar]</texture>
+                </control>
+                <control type="label">
+                    <width>auto</width><height>36</height>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>88000000</shadowcolor>
+                    <label>$VAR[WeatherTempVar]</label>
+                </control>
+                <control type="label">
+                    <visible>!String.IsEmpty(Weather.Data(Current.Condition)) | !String.IsEmpty(Weather.Conditions)</visible>
+                    <width>auto</width><height>36</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><shadowcolor>88000000</shadowcolor>
+                    <label>· $VAR[WeatherCondVar]</label>
+                </control>
+            </control>
+            <control type="image"><left>515</left><top>8</top><width>1</width><height>20</height><texture colordiffuse="33ffffff">colors/white.png</texture></control>
+        </control>
+    </include>
+
+    <!-- MS-10.3 P1.3: Unified Watch Status System 3.0 -->
+    <include name="MS_WatchIndicator">
+        <control type="group">
+            <left>$PARAM[x]</left><top>$PARAM[y]</top><width>34</width><height>34</height>
+            <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+            <control type="image"><width>34</width><height>34</height><texture>ui/watch_glass.png</texture></control>
+
+            <!-- 1. IN CORSO: Anello progressivo nel colore del tema -->
+            <control type="image">
+                <left>0</left><top>0</top><width>34</width><height>34</height>
+                <texture colordiffuse="ms_focus">$VAR[WatchRingPctVar]</texture>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,95)]]] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)]</visible>
+            </control>
+
+            <!-- 2. VISTO / COMPLETATO: Anello completo verde #22C55E con spunta interna (identico diametro/spessore!) -->
+            <control type="image">
+                <left>0</left><top>0</top><width>34</width><height>34</height>
+                <texture colordiffuse="ms_watched_green">ui/ring_watched.png</texture>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(ListItem.PlayCount,0)] + !ListItem.IsResumable] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)]</visible>
+            </control>
+
+            <!-- 3. NON VISTO: Anello neutro discreto (identico diametro/spessore!) -->
+            <control type="image">
+                <left>0</left><top>0</top><width>34</width><height>34</height>
+                <texture colordiffuse="99ffffff">ui/ring_pct_0.png</texture>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + !String.IsEqual(ListItem.Overlay,OverlayWatched.png) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable + Integer.IsEqual(ListItem.PercentPlayed,0)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsEqual(ListItem.Property(WatchedEpisodes),0)]</visible>
+            </control>
+        </control>
+    </include>
+
+    <!-- MS-10.3 P1.7: Real Library Position Indicator (e.g. "84 / 228 · 37%" + proportional thin progress bar, excludes "..", handles empty & 1-item libraries!) -->
+    <include name="MS_LibraryPositionBar">
+        <control type="group">
+            <visible>Integer.IsGreater(Container.NumItems,0)</visible>
+            <left>1468</left><top>1032</top><width>400</width><height>28</height>
+            <control type="label">
+                <left>0</left><top>0</top><width>224</width><height>26</height>
+                <align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                <label>$VAR[LibraryPosTextVar]</label>
+            </control>
+            <!-- Proportional 160px thin track + 20-step (5% precision) real library position fill -->
+            <control type="group">
+                <left>240</left><top>11</top><width>160</width><height>4</height>
+                <control type="image"><width>160</width><height>4</height><texture border="2">ui/prog_track.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),0) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),8)</visible><width>10</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),7) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),13)</visible><width>16</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),12) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),18)</visible><width>24</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),17) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),23)</visible><width>32</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),22) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),28)</visible><width>40</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),27) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),33)</visible><width>48</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),32) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),38)</visible><width>56</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),37) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),43)</visible><width>64</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),42) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),48)</visible><width>72</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),47) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),53)</visible><width>80</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),52) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),58)</visible><width>88</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),57) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),63)</visible><width>96</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),62) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),68)</visible><width>104</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),67) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),73)</visible><width>112</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),72) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),78)</visible><width>120</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),77) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),83)</visible><width>128</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),82) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),88)</visible><width>136</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),87) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),93)</visible><width>144</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),92) + Integer.IsLess(Window(Home).Property(ms_lib_pos_pct),98)</visible><width>152</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+                <control type="image"><visible>Integer.IsGreater(Window(Home).Property(ms_lib_pos_pct),97) | Integer.IsEqual(Container.NumItems,1)</visible><width>160</width><height>4</height><texture border="2" colordiffuse="ms_focus">ui/prog_fill.png</texture></control>
+            </control>
+        </control>
+    </include>
+
+    <!-- Variante inline 24x24 per righe Elenco / Episodi (uniformata agli stessi 3 stati!) -->
+    <include name="MS_WatchIndicatorRow">
+        <control type="group">
+            <left>$PARAM[x]</left><top>$PARAM[y]</top><width>24</width><height>24</height>
+            <visible>!ListItem.IsParentFolder</visible>
+            <control type="image">
+                <width>24</width><height>24</height>
+                <texture colordiffuse="ms_focus">$VAR[WatchRingPctVar]</texture>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + [ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,95)]]] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)]</visible>
+            </control>
+            <control type="image">
+                <width>24</width><height>24</height>
+                <texture colordiffuse="ms_watched_green">ui/ring_watched.png</texture>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(ListItem.PlayCount,0)] + !ListItem.IsResumable] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)]</visible>
+            </control>
+            <control type="image">
+                <width>24</width><height>24</height>
+                <texture colordiffuse="99ffffff">ui/ring_pct_0.png</texture>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEqual(ListItem.Overlay,OverlayWatched.png) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable + Integer.IsEqual(ListItem.PercentPlayed,0)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(WatchedEpisodes),0)]</visible>
+            </control>
+        </control>
+    </include>
+
+    <!-- MS-10.3 P1.4: Unified Adaptive Technical Badge System (ms_badge_bold 17px, uniform neutral ffd8dee9, discrete OLED Glass, width=auto -> ZERO truncation!) -->
+    <include name="MS_TechBadgesItem">
+        <control type="grouplist">
+            <left>$PARAM[x]</left><top>$PARAM[y]</top><width>1240</width><height>28</height>
+            <orientation>horizontal</orientation><itemgap>8</itemgap>
+            <!-- Editorial Rating -->
+            <control type="group">
+                <visible>!String.IsEmpty(ListItem.Rating)</visible>
+                <width>74</width><height>26</height>
+                <control type="image"><left>0</left><top>4</top><width>18</width><height>18</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/star_fill.png</texture></control>
+                <control type="label"><left>24</left><width>48</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Rating]</label></control>
+            </control>
+            <!-- Personal Rating (semantic green) -->
+            <control type="button">
+                <visible>Integer.IsGreater(ListItem.UserRating,0)</visible>
+                <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                <font>ms_badge_bold</font><disabledcolor>ms_watched_green</disabledcolor>
+                <texturenofocus border="6">ui/badge_green_bg.png</texturenofocus>
+                <label>★ $LOCALIZE[31158] $INFO[ListItem.UserRating]/10</label>
+            </control>
+            <!-- Resolution (MS-10.4: zero vertical separator between rating and badges, zero empty badges!) -->
+            <control type="button">
+                <visible>!String.IsEmpty(ListItem.VideoResolution)</visible>
+                <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                <label>$VAR[TechResVar]</label>
+            </control>
+            <!-- HDR -->
+            <control type="button">
+                <visible>!String.IsEmpty(ListItem.HdrType)</visible>
+                <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                <label>$VAR[TechHdrVar]</label>
+            </control>
+            <!-- Video Codec -->
+            <control type="button">
+                <visible>!String.IsEmpty(ListItem.VideoCodec)</visible>
+                <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                <label>$VAR[TechVideoCodecVar]</label>
+            </control>
+            <!-- Audio Codec -->
+            <control type="button">
+                <visible>!String.IsEmpty(ListItem.AudioCodec)</visible>
+                <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                <label>$VAR[TechAudioCodecVar]</label>
+            </control>
+            <!-- Audio Channels -->
+            <control type="button">
+                <visible>!String.IsEmpty(ListItem.AudioChannels)</visible>
+                <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
+                <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
+                <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
+                <label>$VAR[TechAudioChVar]</label>
+            </control>
+        </control>
+    </include>
+</includes>

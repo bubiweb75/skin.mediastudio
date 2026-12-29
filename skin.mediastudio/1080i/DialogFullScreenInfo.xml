@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-09.1 P1.10: OLED Glass FullScreen Info Overlay (Press 'I' during playback) -->
+    <defaultcontrol always="true">999</defaultcontrol>
+    <controls>
+        <control type="button" id="999">
+            <left>-10</left><top>-10</top><width>1</width><height>1</height>
+            <texturefocus/><texturenofocus/>
+            <onclick>Close</onclick>
+        </control>
+        <control type="image">
+            <left>0</left><top>580</top><width>1920</width><height>500</height>
+            <texture>colors/scrim_hero_bottom.png</texture>
+        </control>
+        <control type="group">
+            <left>64</left><top>680</top><width>1792</width><height>344</height>
+            <animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <control type="image"><width>1792</width><height>344</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>1792</width><height>344</height><texture border="10" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <control type="image">
+                <left>28</left><top>28</top><width>192</width><height>288</height>
+                <texture background="true" diffuse="ui/mask_2x3.png">$INFO[VideoPlayer.Cover]</texture>
+                <aspectratio scalediffuse="false">scale</aspectratio>
+            </control>
+            <control type="label">
+                <left>248</left><top>28</top><width>1240</width><height>48</height>
+                <font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[VideoPlayer.Title]</label>
+            </control>
+            <control type="label">
+                <left>248</left><top>80</top><width>1240</width><height>30</height>
+                <font>ms_title_md</font><textcolor>ms_focus</textcolor>
+                <label>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, · ]$INFO[VideoPlayer.VideoResolution, · ,p]$INFO[VideoPlayer.HdrType, · ]$INFO[VideoPlayer.AudioCodec, · ]</label>
+            </control>
+            <control type="textbox">
+                <left>248</left><top>124</top><width>1496</width><height>156</height>
+                <font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor>
+                <autoscroll>false</autoscroll>
+                <label>$INFO[VideoPlayer.Plot]</label>
+            </control>
+            <control type="label">
+                <left>248</left><top>292</top><width>1496</width><height>28</height>
+                <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                <label>$INFO[Player.Time] / $INFO[Player.Duration] · $INFO[Player.FinishTime(HH:mm),Fine prevista: ]</label>
+            </control>
+        </control>
+    </controls>
+</window>

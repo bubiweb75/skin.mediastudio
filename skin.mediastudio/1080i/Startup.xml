@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <onload>RunScript(special://skin/scripts/ms_monitor.py)</onload>
+    <onload condition="!String.IsEmpty(Weather.Plugin)">Weather.Refresh</onload>
+    <onload>ReplaceWindow($INFO[System.StartupWindow])</onload>
+    <controls />
+</window>

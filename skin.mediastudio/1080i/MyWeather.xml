@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-10.3: Pure Black OLED Weather Window for Kodi 22 ("Piers") — Weather.Data(Current.* / Today.* / Daily.*) with legacy fallback -->
+    <defaultcontrol always="true">9101</defaultcontrol>
+    <onload condition="!String.IsEmpty(Weather.Plugin) + !Weather.IsFetched">Weather.Refresh</onload>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
+        </control>
+
+        <control type="group">
+            <include>MS_SidebarSlideContent</include>
+            <include>MS_AmbientGlow</include>
+
+            <!-- Header -->
+            <control type="group">
+                <include>MS_SafeAreaHeaderAlign</include><top>30</top><width>1180</width><height>74</height>
+                <control type="label"><width>1180</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[8]$INFO[Weather.Data(Current.Location), · ]</label><visible>!String.IsEmpty(Weather.Data(Current.Location))</visible></control>
+                <control type="label"><width>1180</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[8]$INFO[Weather.Location, · ]</label><visible>String.IsEmpty(Weather.Data(Current.Location))</visible></control>
+                <control type="label"><top>44</top><width>1180</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_muted</textcolor><label>$INFO[Weather.Data(WeatherProvider)]$INFO[Weather.LastUpdated, · $LOCALIZE[12014]: ]</label></control>
+            </control>
+            <control type="label">
+                <left>1580</left><top>44</top><width>180</width><height>36</height>
+                <align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
+                <visible>!ControlGroup(9000).HasFocus</visible>
+            </control>
+            <control type="label">
+                <left>1768</left><top>44</top><width>104</width><height>36</height>
+                <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[System.Time(HH:mm)]</label>
+            </control>
+            <control type="image"><left>144</left><top>116</top><width>1728</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Empty state when no weather service is configured -->
+            <control type="group">
+                <visible>String.IsEmpty(Weather.Plugin)</visible>
+                <left>460</left><top>340</top><width>1000</width><height>260</height>
+                <control type="image"><left>468</left><top>12</top><width>64</width><height>64</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/weather_partly.png</texture></control>
+                <control type="label"><top>96</top><width>1000</width><height>42</height><align>center</align><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31172]</label></control>
+                <control type="label"><top>148</top><width>1000</width><height>56</height><align>center</align><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$LOCALIZE[31173]</label></control>
+            </control>
+
+            <!-- Main Current Weather Hero Card (visible when Weather.Plugin configured) -->
+            <control type="group">
+                <visible>!String.IsEmpty(Weather.Plugin)</visible>
+                <left>144</left><top>148</top><width>1728</width><height>312</height>
+                <control type="image"><width>1728</width><height>312</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+                <control type="image"><width>1728</width><height>312</height><texture border="16" colordiffuse="ff0c1018">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+                <!-- Left: Icon + Temperature + Condition + Feels Like -->
+                <control type="image"><left>48</left><top>64</top><width>96</width><height>96</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[WeatherIconVar]</texture></control>
+                <control type="label"><left>172</left><top>52</top><width>380</width><height>80</height><font>ms_display_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[WeatherTempVar]</label></control>
+                <control type="label"><left>176</left><top>140</top><width>520</width><height>36</height><font>ms_headline_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[WeatherCondVar]</label></control>
+                <control type="label"><visible>!String.IsEmpty(Weather.Data(Current.FeelsLike)) | !String.IsEmpty(Window(Weather).Property(Current.FeelsLike))</visible><left>176</left><top>188</top><width>520</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[402]: $VAR[WeatherFeelsVar]</label></control>
+
+                <!-- Vertical Divider -->
+                <control type="image"><left>740</left><top>44</top><width>1</width><height>224</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+                <!-- Right: Structured Metrics Grid (Wind, Humidity, Precipitation, Sunrise, Sunset) -->
+                <control type="group">
+                    <left>792</left><top>52</top><width>888</width><height>216</height>
+                    <!-- Row 1 -->
+                    <control type="label"><left>0</left><top>0</top><width>280</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[404]</label></control>
+                    <control type="label"><left>0</left><top>28</top><width>280</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[WeatherWindVar]</label></control>
+
+                    <control type="label"><left>304</left><top>0</top><width>280</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[406]</label></control>
+                    <control type="label"><left>304</left><top>28</top><width>280</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[WeatherHumidityVar]</label></control>
+
+                    <control type="label"><left>608</left><top>0</top><width>280</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[33021]</label></control>
+                    <control type="label"><left>608</left><top>28</top><width>280</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[WeatherPrecipVar]</label></control>
+
+                    <!-- Row 2 -->
+                    <control type="label"><left>0</left><top>116</top><width>280</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31177]</label></control>
+                    <control type="label"><left>0</left><top>144</top><width>280</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[WeatherSunriseVar]</label></control>
+
+                    <control type="label"><left>304</left><top>116</top><width>280</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31178]</label></control>
+                    <control type="label"><left>304</left><top>144</top><width>280</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[WeatherSunsetVar]</label></control>
+                </control>
+            </control>
+
+            <!-- Daily Forecast Strip (6 Days, Kodi 22 Weather.Data(Daily.N.*)) -->
+            <control type="group">
+                <visible>!String.IsEmpty(Weather.Data(Daily.1.ShortDay)) | !String.IsEmpty(Window(Weather).Property(Day0.Title))</visible>
+                <left>144</left><top>492</top><width>1728</width><height>310</height>
+                <control type="label"><top>0</top><width>600</width><height>32</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31174]</label></control>
+                <control type="grouplist">
+                    <top>48</top><width>1728</width><height>244</height>
+                    <orientation>horizontal</orientation><itemgap>18</itemgap>
+                    <control type="group">
+                        <width>273</width><height>236</height>
+                        <control type="image"><width>273</width><height>236</height><texture border="12">ui/btn_glass.png</texture></control>
+                        <control type="label"><left>20</left><top>22</top><width>233</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><label>$INFO[Weather.Data(Daily.1.ShortDay)]</label></control>
+                        <control type="label"><left>20</left><top>76</top><width>233</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Weather.Data(Daily.1.HighTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>126</top><width>233</width><height>28</height><font>ms_title_md</font><textcolor>ms_text_muted</textcolor><label>$INFO[Weather.Data(Daily.1.LowTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>174</top><width>233</width><height>44</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[Weather.Data(Daily.1.Outlook)]</label></control>
+                    </control>
+                    <control type="group">
+                        <width>273</width><height>236</height>
+                        <control type="image"><width>273</width><height>236</height><texture border="12">ui/btn_glass.png</texture></control>
+                        <control type="label"><left>20</left><top>22</top><width>233</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><label>$INFO[Weather.Data(Daily.2.ShortDay)]</label></control>
+                        <control type="label"><left>20</left><top>76</top><width>233</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Weather.Data(Daily.2.HighTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>126</top><width>233</width><height>28</height><font>ms_title_md</font><textcolor>ms_text_muted</textcolor><label>$INFO[Weather.Data(Daily.2.LowTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>174</top><width>233</width><height>44</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[Weather.Data(Daily.2.Outlook)]</label></control>
+                    </control>
+                    <control type="group">
+                        <width>273</width><height>236</height>
+                        <control type="image"><width>273</width><height>236</height><texture border="12">ui/btn_glass.png</texture></control>
+                        <control type="label"><left>20</left><top>22</top><width>233</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><label>$INFO[Weather.Data(Daily.3.ShortDay)]</label></control>
+                        <control type="label"><left>20</left><top>76</top><width>233</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Weather.Data(Daily.3.HighTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>126</top><width>233</width><height>28</height><font>ms_title_md</font><textcolor>ms_text_muted</textcolor><label>$INFO[Weather.Data(Daily.3.LowTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>174</top><width>233</width><height>44</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[Weather.Data(Daily.3.Outlook)]</label></control>
+                    </control>
+                    <control type="group">
+                        <width>273</width><height>236</height>
+                        <control type="image"><width>273</width><height>236</height><texture border="12">ui/btn_glass.png</texture></control>
+                        <control type="label"><left>20</left><top>22</top><width>233</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><label>$INFO[Weather.Data(Daily.4.ShortDay)]</label></control>
+                        <control type="label"><left>20</left><top>76</top><width>233</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Weather.Data(Daily.4.HighTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>126</top><width>233</width><height>28</height><font>ms_title_md</font><textcolor>ms_text_muted</textcolor><label>$INFO[Weather.Data(Daily.4.LowTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>174</top><width>233</width><height>44</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[Weather.Data(Daily.4.Outlook)]</label></control>
+                    </control>
+                    <control type="group">
+                        <width>273</width><height>236</height>
+                        <control type="image"><width>273</width><height>236</height><texture border="12">ui/btn_glass.png</texture></control>
+                        <control type="label"><left>20</left><top>22</top><width>233</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><label>$INFO[Weather.Data(Daily.5.ShortDay)]</label></control>
+                        <control type="label"><left>20</left><top>76</top><width>233</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Weather.Data(Daily.5.HighTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>126</top><width>233</width><height>28</height><font>ms_title_md</font><textcolor>ms_text_muted</textcolor><label>$INFO[Weather.Data(Daily.5.LowTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>174</top><width>233</width><height>44</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[Weather.Data(Daily.5.Outlook)]</label></control>
+                    </control>
+                    <control type="group">
+                        <width>273</width><height>236</height>
+                        <control type="image"><width>273</width><height>236</height><texture border="12">ui/btn_glass.png</texture></control>
+                        <control type="label"><left>20</left><top>22</top><width>233</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><label>$INFO[Weather.Data(Daily.6.ShortDay)]</label></control>
+                        <control type="label"><left>20</left><top>76</top><width>233</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Weather.Data(Daily.6.HighTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>126</top><width>233</width><height>28</height><font>ms_title_md</font><textcolor>ms_text_muted</textcolor><label>$INFO[Weather.Data(Daily.6.LowTemperature)]</label></control>
+                        <control type="label"><left>20</left><top>174</top><width>233</width><height>44</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[Weather.Data(Daily.6.Outlook)]</label></control>
+                    </control>
+                </control>
+            </control>
+
+            <!-- Action Controls -->
+            <control type="grouplist" id="9100">
+                <left>144</left><top>880</top><width>1200</width><height>54</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <include>MS_OnLeftSidebar</include>
+                <control type="button" id="9101">
+                    <width>220</width><include>MS_BtnPrimaryStyle</include><align>center</align>
+                    <label>$LOCALIZE[31013]</label>
+                    <onclick>Weather.Refresh</onclick>
+                </control>
+                <control type="button" id="9102">
+                    <visible>!String.IsEmpty(Weather.Plugin)</visible>
+                    <width>240</width><include>MS_BtnGlassStyle</include><align>center</align>
+                    <label>$LOCALIZE[31175]</label>
+                    <onclick>Weather.LocationNext</onclick>
+                </control>
+                <control type="button" id="9103">
+                    <width>260</width><include>MS_BtnGlassStyle</include><align>center</align>
+                    <label>$LOCALIZE[31176]</label>
+                    <onclick>ActivateWindow(servicesettings,weather)</onclick>
+                </control>
+            </control>
+        </control>
+
+        <include>MS_Sidebar</include>
+    </controls>
+</window>

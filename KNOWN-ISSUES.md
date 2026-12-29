@@ -1,0 +1,6 @@
+# Known Issues & Native Kodi 22 Limitations — MEDIA Studio
+
+1. **Theme Engine Skin Color Reload (Native Kodi Behavior):** Kodi's `lookandfeel.skincolors` setting triggers a full skin color reload when changed, which closes modal dialogs. MEDIA Studio handles this transparently via an in-dialog live preview card (swatch, Ambient Glow wash, accent pill, and progress bar) before committing with **Applica tema**.
+2. **Chapter Position Ticks on Timeline (Native Kodi 22 Limitation):** Kodi 22 exposes `Player.Chapter`, `Player.ChapterCount`, and `Player.ChapterName` natively, but does **not** expose individual chapter start-time percentages as XML InfoLabels. MEDIA Studio displays the real current/total chapter and chapter name (with `Previous`/`Next` chapter navigation) without inventing fake marker positions or scanning NAS files.
+3. **Android TV `1920×1080` GUI Scaling:** On Sony Bravia Android TV 12, the OS window manager overrides the GUI surface to `1920×1080` while playing video natively at `3840×2160` 4K HDR10/Dolby Vision.
+4. **Scrubs / Single-Season Series Display:** Kodi's `videodb://tvshows/titles/<id>/` returns only seasons that have scraped episodes in the user's database (e.g., if only Season 2 is scraped, Kodi exposes only Season 2).

@@ -1,0 +1,362 @@
+# Kodi Media Center language file
+# Addon Name: MEDIA Studio
+# Addon id: skin.mediastudio
+msgid ""
+msgstr ""
+"Project-Id-Version: MEDIA Studio 0.9.5-beta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#31000"
+msgid "MEDIA Studio"
+msgstr "MEDIA Studio"
+
+msgctxt "#31001"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "#31002"
+msgid "Search"
+msgstr "Search"
+
+msgctxt "#31003"
+msgid "Movies"
+msgstr "Movies"
+
+msgctxt "#31004"
+msgid "TV Shows"
+msgstr "TV Shows"
+
+msgctxt "#31005"
+msgid "Continue Watching"
+msgstr "Continue Watching"
+
+msgctxt "#31006"
+msgid "Favourites"
+msgstr "Favourites"
+
+msgctxt "#31007"
+msgid "Settings"
+msgstr "Settings"
+
+msgctxt "#31008"
+msgid "Quit"
+msgstr "Quit"
+
+msgctxt "#31010"
+msgid "Play"
+msgstr "Play"
+
+msgctxt "#31011"
+msgid "Resume"
+msgstr "Resume"
+
+msgctxt "#31012"
+msgid "Details"
+msgstr "Details"
+
+msgctxt "#31013"
+msgid "Refresh"
+msgstr "Refresh"
+
+msgctxt "#31014"
+msgid "Trailer"
+msgstr "Trailer"
+
+msgctxt "#31015"
+msgid "Cast"
+msgstr "Cast"
+
+msgctxt "#31020"
+msgid "Recently Added Movies"
+msgstr "Recently Added Movies"
+
+msgctxt "#31021"
+msgid "Recently Added TV Shows"
+msgstr "Recently Added TV Shows"
+
+msgctxt "#31022"
+msgid "Next Episodes"
+msgstr "Next Episodes"
+
+msgctxt "#31023"
+msgid "Local Suggestions"
+msgstr "Local Suggestions"
+
+msgctxt "#31030"
+msgid "Your library is empty. Add movie or TV show sources from Settings."
+msgstr "Your library is empty. Add movie or TV show sources from Settings."
+
+msgctxt "#31031"
+msgid "No artwork available"
+msgstr "No artwork available"
+
+msgctxt "#31032"
+msgid "Add your Movie or TV Show sources in Settings → Media to populate MEDIA Studio."
+msgstr "Add your Movie or TV Show sources in Settings → Media to populate MEDIA Studio."
+
+msgctxt "#31040"
+msgid "Poster Grid"
+msgstr "Poster Grid"
+
+msgctxt "#31041"
+msgid "Cinematic"
+msgstr "Cinematic"
+
+msgctxt "#31042"
+msgid "List"
+msgstr "List"
+
+msgctxt "#31043"
+msgid "Sort"
+msgstr "Sort"
+
+msgctxt "#31044"
+msgid "Filter"
+msgstr "Filter"
+
+msgctxt "#31045"
+msgid "Genres"
+msgstr "Genres"
+
+msgctxt "#31050"
+msgid "Source & Output Info"
+msgstr "Source & Output Info"
+
+msgctxt "#31051"
+msgid "Video Source"
+msgstr "Video Source"
+
+msgctxt "#31052"
+msgid "Video Output / Decoder"
+msgstr "Video Output / Decoder"
+
+msgctxt "#31053"
+msgid "Audio Output / Decoder"
+msgstr "Audio Output / Decoder"
+
+msgctxt "#31054"
+msgid "Subtitles"
+msgstr "Subtitles"
+
+msgctxt "#31055"
+msgid "Ends at"
+msgstr "Ends at"
+
+msgctxt "#31060"
+msgid "Appearance"
+msgstr "Appearance"
+
+msgctxt "#31061"
+msgid "Library"
+msgstr "Library"
+
+msgctxt "#31062"
+msgid "Playback"
+msgstr "Playback"
+
+msgctxt "#31063"
+msgid "Performance"
+msgstr "Performance"
+
+msgctxt "#31064"
+msgid "Advanced"
+msgstr "Advanced"
+
+msgctxt "#31070"
+msgid "Soft Dark Canvas"
+msgstr "Soft Dark Canvas (off = Pure Black OLED)"
+
+msgctxt "#31071"
+msgid "Disable Ambient Tint"
+msgstr "Disable Ambient Tint"
+
+msgctxt "#31072"
+msgid "Plot hidden to prevent spoilers"
+msgstr "Plot hidden to prevent spoilers"
+
+msgctxt "#31073"
+msgid "Spoiler Guard (unwatched episodes)"
+msgstr "Spoiler Guard (unwatched episodes)"
+
+msgctxt "#31074"
+msgid "Light Profile (disable hero backdrop)"
+msgstr "Light Profile (disable hero backdrop)"
+
+msgctxt "#31075"
+msgid "Hide Continue Watching"
+msgstr "Hide Continue Watching"
+
+msgctxt "#31076"
+msgid "Hide Recent Movies"
+msgstr "Hide Recent Movies"
+
+msgctxt "#31077"
+msgid "Hide Recent TV Shows"
+msgstr "Hide Recent TV Shows"
+
+msgctxt "#31078"
+msgid "Hide Next Episodes"
+msgstr "Hide Next Episodes"
+
+msgctxt "#31079"
+msgid "Hide Local Suggestions"
+msgstr "Hide Local Suggestions"
+
+msgctxt "#31080"
+msgid "Compact OSD"
+msgstr "Compact OSD"
+
+msgctxt "#31081"
+msgid "Reset Skin Settings"
+msgstr "Reset Skin Settings"
+
+msgctxt "#31082"
+msgid "Open Kodi Settings"
+msgstr "Open Kodi Settings"
+
+msgctxt "#31083"
+msgid "No favourites yet."
+msgstr "No favourites yet."
+
+msgctxt "#31084"
+msgid "No results found."
+msgstr "No results found."
+
+msgctxt "#31140"
+msgid "Collections"
+msgstr "Collections"
+
+msgctxt "#31141"
+msgid "Collection"
+msgstr "Collection"
+
+msgctxt "#31142"
+msgid "collection"
+msgstr "collection"
+
+msgctxt "#31143"
+msgid "collections"
+msgstr "collections"
+
+msgctxt "#31144"
+msgid "Movies in collection"
+msgstr "Movies in collection"
+
+msgctxt "#31150"
+msgid "Chapter"
+msgstr "Chapter"
+
+msgctxt "#31151"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "#31152"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "#31153"
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
+msgctxt "#31154"
+msgid "Tech Info"
+msgstr "Tech Info"
+
+msgctxt "#31155"
+msgid "Active"
+msgstr "Active"
+
+msgctxt "#31156"
+msgid "Continue"
+msgstr "Continue"
+
+msgctxt "#31157"
+msgid "Add-ons"
+msgstr "Add-ons"
+
+msgctxt "#31158"
+msgid "Mine"
+msgstr "Mine"
+
+msgctxt "#31159"
+msgid "Favourite"
+msgstr "Favourite"
+
+msgctxt "#31160"
+msgid "Seek to"
+msgstr "Seek to"
+
+msgctxt "#31161"
+msgid "OK confirms · Back cancels"
+msgstr "OK confirms · Back cancels"
+
+msgctxt "#31162"
+msgid "Timeline active"
+msgstr "Timeline active"
+
+msgctxt "#31163"
+msgid "Left/Right to seek"
+msgstr "Left/Right to seek"
+
+msgctxt "#31164"
+msgid "Paused"
+msgstr "Paused"
+
+msgctxt "#31165"
+msgid "Fast forward"
+msgstr "Fast forward"
+
+msgctxt "#31166"
+msgid "Rewind"
+msgstr "Rewind"
+
+msgctxt "#31167"
+msgid "Active track"
+msgstr "Active track"
+
+msgctxt "#31168"
+msgid "Subtitles"
+msgstr "Subtitles"
+
+msgctxt "#31169"
+msgid "Subtitles disabled"
+msgstr "Subtitles disabled"
+
+msgctxt "#31170"
+msgid "Full plot"
+msgstr "Full plot"
+
+msgctxt "#31171"
+msgid "All"
+msgstr "All"
+
+msgctxt "#31172"
+msgid "No weather service configured"
+msgstr "No weather service configured"
+
+msgctxt "#31173"
+msgid "Configure a weather add-on in Kodi Settings -> Services -> Weather to display live conditions."
+msgstr "Configure a weather add-on in Kodi Settings -> Services -> Weather to display live conditions."
+
+msgctxt "#31174"
+msgid "Daily forecast"
+msgstr "Daily forecast"
+
+msgctxt "#31175"
+msgid "Next location"
+msgstr "Next location"
+
+msgctxt "#31176"
+msgid "Weather settings"
+msgstr "Weather settings"
+
+msgctxt "#31177"
+msgid "Sunrise"
+msgstr "Sunrise"
+
+msgctxt "#31178"
+msgid "Sunset"
+msgstr "Sunset"

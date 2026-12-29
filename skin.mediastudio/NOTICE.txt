@@ -1,0 +1,13 @@
+NOTICE — MEDIA Studio
+
+Upstream structural base:
+- Estuary 4.1.0 (https://github.com/xbmc/skin.estuary)
+  Authors: phil65, Ichabod Fletchman, Piers (Team Kodi)
+  License: CC BY-SA 4.0, GNU General Public License Version 2.0
+
+Conceptual UX/layout study references (no code or assets copied):
+- FENtastic / FENtastic Plus (Estuary-derived lightweight row patterns)
+- Arctic Fuse 3 (modern metadata & collapsible sidebar inspiration)
+- Titan BINGIE MOD (cinematic detail / OSD layout inspiration)
+
+No artwork, fonts, icons, or XML files under CC BY-NC-SA / CC BY-NC licenses are copied into MEDIA Studio.

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">95</defaultcontrol>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
+        </control>
+        <control type="group">
+            <include>MS_AmbientGlow</include>
+
+            <control type="button" id="9598">
+                <left>48</left><top>40</top><width>48</width><height>48</height>
+                <label/>
+                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus><texturenofocus/>
+                <onright>95</onright><ondown>95</ondown>
+                <onclick>Action(Back)</onclick>
+            </control>
+            <control type="image"><left>58</left><top>50</top><width>28</width><height>28</height><texture colordiffuse="ms_text_primary">icons/phosphor/arrow_left.png</texture></control>
+            <control type="label"><left>116</left><top>38</top><width>900</width><height>48</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[130]</label></control>
+            <control type="label"><left>1520</left><top>44</top><width>260</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>[B]MEDIA[/B] [COLOR ffd6dce8]Studio[/COLOR]</label></control>
+            <control type="label"><left>1780</left><top>44</top><width>96</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
+
+            <!-- Pannello SX: Sezioni SystemInfo (IDs 95, 94, 96, 97, 98, 99, 100, 101) -->
+            <control type="image"><left>48</left><top>116</top><width>396</width><height>916</height><texture border="16">ui/glass_modal.png</texture></control>
+            <control type="grouplist" id="9000">
+                <left>68</left><top>140</top><width>356</width><height>860</height>
+                <orientation>vertical</orientation><itemgap>8</itemgap>
+                <onup>9000</onup><ondown>9000</ondown><onright>60</onright><onleft>9598</onleft>
+                <control type="button" id="95"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[20037]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="94"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[13277]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="96"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[13279]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="97"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[13280]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="98"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[13281]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="99"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[19191]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="100"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[12389]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="101"><width>356</width><height>56</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[12396]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+            </control>
+
+            <!-- Pannello DX: Valori (IDs 2..13) + Textbox Privacy (30) + QR (102/103) + RAM/CPU/Build (104/53) -->
+            <control type="image"><left>472</left><top>116</top><width>1400</width><height>916</height><texture border="16">ui/glass_modal.png</texture></control>
+
+            <control type="grouplist">
+                <left>512</left><top>144</top><width>1320</width><height>540</height>
+                <orientation>vertical</orientation><itemgap>4</itemgap>
+                <control type="label" id="2"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor></control>
+                <control type="label" id="3"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="4"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="5"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="6"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="7"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="8"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="9"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="10"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="11"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="12"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+                <control type="label" id="13"><height>40</height><width>1320</width><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor></control>
+            </control>
+
+            <control type="textbox" id="30">
+                <left>512</left><top>144</top><width>1300</width><height>540</height>
+                <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                <pagecontrol>60</pagecontrol>
+            </control>
+            <control type="scrollbar" id="60">
+                <visible>Control.IsVisible(30)</visible>
+                <left>1832</left><top>144</top><width>8</width><height>540</height>
+                <orientation>vertical</orientation>
+                <onleft>9000</onleft><onright>9000</onright>
+            </control>
+
+            <control type="group" id="102">
+                <left>512</left><top>144</top><width>1320</width><height>560</height>
+                <control type="textbox"><height>80</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[12397]</label></control>
+                <control type="multiimage" id="103"><top>90</top><height>400</height><imagepath>special://xbmc/media/qr/kodilove/</imagepath><aspectratio>keep</aspectratio><timeperimage>5000</timeperimage></control>
+                <control type="label"><top>506</top><align>center</align><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[12398]</label></control>
+            </control>
+
+            <!-- Barra RAM / CPU / Versione Kodi (id="104") -->
+            <control type="group" id="104">
+                <left>512</left><top>704</top><width>1320</width><height>300</height>
+                <control type="image"><width>1320</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+                <!-- RAM & CPU a sinistra -->
+                <control type="label"><top>24</top><width>640</width><height>28</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>Memoria RAM: $INFO[system.memory(used)] / $INFO[system.memory(total)] ($INFO[system.memory(used.percent)])</label></control>
+                <control type="progress"><top>60</top><width>620</width><height>10</height><texturebg colordiffuse="33ffffff">colors/white.png</texturebg><midtexture colordiffuse="ms_progress">colors/white.png</midtexture><info>system.memory(used)</info></control>
+
+                <control type="label"><visible>System.SupportsCPUUsage</visible><top>92</top><width>640</width><height>28</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[13271] $INFO[System.CPUUsage]</label></control>
+                <control type="progress"><visible>System.SupportsCPUUsage</visible><top>128</top><width>620</width><height>10</height><texturebg colordiffuse="33ffffff">colors/white.png</texturebg><midtexture colordiffuse="ff22c55e">colors/white.png</midtexture><info>System.CPUUsage</info></control>
+
+                <!-- Versione Build + Diagnostica GUI/Display separata (§17) -->
+                <control type="label"><left>690</left><top>24</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_focus</textcolor><label>Kodi $INFO[System.BuildVersionShort]$INFO[System.BuildVersionCode, (,)]</label></control>
+                <control type="label"><left>690</left><top>60</top><width>620</width><height>26</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>Skin: MEDIA Studio v$INFO[System.AddonVersion(skin.mediastudio)]</label></control>
+                <control type="label"><left>690</left><top>90</top><width>620</width><height>26</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>GUI Kodi: $INFO[System.ScreenWidth]×$INFO[System.ScreenHeight] · Refresh: $VAR[CleanRefreshRateVar]</label></control>
+                <control type="label" id="53"><left>690</left><top>120</top><width>620</width><height>26</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor></control>
+            </control>
+        </control>
+    </controls>
+</window>

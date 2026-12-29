@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol/>
+    <controls>
+        <!-- Debug/info labels richiesti dal motore Kodi 22 -->
+        <control type="group" id="0">
+            <control type="label" id="10">
+                <left>48</left><top>24</top><width>1824</width><height>40</height>
+                <font>ms_label_md</font><textcolor>ms_text_primary</textcolor>
+                <shadowcolor>ff000000</shadowcolor>
+            </control>
+            <control type="label" id="11">
+                <left>48</left><top>58</top><width>1824</width><height>40</height>
+                <font>ms_label_md</font><textcolor>ms_text_primary</textcolor>
+                <shadowcolor>ff000000</shadowcolor>
+            </control>
+            <control type="label" id="12">
+                <left>48</left><top>92</top><width>1824</width><height>40</height>
+                <font>ms_label_md</font><textcolor>ms_text_primary</textcolor>
+                <shadowcolor>ff000000</shadowcolor>
+            </control>
+        </control>
+
+        <!-- Indicatore buffering minimale Pure Black OLED -->
+        <control type="group" id="1">
+            <visible>Player.Caching + Integer.IsGreater(Player.CacheLevel,0)</visible>
+            <animation effect="fade" delay="250" time="180">Visible</animation>
+            <animation effect="fade" delay="150" time="150">Hidden</animation>
+            <left>820</left><top>488</top><width>280</width><height>104</height>
+            <control type="image">
+                <width>280</width><height>104</height>
+                <texture border="14">ui/badge_bg.png</texture>
+            </control>
+            <control type="image">
+                <width>280</width><height>104</height>
+                <texture border="14">ui/badge_border.png</texture>
+            </control>
+            <control type="label">
+                <left>24</left><top>18</top><width>232</width><height>34</height>
+                <align>center</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                <label>Caricamento... $INFO[Player.CacheLevel,,%]</label>
+            </control>
+            <control type="progress">
+                <left>28</left><top>68</top><width>224</width><height>6</height>
+                <texturebg colordiffuse="40ffffff">colors/white.png</texturebg>
+                <midtexture colordiffuse="ms_progress">colors/white.png</midtexture>
+                <info>Player.CacheLevel</info>
+            </control>
+        </control>
+    </controls>
+</window>

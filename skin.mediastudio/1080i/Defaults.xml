@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- MEDIA Studio 0.9.0-beta — Apple TV / OLED Glass Borderless Defaults (100% Theme-Token Driven!) -->
+    <default type="label">
+        <font>ms_body_md</font>
+        <textcolor>ms_text_primary</textcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <aligny>center</aligny>
+    </default>
+    <default type="textbox">
+        <font>ms_body_lg</font>
+        <textcolor>ms_text_secondary</textcolor>
+    </default>
+    <default type="button">
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+        <align>center</align>
+        <aligny>center</aligny>
+    </default>
+    <default type="togglebutton">
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_primary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+    </default>
+    <default type="radiobutton">
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>20</textoffsetx>
+        <radiowidth>54</radiowidth>
+        <radioheight>28</radioheight>
+        <textureradioonfocus colordiffuse="ms_accent_light">ui/toggle_on.png</textureradioonfocus>
+        <textureradioonnofocus colordiffuse="ms_accent">ui/toggle_on.png</textureradioonnofocus>
+        <textureradioofffocus>ui/toggle_off.png</textureradioofffocus>
+        <textureradiooffnofocus>ui/toggle_off.png</textureradiooffnofocus>
+    </default>
+    <default type="colorbutton">
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>20</textoffsetx>
+        <colorwidth>64</colorwidth>
+        <colorheight>26</colorheight>
+        <texturecolormask>colors/white.png</texturecolormask>
+        <texturecolorborder>ui/badge_border.png</texturecolorborder>
+    </default>
+    <default type="spincontrolex">
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+        <textureup colordiffuse="ms_text_secondary">icons/phosphor/arrow_right.png</textureup>
+        <texturedown colordiffuse="ms_text_secondary">icons/phosphor/arrow_left.png</texturedown>
+        <textureupfocus colordiffuse="ms_focus">icons/phosphor/arrow_right.png</textureupfocus>
+        <texturedownfocus colordiffuse="ms_focus">icons/phosphor/arrow_left.png</texturedownfocus>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>20</textoffsetx>
+        <spinwidth>22</spinwidth>
+        <spinheight>22</spinheight>
+    </default>
+    <default type="slider">
+        <orientation>horizontal</orientation>
+        <texturesliderbar border="6">ui/slider_track.png</texturesliderbar>
+        <textureslidernib colordiffuse="ffe2e8f5">ui/slider_nib.png</textureslidernib>
+        <textureslidernibfocus colordiffuse="ms_focus">ui/slider_nib_focus.png</textureslidernibfocus>
+    </default>
+    <default type="sliderex">
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor>
+        <focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+        <texturesliderbar border="6">ui/slider_track.png</texturesliderbar>
+        <textureslidernib colordiffuse="ffe2e8f5">ui/slider_nib.png</textureslidernib>
+        <textureslidernibfocus colordiffuse="ms_focus">ui/slider_nib_focus.png</textureslidernibfocus>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>20</textoffsetx>
+        <sliderwidth>210</sliderwidth>
+        <sliderheight>18</sliderheight>
+    </default>
+    <default type="scrollbar">
+        <width>6</width>
+        <orientation>vertical</orientation>
+        <texturesliderbackground colordiffuse="1affffff">colors/white.png</texturesliderbackground>
+        <texturesliderbar colordiffuse="55ffffff">colors/white.png</texturesliderbar>
+        <texturesliderbarfocus colordiffuse="ms_progress">colors/white.png</texturesliderbarfocus>
+        <textureslidernib/>
+        <textureslidernibfocus/>
+        <showonepage>false</showonepage>
+    </default>
+    <default type="edit">
+        <font>ms_title_lg</font>
+        <textcolor>ms_text_primary</textcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>20</textoffsetx>
+    </default>
+    <default type="image">
+        <aspectratio>stretch</aspectratio>
+    </default>
+    <default type="progress">
+        <texturebg colordiffuse="40ffffff">colors/white.png</texturebg>
+        <midtexture colordiffuse="ms_progress">colors/white.png</midtexture>
+        <lefttexture/>
+        <righttexture/>
+        <overlaytexture/>
+    </default>
+</includes>

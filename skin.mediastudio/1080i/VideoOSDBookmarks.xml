@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <!-- MS-09.1 P1.9: Native Kodi 22 Video Bookmarks / Chapters Dialog (OLED Glass) -->
+    <defaultcontrol always="true">11</defaultcontrol>
+    <controls>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="aa000000">colors/white.png</texture></control>
+        <control type="group">
+            <left>260</left><top>210</top><width>1400</width><height>660</height>
+            <animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <control type="image"><width>1400</width><height>660</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>1400</width><height>660</height><texture border="10" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <control type="label"><left>44</left><top>34</top><width>760</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Segnalibri e capitoli</label></control>
+            <control type="image"><left>44</left><top>92</top><width>1312</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <control type="panel" id="11">
+                <left>44</left><top>116</top><width>1312</width><height>430</height>
+                <orientation>vertical</orientation>
+                <ondown>9000</ondown>
+                <itemlayout width="328" height="210">
+                    <control type="image"><left>10</left><top>10</top><width>308</width><height>172</height><texture background="true" diffuse="ui/mask_16x9.png">$INFO[ListItem.Icon]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
+                    <control type="label"><left>12</left><top>184</top><width>304</width><height>26</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </itemlayout>
+                <focusedlayout width="328" height="210">
+                    <control type="image"><left>10</left><top>10</top><width>308</width><height>172</height><texture background="true" diffuse="ui/mask_16x9.png">$INFO[ListItem.Icon]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
+                    <control type="image"><left>9</left><top>9</top><width>310</width><height>174</height><texture border="20">ui/ring_landscape_sep.png</texture></control>
+                    <control type="image"><left>9</left><top>9</top><width>310</width><height>174</height><texture border="20" colordiffuse="ms_focus">ui/ring_landscape.png</texture></control>
+                    <control type="label"><left>12</left><top>184</top><width>304</width><height>26</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Label]</label></control>
+                </focusedlayout>
+            </control>
+
+            <control type="image"><left>44</left><top>562</top><width>1312</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <control type="grouplist" id="9000">
+                <left>44</left><top>584</top><width>1312</width><height>52</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <onup>11</onup>
+                <control type="button" id="2"><width>280</width><height>48</height><font>ms_label_md</font><label>$LOCALIZE[294]</label><textcolor>ms_cta_fg</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus border="10" colordiffuse="e6ffffff">ui/cta_white.png</texturenofocus></control>
+                <control type="button" id="3"><width>280</width><height>48</height><font>ms_label_md</font><label>$LOCALIZE[296]</label><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="4"><width>310</width><height>48</height><font>ms_label_md</font><label>$LOCALIZE[20406]</label><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus></control>
+            </control>
+        </control>
+    </controls>
+</window>

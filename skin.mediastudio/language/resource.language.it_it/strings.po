@@ -1,0 +1,362 @@
+# Kodi Media Center language file
+# Addon Name: MEDIA Studio
+# Addon id: skin.mediastudio
+msgid ""
+msgstr ""
+"Project-Id-Version: MEDIA Studio 0.9.5-beta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it_IT\n"
+
+msgctxt "#31000"
+msgid "MEDIA Studio"
+msgstr "MEDIA Studio"
+
+msgctxt "#31001"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "#31002"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "#31003"
+msgid "Movies"
+msgstr "Film"
+
+msgctxt "#31004"
+msgid "TV Shows"
+msgstr "Serie TV"
+
+msgctxt "#31005"
+msgid "Continue Watching"
+msgstr "Continua a guardare"
+
+msgctxt "#31006"
+msgid "Favourites"
+msgstr "Preferiti"
+
+msgctxt "#31007"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "#31008"
+msgid "Quit"
+msgstr "Esci"
+
+msgctxt "#31010"
+msgid "Play"
+msgstr "Riproduci"
+
+msgctxt "#31011"
+msgid "Resume"
+msgstr "Riprendi"
+
+msgctxt "#31012"
+msgid "Details"
+msgstr "Dettagli"
+
+msgctxt "#31013"
+msgid "Refresh"
+msgstr "Aggiorna"
+
+msgctxt "#31014"
+msgid "Trailer"
+msgstr "Trailer"
+
+msgctxt "#31015"
+msgid "Cast"
+msgstr "Cast"
+
+msgctxt "#31020"
+msgid "Recently Added Movies"
+msgstr "Ultimi film aggiunti"
+
+msgctxt "#31021"
+msgid "Recently Added TV Shows"
+msgstr "Ultime serie TV aggiunte"
+
+msgctxt "#31022"
+msgid "Next Episodes"
+msgstr "Prossimi episodi"
+
+msgctxt "#31023"
+msgid "Local Suggestions"
+msgstr "Suggerimenti locali"
+
+msgctxt "#31030"
+msgid "Your library is empty. Add movie or TV show sources from Settings."
+msgstr "La libreria è vuota. Aggiungi le sorgenti Film o Serie TV da Impostazioni."
+
+msgctxt "#31031"
+msgid "No artwork available"
+msgstr "Copertina non disponibile"
+
+msgctxt "#31032"
+msgid "Add your Movie or TV Show sources in Settings → Media to populate MEDIA Studio."
+msgstr "Aggiungi le sorgenti Film o Serie TV in Impostazioni → Media per popolare MEDIA Studio."
+
+msgctxt "#31040"
+msgid "Poster Grid"
+msgstr "Griglia Poster"
+
+msgctxt "#31041"
+msgid "Cinematic"
+msgstr "Cinematica"
+
+msgctxt "#31042"
+msgid "List"
+msgstr "Elenco"
+
+msgctxt "#31043"
+msgid "Sort"
+msgstr "Ordina"
+
+msgctxt "#31044"
+msgid "Filter"
+msgstr "Filtra"
+
+msgctxt "#31045"
+msgid "Genres"
+msgstr "Generi"
+
+msgctxt "#31050"
+msgid "Source & Output Info"
+msgstr "Informazioni sorgente e output"
+
+msgctxt "#31051"
+msgid "Video Source"
+msgstr "Sorgente video"
+
+msgctxt "#31052"
+msgid "Video Output / Decoder"
+msgstr "Decoder / Output video"
+
+msgctxt "#31053"
+msgid "Audio Output / Decoder"
+msgstr "Decoder / Output audio"
+
+msgctxt "#31054"
+msgid "Subtitles"
+msgstr "Sottotitoli"
+
+msgctxt "#31055"
+msgid "Ends at"
+msgstr "Termina alle"
+
+msgctxt "#31060"
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgctxt "#31061"
+msgid "Library"
+msgstr "Libreria"
+
+msgctxt "#31062"
+msgid "Playback"
+msgstr "Riproduzione"
+
+msgctxt "#31063"
+msgid "Performance"
+msgstr "Prestazioni"
+
+msgctxt "#31064"
+msgid "Advanced"
+msgstr "Avanzate"
+
+msgctxt "#31070"
+msgid "Soft Dark Canvas"
+msgstr "Sfondo Soft Dark (off = Pure Black OLED)"
+
+msgctxt "#31071"
+msgid "Disable Ambient Tint"
+msgstr "Disattiva tinta Ambient"
+
+msgctxt "#31072"
+msgid "Plot hidden to prevent spoilers"
+msgstr "Trama nascosta (protezione spoiler attiva)"
+
+msgctxt "#31073"
+msgid "Spoiler Guard (unwatched episodes)"
+msgstr "Protezione spoiler episodi non visti"
+
+msgctxt "#31074"
+msgid "Light Profile (disable hero backdrop)"
+msgstr "Profilo Light (disattiva backdrop Hero)"
+
+msgctxt "#31075"
+msgid "Hide Continue Watching"
+msgstr "Nascondi Continua a guardare"
+
+msgctxt "#31076"
+msgid "Hide Recent Movies"
+msgstr "Nascondi Ultimi film"
+
+msgctxt "#31077"
+msgid "Hide Recent TV Shows"
+msgstr "Nascondi Ultime serie TV"
+
+msgctxt "#31078"
+msgid "Hide Next Episodes"
+msgstr "Nascondi Prossimi episodi"
+
+msgctxt "#31079"
+msgid "Hide Local Suggestions"
+msgstr "Nascondi Suggerimenti locali"
+
+msgctxt "#31080"
+msgid "Compact OSD"
+msgstr "OSD compatto"
+
+msgctxt "#31081"
+msgid "Reset Skin Settings"
+msgstr "Ripristina impostazioni skin"
+
+msgctxt "#31082"
+msgid "Open Kodi Settings"
+msgstr "Apri impostazioni native Kodi"
+
+msgctxt "#31083"
+msgid "No favourites yet."
+msgstr "Nessun preferito salvato."
+
+msgctxt "#31084"
+msgid "No results found."
+msgstr "Nessun risultato trovato."
+
+msgctxt "#31140"
+msgid "Collections"
+msgstr "Collezioni"
+
+msgctxt "#31141"
+msgid "Collection"
+msgstr "Collezione"
+
+msgctxt "#31142"
+msgid "collection"
+msgstr "collezione"
+
+msgctxt "#31143"
+msgid "collections"
+msgstr "collezioni"
+
+msgctxt "#31144"
+msgid "Movies in collection"
+msgstr "Film nella collezione"
+
+msgctxt "#31150"
+msgid "Chapter"
+msgstr "Capitolo"
+
+msgctxt "#31151"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "#31152"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "#31153"
+msgid "Bookmarks"
+msgstr "Segnalibri"
+
+msgctxt "#31154"
+msgid "Tech Info"
+msgstr "Info Tech"
+
+msgctxt "#31155"
+msgid "Active"
+msgstr "Attiva"
+
+msgctxt "#31156"
+msgid "Continue"
+msgstr "Continua"
+
+msgctxt "#31157"
+msgid "Add-ons"
+msgstr "Add-on"
+
+msgctxt "#31158"
+msgid "Mine"
+msgstr "Mia"
+
+msgctxt "#31159"
+msgid "Favourite"
+msgstr "Preferito"
+
+msgctxt "#31160"
+msgid "Seek to"
+msgstr "Sposta a"
+
+msgctxt "#31161"
+msgid "OK confirms · Back cancels"
+msgstr "OK conferma · Indietro annulla"
+
+msgctxt "#31162"
+msgid "Timeline active"
+msgstr "Timeline attiva"
+
+msgctxt "#31163"
+msgid "Left/Right to seek"
+msgstr "Sinistra/Destra per spostare"
+
+msgctxt "#31164"
+msgid "Paused"
+msgstr "In pausa"
+
+msgctxt "#31165"
+msgid "Fast forward"
+msgstr "Avanzamento rapido"
+
+msgctxt "#31166"
+msgid "Rewind"
+msgstr "Riavvolgimento rapido"
+
+msgctxt "#31167"
+msgid "Active track"
+msgstr "Traccia attiva"
+
+msgctxt "#31168"
+msgid "Subtitles"
+msgstr "Sottotitoli"
+
+msgctxt "#31169"
+msgid "Subtitles disabled"
+msgstr "Sottotitoli disattivati"
+
+msgctxt "#31170"
+msgid "Full plot"
+msgstr "Trama completa"
+
+msgctxt "#31171"
+msgid "All"
+msgstr "Tutti"
+
+msgctxt "#31172"
+msgid "No weather service configured"
+msgstr "Nessun servizio meteo configurato"
+
+msgctxt "#31173"
+msgid "Configure a weather add-on in Kodi Settings -> Services -> Weather to display live conditions."
+msgstr "Configura un add-on meteo in Impostazioni Kodi → Servizi → Meteo per visualizzare le condizioni in tempo reale."
+
+msgctxt "#31174"
+msgid "Daily forecast"
+msgstr "Previsioni giornaliere"
+
+msgctxt "#31175"
+msgid "Next location"
+msgstr "Cambia località"
+
+msgctxt "#31176"
+msgid "Weather settings"
+msgstr "Impostazioni meteo"
+
+msgctxt "#31177"
+msgid "Sunrise"
+msgstr "Alba"
+
+msgctxt "#31178"
+msgid "Sunset"
+msgstr "Tramonto"
