@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Kodi 22 Installation & Beta Guide
+    url: https://github.com/bubiweb75/skin.mediastudio/blob/main/INSTALLATION.md
+    about: How to install the stable repository, try the public beta ZIP, or roll back safely.
+  - name: Known Issues & Compatibility Matrix
+    url: https://github.com/bubiweb75/skin.mediastudio/blob/main/KNOWN-ISSUES.md
+    about: Check already documented Kodi 22 behaviors before opening a new report.

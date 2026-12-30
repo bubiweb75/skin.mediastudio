@@ -34,9 +34,9 @@
                 <left>44</left><top>584</top><width>1312</width><height>52</height>
                 <orientation>horizontal</orientation><itemgap>14</itemgap>
                 <onup>11</onup>
-                <control type="button" id="2"><width>280</width><height>48</height><font>ms_label_md</font><label>$LOCALIZE[294]</label><textcolor>ms_cta_fg</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus border="10" colordiffuse="e6ffffff">ui/cta_white.png</texturenofocus></control>
-                <control type="button" id="3"><width>280</width><height>48</height><font>ms_label_md</font><label>$LOCALIZE[296]</label><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus></control>
-                <control type="button" id="4"><width>310</width><height>48</height><font>ms_label_md</font><label>$LOCALIZE[20406]</label><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="2"><include>MS_BtnAdaptivePrimaryStyle</include><label>$LOCALIZE[294]</label></control>
+                <control type="button" id="3"><include>MS_BtnAdaptiveGlassStyle</include><label>$LOCALIZE[296]</label></control>
+                <control type="button" id="4"><include>MS_BtnAdaptiveGlassStyle</include><label>$LOCALIZE[20406]</label></control>
             </control>
         </control>
     </controls>

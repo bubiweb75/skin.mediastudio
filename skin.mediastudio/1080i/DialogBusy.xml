@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-    <!-- MS-09.1 P1.10: OLED Glass Indeterminate Busy Spinner (zero fake percentages) -->
+    <!-- MS-13.4: Refined OLED Glass Indeterminate Busy Pill (440x104, zero truncation on 'Attendere prego' / 'Please wait', crisp circular spinner) -->
     <controls>
         <control type="group">
-            <left>810</left><top>490</top><width>300</width><height>100</height>
-            <animation effect="fade" start="0" end="100" time="180" delay="250" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <left>740</left><top>488</top><width>440</width><height>104</height>
+            <animation effect="fade" start="0" end="100" time="180" delay="220" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
             <animation effect="fade" start="100" end="0" time="140" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowClose</animation>
 
-            <control type="image"><width>300</width><height>100</height><texture border="14">ui/glass_toast.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
-            <control type="image"><width>300</width><height>100</height><texture border="10" colordiffuse="ff0c1018">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>440</width><height>104</height><texture border="16">ui/glass_toast.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>440</width><height>104</height><texture border="14" colordiffuse="ff0c1018">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
 
             <control type="image">
-                <left>28</left><top>26</top><width>48</width><height>48</height>
-                <texture colordiffuse="ms_accent">ui/spinner_ring.png</texture>
-                <animation effect="rotate" start="0" end="-360" center="52,50" time="900" loop="true" condition="true">Conditional</animation>
+                <left>32</left><top>28</top><width>48</width><height>48</height>
+                <texture colordiffuse="ms_focus">ui/spinner_ring.png</texture>
+                <animation effect="rotate" start="0" end="-360" center="56,52" time="900" loop="true" condition="true">Conditional</animation>
             </control>
             <control type="label">
-                <left>94</left><top>34</top><width>184</width><height>32</height>
+                <left>100</left><top>34</top><width>312</width><height>36</height>
+                <align>left</align><aligny>center</aligny><scroll>false</scroll>
                 <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
                 <label>$LOCALIZE[20186]</label>
             </control>

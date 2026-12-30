@@ -1,59 +1,104 @@
-<h1 align="center">MEDIA Studio</h1>
-<p align="center"><strong>Pure Black OLED · Cinematic browsing · Kodi 22</strong></p>
 <p align="center">
-<a href="https://github.com/bubiweb75/skin.mediastudio/releases/latest">Latest release</a> ·
-<a href="https://bubiweb75.github.io/repository.mediastudio/">Automatic updates</a> ·
-<a href="INSTALLATION.md">Installation guide</a>
+  <img src="skin.mediastudio/media/brand/sidebar_logo.png" alt="MEDIA Studio Satin Silver Logo" width="128" />
 </p>
 
-[![MEDIA Studio — Home preview](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-01.jpg)](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-01.jpg)
+<h1 align="center">MEDIA Studio</h1>
+<p align="center">
+  <strong>A Cinematic Pure Black OLED &amp; OLED Glass Skin for Kodi 22 ("Piers")</strong><br />
+  <code>1920×1080</code> GUI optimized for 4K OLED TVs, with native 4K HDR10 / Dolby Vision video playback and effortless D-pad remote control.
+</p>
 
-**MEDIA Studio** is a native XML skin for Kodi 22 (Piers), designed for OLED televisions, Android TV and remote-control navigation. Enjoy a cinematic interface for your movie and TV library with customizable colors, layouts and playback controls.
-
-> Requires Kodi 22 (Piers), `xbmc.gui 5.18.0`. Kodi 21 and earlier are not supported.
-
-## See MEDIA Studio in action
-
-### Cinematic movie library
-[![Cinematic movie library](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-02.jpg)](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-02.jpg)
-
-### TV shows and episodes
-[![TV episodes and view options](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-03.jpg)](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-03.jpg)
-
-### Player and timeline
-[![Player OSD timeline](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-04.jpg)](https://raw.githubusercontent.com/bubiweb75/skin.mediastudio/main/skin.mediastudio/resources/screenshots/screenshot-04.jpg)
-
-## Highlights
-- **Pure Black OLED & OLED Glass:** True `#000000` canvas, zero-realtime-blur multi-layer OLED Glass responsive pushing sidebar (`96 px → 264 px`), centralized Content Safe Area, and OLED Glass side drawers.
-- **Theme Engine:** 8 curated accent palettes (`Royal Blue`, `Ice Blue`, `Emerald`, `Crimson`, `Amber`, `Purple`, `Titanium`, `Pure White`), custom `#RRGGBB` HEX accent, 5 Ambient Glow levels, and live in-dialog preview with Apply / Cancel.
-- **8-Row Customizable Home:** Reorder, toggle visibility, switch source, change Poster `2:3` / Landscape `16:9` layout, or rename every row.
-- **Exact-Fit Carousels & Active View Indicators:** Complete cards only (zero clipped posters/titles) with dynamic OLED Glass chevrons (`HasPrevious` / `HasNext`), Phosphor icons, and persistent active-view highlight + checkmark inside the Options drawer.
-- **Dedicated TV Shows, Seasons & Episodes:** 4 episode views (Landscape Grid `16:9`, Cinematic, Split List, Episode Timeline), global episode view persistence, Spoiler Guard, and native season filtering (`All`, `Season N`, `Specials`).
-- **Collection Studio:** Native Kodi Movie Sets integration with dedicated sidebar entry, collection badges, and Movie-to-Collection jump.
-- **Apple TV-Style HDR / Dolby Vision-Safe Player OSD:** Thin rounded timeline with crisp circular cursor, full D-pad seek (`Up` → `Left`/`Right` → `OK`/`Back`), real `Player.Chapters` ticks, normalized Source & Output technical metadata, and compact OLED Glass Audio/Video/Subtitle drawers.
-- **Kodi 22 Weather & Optional Add-on Support:** Works 100% standalone with zero mandatory dependencies, plus verified integration with Kodi 22 Weather add-ons (`weather.gismeteo`) and **Up Next** (`service.upnext`).
-- **Verified Android TV Performance (Sony Bravia XR-55A80J, Android TV 12, Kodi `22.0-BETA1`):**
-  - Cold start to Home: **`0.92 s`**
-  - Reported RAM PSS on the tested device: **`150.8–172.7 MiB`** across tested builds (not a controlled benchmark)
-  - Python monitor: adaptive polling with reduced activity during playback
-  - Uncompressed footprint: **`~3.1 MiB`**
+<p align="center">
+  <a href="https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.0.0">Stable v1.0.0</a> ·
+  <a href="https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.10">Public Beta v1.1.0-beta.10</a> ·
+  <a href="INSTALLATION.md">Installation &amp; Rollback</a> ·
+  <a href="COMPATIBILITY.md">Compatibility</a> ·
+  <a href="KNOWN-ISSUES.md">Known Issues</a>
+</p>
 
 ---
 
-## Quick Installation
+> **Current Focus (v1.1.0 Public Beta):** MEDIA Studio is currently focused on a complete, cinema-grade **Movies & TV Shows** experience (including Collections, Seasons, Episodes, Continue Watching, Search, Favorites, Weather, Add-on Manager, and Player OSD). Additional Kodi sections (**Music, Photos, Live TV / PVR, Radio, and Games**) are planned for the next phase (`MS-13.6+`) and remain intentionally hidden until completed to the same visual standard.
 
-### Option 1 — Automatic Updates via Repository (Recommended)
-1. In Kodi 22, open **Settings → File Manager → Add source** and add `https://bubiweb75.github.io/repository.mediastudio/`.
+---
+
+## Screenshots (1920×1080)
+
+| Home · Satin Silver & Transparent Cinematic Sidebar | Movies · Cinematic View & Technical Badges |
+| :---: | :---: |
+| ![Home](skin.mediastudio/resources/screenshots/screenshot-01.jpg) | ![Movies Cinematic](skin.mediastudio/resources/screenshots/screenshot-02.jpg) |
+
+| Movies Grid · Non-Destructive Jump Bar (`A–Z` / `Year` / `Decades`) | TV Shows · Cinematic View & Progress System |
+| :---: | :---: |
+| ![Movies Grid & Jump Bar](skin.mediastudio/resources/screenshots/screenshot-03.jpg) | ![TV Shows Cinematic](skin.mediastudio/resources/screenshots/screenshot-04.jpg) |
+
+---
+
+## Key Features
+
+- **Pure Black OLED & Satin Silver Identity:** True `#000000` OLED canvas, crisp `2×` supersampled Satin Silver `MS` monogram, clean borderless headers, and Micro-radius (`4 / 6 / 8 / 12 px`) card geometry.
+- **3 Sidebar Modes:** **Cinematic** (transparent, full-bleed fanart behind the menu — default), **OLED Glass**, and **Pure Black**, with customizable section order and visibility.
+- **Compact Natural Ambient Gradient (Dynamic Bias Light):** Seamless edge-to-edge `220 px` bottom ambient wash dynamically sampled from cached artwork (pure-Python stdlib JPEG/PNG extractor — zero external dependencies; suspends artwork sampling while video playback is active to minimize background overhead, and turns off automatically on empty views).
+- **Cinematic Motion Engine:** 3 motion levels (`Off` / `Standard` / `Cinematic`), 3 speed presets (`Fast` / `Normal` / `Slow`), `Reduce Motion`, and `Light` performance profile.
+- **Theme Engine:** 8 curated palettes (`Royal Blue`, `Ice Blue`, `Emerald`, `Crimson`, `Amber`, `Purple`, `Titanium`, `Pure White`) + custom `#RRGGBB` HEX accent with live preview.
+- **Smart Non-Destructive Jump Bar:** Direct D-pad access (`Right` in Grid & List including incomplete last rows, `Down` in Cinematic View, plus Header button). Respects current `Title` / `Year` / `Decades` (`1940`, `1960`, …) and `Ascending` / `Descending` order without altering incompatible sorts unless explicitly chosen.
+- **Complete Movies, TV Shows & Collections Experience:** 3 Movie/TV views (Grid, Cinematic, List), 4 Episode views (16:9 Landscape Grid, Cinematic, Split List, Episode Timeline), Spoiler Guard, ClearLogo quality verdict with automatic text fallback, clean empty states, and native Movie Sets (**Collections**).
+- **Apple TV-Style HDR / Dolby Vision-Safe Player OSD:** `1920×1080` crisp GUI overlay over native 4K HDR10 / Dolby Vision video playback, thin rounded timeline with full D-pad seek (`Up` → `Left`/`Right` → `OK`/`Back`), rapid chapter stepping, normalized audio/video badges, and OLED Glass Audio/Video/Subtitle drawers.
+- **100% Standalone & Add-on Friendly:** Zero mandatory external add-ons; verified optional support for Kodi 22 Weather (`weather.gismeteo`) and **Up Next** (`service.upnext`).
+
+---
+
+## Installation
+
+### Stable Channel (`v1.0.0` — Automatic Updates via Repository)
+1. In Kodi 22, open **Settings → File Manager → Add source** and add:
+   `https://bubiweb75.github.io/repository.mediastudio/`
 2. Enable **Unknown sources** in **Settings → System → Add-ons**.
 3. Open **Add-ons → Install from zip file** → install `repository.mediastudio-1.0.0.zip`.
 4. Open **Install from repository → MEDIA Studio Repository → Look and feel → Skin → MEDIA Studio → Install**.
 
-### Option 2 — Manual ZIP
-Download `skin.mediastudio-1.0.0.zip` from [Releases](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.0.0) and install via **Add-ons → Install from zip file**. Settings were preserved in the tested upgrade from RC1 to v1.0.0.
+> Stable repository users will **never** receive automatic beta updates; `repository.mediastudio` continues serving `v1.0.0` until `v1.1.0` is declared stable.
+
+### Public Beta Channel (`v1.1.0-beta.10` / `1.1.0~beta10` — Opt-In ZIP)
+1. Download `skin.mediastudio-1.1.0~beta10.zip` (and optional `.sha256`) from the [v1.1.0-beta.10 Pre-release](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.10).
+2. In Kodi 22, open **Add-ons → Install from zip file** and select `skin.mediastudio-1.1.0~beta10.zip`.
+3. Confirm switching to **MEDIA Studio**. Existing `v1.0.0` skin settings are preserved automatically.
+4. **Upgrading to future stable `v1.1.0`:** Version `1.1.0~beta10` uses official Kodi prerelease ordering (`1.0.0 < 1.1.0~beta10 < 1.1.0`). If you also have `repository.mediastudio` installed with automatic updates enabled in Kodi, Kodi will offer the automatic upgrade once final stable `v1.1.0` is published; ZIP-only testers can simply install the future `v1.1.0` release ZIP manually.
+
+### Returning to Stable (`v1.0.0`)
+1. Switch temporarily to **Estuary** (**Settings → Interface → Skin**).
+2. Reinstall `skin.mediastudio-1.0.0.zip` from **Install from repository → MEDIA Studio Repository** (or download `v1.0.0` ZIP from [Releases](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.0.0)).
+3. Switch back to **MEDIA Studio**. Your customizations in `userdata/addon_data/skin.mediastudio/settings.xml` remain preserved.
 
 ---
 
-## Documentation
-- [Installation Guide (Repository & ZIP)](INSTALLATION.md) · [User & Settings Guide](USER-GUIDE.md) · [Compatibility Matrix](COMPATIBILITY.md)
-- [Changelog](CHANGELOG.md) · [Credits](CREDITS.md) · [Known Issues](KNOWN-ISSUES.md) · [Security](SECURITY.md)
-- [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [License](LICENSE) · [Third-Party Notices](THIRD-PARTY-NOTICES.md)
+## Compatibility Summary
+
+- **Verified on Test Devices:**
+  - **Sony Bravia XR-55A80J** (Android TV 12, ARM 32-bit, Kodi `22.0-BETA1`, `1920×1080` GUI optimized for 4K OLED with native 4K HDR10 & Dolby Vision playback): measured **`171.2 MiB` PSS**, **`1.61 s` cold start**, `0` skin/Python errors on our test device.
+  - **Windows 11 x64** (`Kodi 22.0-BETA1`, `1920×1080` GUI): clean install, upgrade from `v1.0.0`, rollback to `v1.0.0`, `0` log errors.
+- **Not Yet Tested (Community Testers Welcome!):** Linux, LibreELEC, CoreELEC, NVIDIA Shield TV, macOS, tvOS, iOS, Xbox.
+- **Not Supported:** Kodi 21 (Omega) and older (`xbmc.gui 5.18.0` is required).
+
+See [COMPATIBILITY.md](COMPATIBILITY.md) and [KNOWN-ISSUES.md](KNOWN-ISSUES.md) for full details.
+
+---
+
+## Public Roadmap
+- **v1.0.0 (Released):** Core Pure Black OLED Movies & TV Shows foundation, Theme Engine, Player OSD, Repository auto-updates.
+- **v1.1.0 Public Beta (Current — `1.1.0~beta10`):** Satin Silver branding, transparent Cinematic Sidebar, compact Dynamic Bias Light, Cinematic Motion Engine, Next-aligned non-destructive Jump Bar, Logo Verdict, clean empty states, and TV-grade interaction polish.
+- **v1.1.0 Final / MS-13.6+ (Next):** Full Kodi sections (Music, Photos, Live TV / PVR, Radio, Games), companion helper add-on separation, and official Team Kodi repository submission readiness.
+
+---
+
+## Feedback & Beta Testing
+Found a bug, tested MEDIA Studio on a new device, or have a suggestion? Please open an issue using our structured templates:
+- [Report a Bug](https://github.com/bubiweb75/skin.mediastudio/issues/new?template=bug_report.md)
+- [Submit a Compatibility Report](https://github.com/bubiweb75/skin.mediastudio/issues/new?template=compatibility_report.md)
+- [Request a Feature](https://github.com/bubiweb75/skin.mediastudio/issues/new?template=feature_request.md)
+
+---
+
+## License & Documentation
+Licensed under **[GPL-2.0-or-later](LICENSE)**. Icons: **Phosphor Icons** (MIT). Fonts: **Plus Jakarta Sans** & **Noto Sans / Noto Mono** (SIL OFL 1.1).  
+Full docs: [Installation](INSTALLATION.md) · [User Guide](USER-GUIDE.md) · [Compatibility](COMPATIBILITY.md) · [Known Issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md) · [Third-Party Notices](THIRD-PARTY-NOTICES.md) · [Attributions](ATTRIBUTIONS.md) · [Security](SECURITY.md)

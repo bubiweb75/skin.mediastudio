@@ -21,7 +21,7 @@
             <!-- Intestazioni colonne allineate ai controlli -->
             <control type="label"><left>56</left><top>134</top><width>460</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>RIGA &amp; VISIBILITÀ</label></control>
             <control type="label"><left>546</left><top>134</top><width>120</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>ORDINE</label></control>
-            <control type="label"><left>670</left><top>134</top><width>320</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>SORGENTE CORRENTE (OK CAMBIA)</label></control>
+            <control type="label"><left>668</left><top>134</top><width>346</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><scroll>false</scroll><label>SORGENTE CORRENTE (OK CAMBIA)</label></control>
             <control type="label"><left>1002</left><top>134</top><width>220</width><height>22</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>LAYOUT</label></control>
             <control type="label"><left>1234</left><top>134</top><width>198</width><height>22</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>TITOLO</label></control>
 
@@ -140,16 +140,16 @@
 
             <control type="image"><left>48</left><top>742</top><width>1384</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
-            <control type="group">
+            <control type="grouplist" id="11790">
                 <left>48</left><top>764</top><width>1384</width><height>54</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <onup>11781</onup>
                 <control type="button" id="11791">
-                    <left>0</left><top>0</top><width>320</width><include>MS_BtnGlassStyle</include><align>center</align><label>Ripristina Home predefinita</label>
-                    <onup>11781</onup><onright>11792</onright>
+                    <include>MS_BtnAdaptiveGlassStyle</include><label>Ripristina Home predefinita</label>
                     <onclick>RunScript(special://skin/scripts/ms_actions.py,action=home_reset)</onclick>
                 </control>
                 <control type="button" id="11792">
-                    <left>336</left><top>0</top><width>192</width><include>MS_BtnPrimaryStyle</include><align>center</align><label>Fatto</label>
-                    <onup>11785</onup><onleft>11791</onleft>
+                    <include>MS_BtnAdaptivePrimaryStyle</include><label>Fatto</label>
                     <onclick>Close</onclick>
                 </control>
             </control>

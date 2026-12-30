@@ -6,6 +6,7 @@
         <control type="group">
             <visible>!Window.IsVisible(osdvideosettings) + !Window.IsVisible(osdaudiosettings) + !Window.IsVisible(osdsubtitlesettings) + !Window.IsVisible(osdcmssettings) + !Window.IsVisible(sliderdialog) + !Window.IsVisible(playerprocessinfo) + !Window.IsVisible(videobookmarks) + !Window.IsVisible(dialogselectaudio) + !Window.IsVisible(dialogselectsubtitle) + !Window.IsVisible(dialogselectvideo)</visible>
             <left>0</left><top>740</top><width>1920</width><height>340</height>
+            <include>MS_MotionOSD</include>
 
             <!-- Pure-black HDR/Dolby Vision-safe bottom gradient ONLY behind lower controls -->
             <control type="image">
@@ -88,7 +89,7 @@
                     <enable>false</enable><width>auto</width><height>26</height><textoffsetx>10</textoffsetx>
                     <font>ms_badge_bold</font><disabledcolor>ffd8dee9</disabledcolor>
                     <texturenofocus border="6">ui/badge_glass.png</texturenofocus>
-                    <label>$INFO[Player.Process(videofps),, fps]</label>
+                    <label>$VAR[OsdRoundedFpsVar]</label>
                 </control>
             </control>
 
@@ -102,14 +103,6 @@
                     <texturenofocus border="8">ui/badge_glass.png</texturenofocus>
                     <label>$VAR[OsdSeekPreviewVar]</label>
                 </control>
-            </control>
-
-            <!-- Separate Output Readout on right (hidden when unavailable) -->
-            <control type="label">
-                <left>1304</left><top>116</top><width>560</width><height>28</height>
-                <align>right</align><font>ms_mono_sm</font><textcolor>ms_text_muted</textcolor><shadowcolor>cc000000</shadowcolor>
-                <label>$VAR[OsdOutputVar]</label>
-                <visible>!String.IsEmpty(Player.Process(videodecoder)) | !String.IsEmpty(Player.Process(audiodecoder))</visible>
             </control>
 
             <!-- Row 3: Apple TV Premium Timeline (thin rounded bar, ZERO rectangular focus box, crisp circular cursor highlights focus, discrete real chapter ticks, unchanged D-pad button id=87!) -->
@@ -201,46 +194,81 @@
                 <label>$INFO[Player.TimeRemaining,-]</label>
             </control>
 
-            <!-- Row 4: Transport Controls (Up goes to Timeline 87 without advancing film!) -->
+            <!-- Row 4: Transport Controls (MS-13.5a: 100% Theme-Adaptive Focus + Crisp Square 52x52 Controls, Up -> Timeline 87!) -->
             <control type="grouplist" id="201">
-                <left>56</left><top>230</top><width>480</width><height>60</height>
-                <orientation>horizontal</orientation><itemgap>12</itemgap>
+                <left>56</left><top>232</top><width>440</width><height>56</height>
+                <orientation>horizontal</orientation><itemgap>10</itemgap>
                 <onup>87</onup><onright>202</onright>
-                <control type="button" id="600"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Previous)</onclick></control>
-                <control type="button" id="601"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Rewind)</onclick></control>
-                <control type="button" id="603"><width>68</width><height>56</height><label/><texturefocus border="10" colordiffuse="ffe2e8f0">ui/cta_white.png</texturefocus><texturenofocus border="10" colordiffuse="cc141824">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Play)</onclick></control>
-                <control type="button" id="602"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Stop)</onclick></control>
-                <control type="button" id="606"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Forward)</onclick></control>
-                <control type="button" id="607"><width>56</width><height>56</height><label/><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>PlayerControl(Next)</onclick></control>
+                <control type="button" id="600"><width>52</width><height>52</height><label/><texturefocus border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus><onclick condition="Integer.IsGreater(Player.ChapterCount,1) + !String.IsEmpty(Window(Home).Property(ms_monitor_alive))">NotifyAll(skin.mediastudio,chapter_prev)</onclick><onclick condition="Integer.IsGreater(Player.ChapterCount,1) + String.IsEmpty(Window(Home).Property(ms_monitor_alive))">RunScript(special://skin/scripts/ms_actions.py,action=chapter_step,dir=prev)</onclick><onclick condition="!Integer.IsGreater(Player.ChapterCount,1)">PlayerControl(Previous)</onclick></control>
+                <control type="button" id="601"><width>52</width><height>52</height><label/><texturefocus border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus><onclick>PlayerControl(Rewind)</onclick></control>
+                <control type="button" id="603"><width>64</width><height>52</height><label/><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus><onclick>PlayerControl(Play)</onclick></control>
+                <control type="button" id="602"><width>52</width><height>52</height><label/><texturefocus border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus><onclick>PlayerControl(Stop)</onclick></control>
+                <control type="button" id="606"><width>52</width><height>52</height><label/><texturefocus border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus><onclick>PlayerControl(Forward)</onclick></control>
+                <control type="button" id="607"><width>52</width><height>52</height><label/><texturefocus border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus><onclick condition="Integer.IsGreater(Player.ChapterCount,1) + !String.IsEmpty(Window(Home).Property(ms_monitor_alive))">NotifyAll(skin.mediastudio,chapter_next)</onclick><onclick condition="Integer.IsGreater(Player.ChapterCount,1) + String.IsEmpty(Window(Home).Property(ms_monitor_alive))">RunScript(special://skin/scripts/ms_actions.py,action=chapter_step,dir=next)</onclick><onclick condition="!Integer.IsGreater(Player.ChapterCount,1)">PlayerControl(Next)</onclick></control>
             </control>
 
-            <control type="image"><left>71</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/prev.png</texture></control>
-            <control type="image"><left>139</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/rew.png</texture></control>
-            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/pause.png</texture><visible>!Player.Paused + Control.HasFocus(603)</visible></control>
-            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/pause.png</texture><visible>!Player.Paused + !Control.HasFocus(603)</visible></control>
-            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/play.png</texture><visible>Player.Paused + Control.HasFocus(603)</visible></control>
-            <control type="image"><left>213</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/play.png</texture><visible>Player.Paused + !Control.HasFocus(603)</visible></control>
-            <control type="image"><left>287</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/stop.png</texture></control>
-            <control type="image"><left>355</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/fwd.png</texture></control>
-            <control type="image"><left>423</left><top>245</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/next.png</texture></control>
+            <!-- Theme-adaptive focus borders on transport buttons (x: 56, 118, 180[64], 254, 316, 378) -->
+            <control type="image"><left>56</left><top>232</top><width>52</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(600)</visible></control>
+            <control type="image"><left>118</left><top>232</top><width>52</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(601)</visible></control>
+            <control type="image"><left>254</left><top>232</top><width>52</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(602)</visible></control>
+            <control type="image"><left>316</left><top>232</top><width>52</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(606)</visible></control>
+            <control type="image"><left>378</left><top>232</top><width>52</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(607)</visible></control>
 
-            <!-- Quick OSD Settings Buttons (Right) -->
+            <!-- Crisp 24x24 Phosphor Transport Icons -->
+            <control type="image"><left>70</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/prev.png</texture><visible>Control.HasFocus(600)</visible></control>
+            <control type="image"><left>70</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/prev.png</texture><visible>!Control.HasFocus(600)</visible></control>
+            <control type="image"><left>132</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/rew.png</texture><visible>Control.HasFocus(601)</visible></control>
+            <control type="image"><left>132</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/rew.png</texture><visible>!Control.HasFocus(601)</visible></control>
+            <control type="image"><left>200</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/pause.png</texture><visible>!Player.Paused + Control.HasFocus(603)</visible></control>
+            <control type="image"><left>200</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/pause.png</texture><visible>!Player.Paused + !Control.HasFocus(603)</visible></control>
+            <control type="image"><left>200</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/play.png</texture><visible>Player.Paused + Control.HasFocus(603)</visible></control>
+            <control type="image"><left>200</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/play.png</texture><visible>Player.Paused + !Control.HasFocus(603)</visible></control>
+            <control type="image"><left>268</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/stop.png</texture><visible>Control.HasFocus(602)</visible></control>
+            <control type="image"><left>268</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/stop.png</texture><visible>!Control.HasFocus(602)</visible></control>
+            <control type="image"><left>330</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/fwd.png</texture><visible>Control.HasFocus(606)</visible></control>
+            <control type="image"><left>330</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/fwd.png</texture><visible>!Control.HasFocus(606)</visible></control>
+            <control type="image"><left>392</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/next.png</texture><visible>Control.HasFocus(607)</visible></control>
+            <control type="image"><left>392</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/next.png</texture><visible>!Control.HasFocus(607)</visible></control>
+
+            <!-- Quick OSD Settings Buttons (MS-13.5a: Adaptive Symmetric Widths 124/166/124/176/202 = 832px, left=1032..1864, 16px pad + 22px icon + 10px gap + text + 16px pad, 100% Theme-Adaptive Focus!) -->
             <control type="grouplist" id="202">
-                <left>820</left><top>232</top><width>1044</width><height>56</height>
+                <left>1032</left><top>232</top><width>832</width><height>56</height>
                 <orientation>horizontal</orientation><itemgap>10</itemgap>
                 <onup>87</onup><onleft>201</onleft>
-                <control type="button" id="70040"><width>164</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31151]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(OSDAudioSettings)</onclick></control>
-                <control type="button" id="70041"><width>216</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31054]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(OSDSubtitleSettings)</onclick></control>
-                <control type="button" id="70042"><width>164</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31152]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(OSDVideoSettings)</onclick></control>
-                <control type="button" id="70044"><width>230</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31153]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(videobookmarks)</onclick></control>
-                <control type="button" id="70043"><width>230</width><height>52</height><align>left</align><textoffsetx>46</textoffsetx><label>$LOCALIZE[31154]</label><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/fill_r10.png</texturefocus><texturenofocus border="10" colordiffuse="cc10141e">ui/fill_r10.png</texturenofocus><onclick>ActivateWindow(PlayerProcessInfo)</onclick></control>
+                <control type="button" id="70040"><width>124</width><height>52</height><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><label>$LOCALIZE[31151]</label><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><onclick>ActivateWindow(OSDAudioSettings)</onclick></control>
+                <control type="button" id="70041"><width>166</width><height>52</height><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><label>$LOCALIZE[31054]</label><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><onclick>ActivateWindow(OSDSubtitleSettings)</onclick></control>
+                <control type="button" id="70042"><width>124</width><height>52</height><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><label>$LOCALIZE[31152]</label><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><onclick>ActivateWindow(OSDVideoSettings)</onclick></control>
+                <control type="button" id="70044"><width>176</width><height>52</height><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><label>$LOCALIZE[31153]</label><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><onclick>ActivateWindow(videobookmarks)</onclick></control>
+                <control type="button" id="70043"><width>202</width><height>52</height><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><label>$LOCALIZE[31179]</label><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><onclick>ActivateWindow(PlayerProcessInfo)</onclick></control>
             </control>
 
-            <control type="image"><left>834</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/audio.png</texture></control>
-            <control type="image"><left>1008</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/subtitles.png</texture></control>
-            <control type="image"><left>1234</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/video.png</texture></control>
-            <control type="image"><left>1408</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/layers.png</texture></control>
-            <control type="image"><left>1648</left><top>246</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/chart.png</texture></control>
+            <!-- Theme-adaptive focus borders (x: 1032, 1166, 1342, 1476, 1662) -->
+            <control type="image"><left>1032</left><top>232</top><width>124</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(70040)</visible></control>
+            <control type="image"><left>1166</left><top>232</top><width>166</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(70041)</visible></control>
+            <control type="image"><left>1342</left><top>232</top><width>124</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(70042)</visible></control>
+            <control type="image"><left>1476</left><top>232</top><width>176</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(70044)</visible></control>
+            <control type="image"><left>1662</left><top>232</top><width>202</width><height>52</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(70043)</visible></control>
+
+            <!-- Symmetric 22x22 Phosphor Icons & Adaptive Labels (16px left pad, 10px gap, 16px right pad!) -->
+            <control type="image"><left>1048</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/audio.png</texture><visible>Control.HasFocus(70040)</visible></control>
+            <control type="image"><left>1048</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/audio.png</texture><visible>!Control.HasFocus(70040)</visible></control>
+            <control type="label"><left>1080</left><top>232</top><width>64</width><height>52</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31151]</label></control>
+
+            <control type="image"><left>1182</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/subtitles.png</texture><visible>Control.HasFocus(70041)</visible></control>
+            <control type="image"><left>1182</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/subtitles.png</texture><visible>!Control.HasFocus(70041)</visible></control>
+            <control type="label"><left>1214</left><top>232</top><width>104</width><height>52</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31054]</label></control>
+
+            <control type="image"><left>1358</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/video.png</texture><visible>Control.HasFocus(70042)</visible></control>
+            <control type="image"><left>1358</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/video.png</texture><visible>!Control.HasFocus(70042)</visible></control>
+            <control type="label"><left>1390</left><top>232</top><width>64</width><height>52</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31152]</label></control>
+
+            <control type="image"><left>1492</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture><visible>Control.HasFocus(70044)</visible></control>
+            <control type="image"><left>1492</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/layers.png</texture><visible>!Control.HasFocus(70044)</visible></control>
+            <control type="label"><left>1524</left><top>232</top><width>114</width><height>52</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31153]</label></control>
+
+            <control type="image"><left>1678</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/chart.png</texture><visible>Control.HasFocus(70043)</visible></control>
+            <control type="image"><left>1678</left><top>247</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_primary">icons/phosphor/chart.png</texture><visible>!Control.HasFocus(70043)</visible></control>
+            <control type="label"><left>1710</left><top>232</top><width>140</width><height>52</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31179]</label></control>
         </control>
     </controls>
 </window>

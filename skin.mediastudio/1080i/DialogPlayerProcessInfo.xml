@@ -10,10 +10,10 @@
 
         <control type="group">
             <left>120</left><top>96</top><width>1680</width><height>888</height>
-            <animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <include>MS_MotionDialogModal</include>
 
             <control type="image"><width>1680</width><height>888</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
-            <control type="image"><width>1680</width><height>888</height><texture border="10" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>1680</width><height>888</height><texture border="10" colordiffuse="ff0a0a0c">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
 
             <!-- Header -->
             <control type="image"><left>44</left><top>38</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/chart.png</texture></control>
@@ -21,11 +21,9 @@
             <control type="label"><left>92</left><top>76</top><width>1320</width><height>28</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[VideoPlayer.Title]$INFO[VideoPlayer.Container, · Contenitore: ]</label></control>
 
             <control type="button" id="900">
-                <left>1452</left><top>36</top><width>184</width><height>48</height>
-                <font>ms_title_md</font><label>Chiudi</label>
-                <textcolor>ms_cta_fg</textcolor><focusedcolor>ms_cta_fg</focusedcolor>
-                <texturefocus border="10">ui/cta_white.png</texturefocus>
-                <texturenofocus border="10" colordiffuse="e6ffffff">ui/cta_white.png</texturenofocus>
+                <left>1512</left><top>36</top>
+                <include>MS_BtnAdaptivePrimaryStyle</include>
+                <label>$LOCALIZE[15067]</label>
                 <onclick>Close</onclick>
             </control>
 

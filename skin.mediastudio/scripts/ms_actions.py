@@ -9,6 +9,8 @@ import os
 import re
 import struct
 import sys
+import time
+import unicodedata
 import zlib
 import xbmc
 import xbmcgui
@@ -16,12 +18,12 @@ import xbmcvfs
 
 PRESET_THEMES = {
     "defaults": ("Royal Blue", "2563EB"),
-    "IceBlue": ("Ice Blue", "0284C7"),
+    "IceBlue": ("Ice Blue", "06B6D4"),
     "Emerald": ("Emerald", "059669"),
     "Crimson": ("Crimson", "DC2626"),
     "Amber": ("Amber", "D97706"),
     "Purple": ("Purple", "7C3AED"),
-    "Titanium": ("Titanium", "64748B"),
+    "Titanium": ("Titanium", "A1A1AA"),
     "PureWhite": ("Pure White", "E5E7EB"),
 }
 
@@ -50,6 +52,34 @@ DEFAULT_HOME_SLOTS = [
     "suggested",
     "favourites",
 ]
+
+# MS-13.3: Full Kodi 18-section sidebar registry.
+# Sections with implemented=False remain strictly hidden and non-activatable until MS-13.6!
+SIDEBAR_REGISTRY = [
+    {"id": "home", "loc": 31001, "implemented": True, "locked": True, "pinned": False},
+    {"id": "search", "loc": 31002, "implemented": True, "locked": False, "pinned": False},
+    {"id": "movies", "loc": 31003, "implemented": True, "locked": False, "pinned": False},
+    {"id": "tvshows", "loc": 31004, "implemented": True, "locked": False, "pinned": False},
+    {"id": "sets", "loc": 31140, "implemented": True, "locked": False, "pinned": False},
+    {"id": "continue", "loc": 31156, "implemented": True, "locked": False, "pinned": False},
+    {"id": "favourites", "loc": 31006, "implemented": True, "locked": False, "pinned": False},
+    {"id": "addons", "loc": 31157, "implemented": True, "locked": False, "pinned": False},
+    # Unimplemented Full Kodi sections (hidden & non-activatable until MS-13.6A..D)
+    {"id": "music", "loc": 31192, "implemented": False, "locked": False, "pinned": False},
+    {"id": "pics", "loc": 31193, "implemented": False, "locked": False, "pinned": False},
+    {"id": "livetv", "loc": 31194, "implemented": False, "locked": False, "pinned": False},
+    {"id": "radio", "loc": 31195, "implemented": False, "locked": False, "pinned": False},
+    {"id": "musicvideos", "loc": 31196, "implemented": False, "locked": False, "pinned": False},
+    {"id": "files", "loc": 31197, "implemented": False, "locked": False, "pinned": False},
+    {"id": "games", "loc": 31198, "implemented": False, "locked": False, "pinned": False},
+    {"id": "programs", "loc": 31199, "implemented": False, "locked": False, "pinned": False},
+    # Pinned bottom sections (always visible)
+    {"id": "settings", "loc": 31007, "implemented": True, "locked": True, "pinned": True},
+    {"id": "quit", "loc": 31008, "implemented": True, "locked": True, "pinned": True},
+]
+
+DEFAULT_SIDEBAR_SLOTS = [s["id"] for s in SIDEBAR_REGISTRY if s["implemented"] and not s["pinned"]]
+IMPLEMENTED_SIDEBAR_IDS = set(DEFAULT_SIDEBAR_SLOTS)
 
 
 def rpc(method, params=None):
@@ -150,11 +180,12 @@ def _write_custom_theme_xml(hex6, label="Custom"):
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <colors>
     <!-- MEDIA Studio 0.9.0-beta Theme Engine — Palette: {label} (#{hex6.upper()}) -->
+    <!-- Core OLED Surfaces -->
     <color name="ms_bg_base">ff000000</color>
-    <color name="ms_bg_low">ff0a0c12</color>
-    <color name="ms_bg_surface">ff12151e</color>
-    <color name="ms_bg_high">ff1b1f2c</color>
-    <color name="ms_bg_highest">ff252a3a</color>
+    <color name="ms_bg_low">ff0b0b0d</color>
+    <color name="ms_bg_surface">ff141417</color>
+    <color name="ms_bg_high">ff1e1e22</color>
+    <color name="ms_bg_highest">ff2a2a2f</color>
 
     <color name="ms_accent">{tok['accent']}</color>
     <color name="ms_accent_light">{tok['accent_light']}</color>
@@ -350,7 +381,8 @@ def _sample_image_dominant_hex(path):
         from PIL import Image
         with Image.open(real_path) as im:
             im = im.convert("RGB").resize((24, 24))
-            pixels = list(im.getdata())
+            raw = im.tobytes()
+            pixels = [(raw[i], raw[i + 1], raw[i + 2]) for i in range(0, len(raw), 3)]
         best = None
         best_score = -1.0
         for r, g, b in pixels:
@@ -585,6 +617,103 @@ def action_home_reset(args):
     notify("Home", "Tutte le 8 righe ripristinate ai valori predefiniti")
 
 
+def _sb_slot_count():
+    return len(DEFAULT_SIDEBAR_SLOTS)
+
+
+def _sb_read_all():
+    """Read current active sidebar slots, sanitizing unimplemented or duplicate IDs."""
+    seen = set()
+    slots = []
+    n = _sb_slot_count()
+    for i in range(1, n + 1):
+        sid = (xbmc.getInfoLabel(f"Skin.String(ms_sb{i}_id)") or "").strip().lower()
+        hidden = xbmc.getCondVisibility(f"Skin.HasSetting(ms_sb{i}_hide)")
+        if sid not in IMPLEMENTED_SIDEBAR_IDS or sid in seen:
+            sid = ""
+        if sid:
+            seen.add(sid)
+            slots.append({"id": sid, "hidden": False if sid == "home" else hidden})
+        else:
+            slots.append(None)
+    missing = [d for d in DEFAULT_SIDEBAR_SLOTS if d not in seen]
+    mi = 0
+    for idx in range(n):
+        if slots[idx] is None:
+            sid = missing[mi]
+            mi += 1
+            slots[idx] = {"id": sid, "hidden": False}
+    return slots
+
+
+def _sb_write_all(slots):
+    vis_idx = 0
+    positions = {}
+    for i, item in enumerate(slots, start=1):
+        sid = item["id"]
+        hidden = False if sid == "home" else bool(item["hidden"])
+        xbmc.executebuiltin(f"Skin.SetString(ms_sb{i}_id,{sid})")
+        if hidden:
+            xbmc.executebuiltin(f"Skin.SetBool(ms_sb{i}_hide)")
+            positions[sid] = "0"
+        else:
+            xbmc.executebuiltin(f"Skin.Reset(ms_sb{i}_hide)")
+            positions[sid] = str(vis_idx)
+            vis_idx += 1
+    for sid, pos in positions.items():
+        xbmc.executebuiltin(f"Skin.SetString(ms_sb_pos_{sid},{pos})")
+
+
+def _sb_label(sid):
+    for entry in SIDEBAR_REGISTRY:
+        if entry["id"] == sid:
+            return xbmc.getLocalizedString(entry["loc"]) or sid.capitalize()
+    return sid.capitalize()
+
+
+def action_sidebar_init(_args):
+    slots = _sb_read_all()
+    _sb_write_all(slots)
+
+
+def action_sidebar_toggle(args):
+    slot = _parse_slot(args)
+    n = _sb_slot_count()
+    if not (1 <= slot <= n):
+        return
+    slots = _sb_read_all()
+    item = slots[slot - 1]
+    if item["id"] == "home":
+        notify("Sidebar", f"{_sb_label('home')} resta sempre visibile")
+        return
+    item["hidden"] = not item["hidden"]
+    _sb_write_all(slots)
+    state = "nascosta" if item["hidden"] else "visibile"
+    notify("Sidebar", f"{_sb_label(item['id'])}: {state}")
+
+
+def action_sidebar_move(args):
+    slot = _parse_slot(args)
+    n = _sb_slot_count()
+    direction = args.get("dir", "up")
+    other = slot - 1 if direction == "up" else slot + 1
+    if not (1 <= slot <= n and 1 <= other <= n):
+        return
+    slots = _sb_read_all()
+    moved = slots[slot - 1]
+    slots[slot - 1], slots[other - 1] = slots[other - 1], slots[slot - 1]
+    _sb_write_all(slots)
+    col = 2 if direction == "up" else 3
+    xbmc.executebuiltin(f"SetFocus(118{other}{col})")
+    notify("Sidebar", f"{_sb_label(moved['id'])} spostata in posizione {other}")
+
+
+def action_sidebar_reset(_args):
+    slots = [{"id": sid, "hidden": False} for sid in DEFAULT_SIDEBAR_SLOTS]
+    _sb_write_all(slots)
+    notify("Sidebar", "Ordine e visibilità ripristinati ai valori predefiniti")
+
+
 def action_toggle_watched(args):
     dbtype = args.get("dbtype", "").lower()
     dbid_s = args.get("dbid", "")
@@ -810,6 +939,507 @@ def action_cycle_clearlogo(_args):
     notify("ClearLogo", f"Modalità: {labels[nxt]}")
 
 
+def action_cycle_sidebar_style(args):
+    """Cycle or set the 3-mode Sidebar style: cinematic -> glass -> black."""
+    order = ["cinematic", "glass", "black"]
+    forced = (args.get("style") or "").strip().lower()
+    if forced in order:
+        nxt = forced
+    else:
+        cur = (xbmc.getInfoLabel("Skin.String(ms_sidebar_style)") or "cinematic").strip().lower()
+        nxt = order[(order.index(cur) + 1) % len(order)] if cur in order else "glass"
+    xbmc.executebuiltin(f"Skin.SetString(ms_sidebar_style,{nxt})")
+    loc_map = {"cinematic": 31201, "glass": 31202, "black": 31203}
+    title = xbmc.getLocalizedString(31200) or "Stile Sidebar"
+    label = xbmc.getLocalizedString(loc_map[nxt]) or nxt.capitalize()
+    notify(title, label)
+
+
+def action_cycle_motion_level(args):
+    """MS-13.5d PART C: Cycle Abyss Cinematic Motion Engine level: cinematic -> standard -> off."""
+    order = ["cinematic", "standard", "off"]
+    forced = (args.get("level") or "").strip().lower()
+    if forced in order:
+        nxt = forced
+    else:
+        cur = (xbmc.getInfoLabel("Skin.String(ms_motion_level)") or "cinematic").strip().lower()
+        nxt = order[(order.index(cur) + 1) % len(order)] if cur in order else "standard"
+    xbmc.executebuiltin(f"Skin.SetString(ms_motion_level,{nxt})")
+    if nxt == "off":
+        xbmc.executebuiltin("Skin.SetBool(ms_fx_no_transitions)")
+    else:
+        xbmc.executebuiltin("Skin.Reset(ms_fx_no_transitions)")
+    loc_map = {"off": 31221, "standard": 31222, "cinematic": 31223}
+    notify(xbmc.getLocalizedString(31220) or "Motion Engine", xbmc.getLocalizedString(loc_map[nxt]) or nxt.capitalize())
+
+
+def action_cycle_canvas_mode(_args):
+    """Cycle live OLED canvas mode without reload: pure_black -> soft_dark -> auto."""
+    cur = (xbmc.getInfoLabel("Skin.String(ms_canvas_mode)") or "").strip().lower()
+    if not cur:
+        cur = "soft_dark" if xbmc.getCondVisibility("Skin.HasSetting(ms_soft_dark)") else "pure_black"
+    order = ["pure_black", "soft_dark", "auto"]
+    nxt = order[(order.index(cur) + 1) % len(order)] if cur in order else "soft_dark"
+    xbmc.executebuiltin(f"Skin.SetString(ms_canvas_mode,{nxt})")
+    if nxt == "soft_dark":
+        xbmc.executebuiltin("Skin.SetBool(ms_soft_dark)")
+    else:
+        xbmc.executebuiltin("Skin.Reset(ms_soft_dark)")
+    win = xbmcgui.Window(10000)
+    if nxt == "auto":
+        import datetime
+        hr = datetime.datetime.now().hour
+        win.setProperty("ms_canvas_auto_soft", "1" if 7 <= hr < 19 else "0")
+    else:
+        win.clearProperty("ms_canvas_auto_soft")
+    loc_map = {"pure_black": 31209, "soft_dark": 31210, "auto": 31211}
+    notify(xbmc.getLocalizedString(31208) or "Sfondo OLED", xbmc.getLocalizedString(loc_map[nxt]) or nxt)
+
+
+def _strip_sort_article(title: str, ignore_articles: bool) -> str:
+    t = (title or "").strip()
+    if not t or not ignore_articles:
+        return t
+    # Common IT/EN leading articles aligned with Kodi sorttokens
+    m = re.match(r"^(?:the|a|an|il|lo|la|i|gli|le|un|uno|una)\s+(.+)$", t, re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    m2 = re.match(r"^(?:l'|un')(.+)$", t, re.IGNORECASE)
+    if m2:
+        return m2.group(1).strip()
+    return t
+
+
+def _letter_bucket(raw_letter: str, fallback_title: str, ignore_articles: bool) -> str:
+    """Fold Unicode accents (À->A, É->E) and classify into A-Z, 0-9 or # (symbols).
+    Guards against non-alphabetic SortLetter values (e.g. '2' from Date Added) by deriving from title."""
+    cleaned = _strip_sort_article(fallback_title, ignore_articles)
+    title_norm = unicodedata.normalize("NFKD", cleaned) if cleaned else ""
+    title_base = "".join(ch for ch in title_norm if not unicodedata.combining(ch)).strip().upper()
+    title_ch = title_base[:1] if title_base else ""
+
+    src = (raw_letter or "").strip()
+    if not src or src in ("..", "*"):
+        src = title_ch or "#"
+    norm = unicodedata.normalize("NFKD", src)
+    base = "".join(ch for ch in norm if not unicodedata.combining(ch)).strip().upper()
+    ch = base[:1] if base else "#"
+    # If SortLetter is a digit but the movie title starts with a letter (e.g. stale Date Added sort), trust title!
+    if ("0" <= ch <= "9") and ("A" <= title_ch <= "Z"):
+        ch = title_ch
+    if "A" <= ch <= "Z":
+        return ch
+    if "0" <= ch <= "9":
+        return "0-9"
+    return "#"
+
+
+def _next_letter(char: str) -> str:
+    """Next jump.py letter(): fold Latin/Greek accents (E'->E), keep non-alpha under '#'."""
+    if not char:
+        return "#"
+    base = unicodedata.normalize("NFKD", char)[:1]
+    if not base.isalpha():
+        return "#"
+    return (base if base <= "\u03ff" else char).upper()
+
+
+def _next_letters(chars):
+    """Next jump.py letters(): preserve container order (Asc/Desc), distinct post-Z letters stay separate."""
+    found = {}
+    last = None
+    for index, char in enumerate(chars):
+        if char is None:
+            continue
+        key = _next_letter(char)
+        if key == last:
+            continue
+        last = key
+        if key in found:
+            key = char.upper() if key != "#" else key
+        found.setdefault(key, index)
+    return list(found.items())
+
+
+def _next_years(values, max_years: int = 27):
+    """Next jump.py years(): preserve container order (Asc/Desc); group into compact 4-digit decades ('1940','1960',...) when >27 distinct years.
+    Returns (entries, is_decades).
+    """
+    def _first(keys):
+        found = {}
+        for index, key in enumerate(keys):
+            if key:
+                found.setdefault(key, index)
+        return list(found.items())
+
+    known = []
+    for v in values:
+        if v is None:
+            known.append(None)
+        else:
+            s = (v or "").strip()[:4]
+            known.append(s if len(s) == 4 and s.isdigit() and int(s) > 0 else "#")
+    found = _first(known)
+    if len(found) > max_years:
+        found = _first((k[:3] + "0") if (k and k.isdigit()) else k for k in known)
+        return found, True
+    return found, False
+
+
+def _next_entry_of(entries, index: int, names):
+    """Next jump.py entry_of(): exact name match first, else last entry starting at or before index."""
+    by_name = {name: n for n, (name, _) in enumerate(entries)}
+    for name in names:
+        if name and name in by_name:
+            return by_name[name]
+    at = 0
+    for n, (_, start) in enumerate(entries):
+        if start <= index and start >= entries[at][1]:
+            at = n
+    return at
+
+
+def _populate_jump_bar(force_mode: str = "", keep_toggle_focus: bool = False):
+    """MS-13.5i: Next-aligned non-destructive Jump Bar.
+    - Opening NEVER alters current sort automatically.
+    - Title sort -> A-Z index (Asc/Desc preserved).
+    - Year sort -> chronological index (Asc/Desc preserved, decades if >27 years).
+    - Incompatible sort (Date Added, Rating, Duration, ...) -> shows explicit A-Z / Anno selector (CHOICE) without touching container sort!
+    - Closing with Back/Left preserves sort, position & focus 100%.
+    """
+    NAME_SORTS = (1, 4, 7, 10, 11, 12, 28, 29, 57)
+    YEAR_SORT = 16
+    SLOTS = 32
+
+    cid = 52 if xbmc.getCondVisibility("Control.IsVisible(52)") else (51 if xbmc.getCondVisibility("Control.IsVisible(51)") else 50)
+    try:
+        num_all = int(xbmc.getInfoLabel(f"Container({cid}).NumAllItems") or "0")
+    except ValueError:
+        num_all = 0
+    try:
+        num_items = int(xbmc.getInfoLabel(f"Container({cid}).NumItems") or "0")
+    except ValueError:
+        num_items = 0
+    if max(num_all, num_items) <= 0:
+        return
+
+    win = xbmcgui.Window(10000)
+    is_year_now = xbmc.getCondVisibility(f"Container.SortMethod({YEAR_SORT})")
+    is_name_now = xbmc.getCondVisibility(" | ".join(f"Container.SortMethod({s})" for s in NAME_SORTS))
+    was_desc = xbmc.getCondVisibility("Container.SortDirection(descending)")
+
+    def _restore_direction(target_desc: bool):
+        """MS-13.5j §1: Ensure Kodi does not reset DESC -> ASC after Container.SetSortMethod!"""
+        now_desc = xbmc.getCondVisibility("Container.SortDirection(descending)")
+        if now_desc != target_desc:
+            xbmc.executebuiltin("Container.SetSortDirection")
+            for _ in range(25):
+                xbmc.sleep(25)
+                if xbmc.getCondVisibility("Container.SortDirection(descending)") == target_desc:
+                    break
+            xbmc.sleep(90)
+
+    if force_mode == "year":
+        by_year = True
+        if not is_year_now:
+            xbmc.executebuiltin(f"Container.SetSortMethod({YEAR_SORT})")
+            for _ in range(25):
+                xbmc.sleep(30)
+                if xbmc.getCondVisibility(f"Container.SortMethod({YEAR_SORT})"):
+                    break
+            xbmc.sleep(80)
+            _restore_direction(was_desc)
+    elif force_mode == "alpha":
+        by_year = False
+        if not is_name_now:
+            xbmc.executebuiltin("Container.SetSortMethod(29)")
+            switched = False
+            for _ in range(20):
+                xbmc.sleep(30)
+                if xbmc.getCondVisibility("Container.SortMethod(29) | Container.SortMethod(7) | Container.SortMethod(1)"):
+                    switched = True
+                    break
+            if not switched:
+                xbmc.executebuiltin("Container.SetSortMethod(7)")
+                for _ in range(15):
+                    xbmc.sleep(30)
+                    if xbmc.getCondVisibility("Container.SortMethod(7) | Container.SortMethod(29) | Container.SortMethod(1)"):
+                        break
+            xbmc.sleep(80)
+            _restore_direction(was_desc)
+    else:
+        # Opening directly: NEVER change sort on incompatible sort methods!
+        if not is_year_now and not is_name_now:
+            win.setProperty("ms_jump_mode", "CHOICE")
+            for slot in range(1, SLOTS + 1):
+                win.clearProperty(f"ms_jump_lbl_{slot}")
+                win.clearProperty(f"ms_jump_pos_{slot}")
+            for _ in range(20):
+                if xbmc.getCondVisibility("Control.IsVisible(5607)"):
+                    break
+                xbmc.sleep(15)
+            xbmc.executebuiltin("SetFocus(5607)")
+            return
+        by_year = is_year_now
+
+    ignore_art = True
+    try:
+        res = rpc("Settings.GetSettingValue", {"setting": "filelists.ignorethewhensorting"})
+        val = res.get("result", {}).get("value")
+        if isinstance(val, bool):
+            ignore_art = val
+    except Exception:
+        pass
+
+    try:
+        num_all = int(xbmc.getInfoLabel(f"Container({cid}).NumAllItems") or "0")
+    except ValueError:
+        num_all = 0
+    try:
+        num_items = int(xbmc.getInfoLabel(f"Container({cid}).NumItems") or "0")
+    except ValueError:
+        num_items = 0
+    has_parent = xbmc.getCondVisibility(f"Container({cid}).ListItemAbsolute(0).IsParentFolder")
+    start_idx = 1 if has_parent else 0
+    total_slots = max(num_all, num_items + start_idx)
+    end_idx = min(total_slots, 4000)
+
+    is_decades = False
+    if by_year:
+        raw_vals = []
+        for i in range(end_idx):
+            if has_parent and i == 0:
+                raw_vals.append(None)
+                continue
+            title = (xbmc.getInfoLabel(f"Container({cid}).ListItemAbsolute({i}).Label") or "").strip()
+            if not title or title == "..":
+                raw_vals.append(None)
+                continue
+            raw_vals.append(xbmc.getInfoLabel(f"Container({cid}).ListItemAbsolute({i}).Year") or "")
+        entries, is_decades = _next_years(raw_vals, max_years=27)
+        cur_yr = (xbmc.getInfoLabel(f"Container({cid}).ListItem.Year") or "").strip()[:4]
+        cur_names = (cur_yr, (cur_yr[:3] + "0") if (len(cur_yr) == 4 and cur_yr.isdigit()) else "#")
+    else:
+        raw_chars = []
+        for i in range(end_idx):
+            if has_parent and i == 0:
+                raw_chars.append(None)
+                continue
+            title = (xbmc.getInfoLabel(f"Container({cid}).ListItemAbsolute({i}).Label") or "").strip()
+            if not title or title == "..":
+                raw_chars.append(None)
+                continue
+            sl = (xbmc.getInfoLabel(f"Container({cid}).ListItemAbsolute({i}).SortLetter") or "").strip()
+            if sl:
+                raw_chars.append(sl[:1])
+            else:
+                cleaned = _strip_sort_article(title) if ignore_art else title
+                raw_chars.append((cleaned[:1] or title[:1]) if (cleaned or title) else "")
+        entries = _next_letters(raw_chars)
+        cur_sl = (xbmc.getInfoLabel(f"Container({cid}).ListItem.SortLetter") or "").strip()[:1]
+        if not cur_sl:
+            cur_t = (xbmc.getInfoLabel(f"Container({cid}).ListItem.Label") or "").strip()
+            cur_sl = (_strip_sort_article(cur_t) if ignore_art else cur_t)[:1]
+        cur_names = (cur_sl.upper(), _next_letter(cur_sl))
+
+    # Next jump.py thinned(): step evenly if > SLOTS distinct keys (e.g. CJK/multi-script)
+    if len(entries) > SLOTS:
+        step = -(-len(entries) // SLOTS)
+        entries = entries[::step][:SLOTS]
+
+    win.setProperty("ms_jump_mode", ("DECENNI" if is_decades else "ANNO") if by_year else "A–Z")
+    for slot in range(1, SLOTS + 1):
+        if slot <= len(entries):
+            lbl, pos = entries[slot - 1]
+            win.setProperty(f"ms_jump_lbl_{slot}", lbl)
+            win.setProperty(f"ms_jump_pos_{slot}", str(pos))
+        else:
+            win.clearProperty(f"ms_jump_lbl_{slot}")
+            win.clearProperty(f"ms_jump_pos_{slot}")
+
+    if keep_toggle_focus or not entries:
+        for _ in range(20):
+            if xbmc.getCondVisibility("Control.IsVisible(5609)"):
+                break
+            xbmc.sleep(15)
+        xbmc.executebuiltin("SetFocus(5609)")
+        return
+
+    try:
+        cur_item = int(xbmc.getInfoLabel(f"Container({cid}).CurrentItem") or "1")
+    except ValueError:
+        cur_item = 1
+    cur_abs = cur_item if has_parent else max(0, cur_item - 1)
+    focus_slot = _next_entry_of(entries, cur_abs, cur_names)
+    target_btn = 5611 + focus_slot
+    for _ in range(20):
+        if xbmc.getCondVisibility(f"Control.IsVisible({target_btn})"):
+            break
+        xbmc.sleep(15)
+    xbmc.executebuiltin(f"SetFocus({target_btn})")
+
+
+def action_jump_open(_args):
+    _populate_jump_bar(force_mode="", keep_toggle_focus=False)
+
+
+def action_jump_set_mode(args):
+    """MS-13.5i: Explicit user choice from CHOICE selector (A-Z or Anno) -> applies sort & focuses index."""
+    mode = (args.get("mode") or "alpha").strip().lower()
+    _populate_jump_bar(force_mode=("year" if mode == "year" else "alpha"), keep_toggle_focus=False)
+
+
+def action_jump_toggle_mode(_args):
+    """MS-13.5g/i/j: Toggle Jump Bar explicitly between A-Z (Title sort) and Anno/Decenni (Year sort) preserving Asc/Desc & keeping Jump Bar open."""
+    cur_mode = (xbmcgui.Window(10000).getProperty("ms_jump_mode") or "").strip().upper()
+    if cur_mode in ("ANNO", "DECENNI") or xbmc.getCondVisibility("Container.SortMethod(16)"):
+        _populate_jump_bar(force_mode="alpha", keep_toggle_focus=True)
+    else:
+        _populate_jump_bar(force_mode="year", keep_toggle_focus=True)
+
+
+def action_chapter_step(args):
+    """MS-13.5d §9: Monotonic rapid Next/Prev Chapter stepper — prevents reloading same chapter while an async seek is still in flight!"""
+    direction = (args.get("dir") or "next").lower()
+    player = xbmc.Player()
+    if not player.isPlayingVideo():
+        return
+    win = xbmcgui.Window(10000)
+    try:
+        cur_ch = int(xbmc.getInfoLabel("Player.Chapter") or "0")
+        tot_ch = int(xbmc.getInfoLabel("Player.ChapterCount") or "0")
+    except ValueError:
+        cur_ch, tot_ch = 0, 0
+    if tot_ch <= 1:
+        xbmc.executebuiltin("PlayerControl(Next)" if direction == "next" else "PlayerControl(Previous)")
+        return
+
+    now = time.monotonic()
+    prev_ts_s = win.getProperty("ms_chap_ts")
+    prev_tgt_s = win.getProperty("ms_chap_tgt")
+    base_ch = cur_ch if cur_ch >= 1 else 1
+    try:
+        if prev_ts_s and prev_tgt_s and (now - float(prev_ts_s)) < 2.5:
+            pt = int(prev_tgt_s)
+            if 1 <= pt <= tot_ch:
+                base_ch = pt
+    except ValueError:
+        pass
+
+    if direction == "next":
+        if base_ch >= tot_ch:
+            # Already at last chapter -> honor native Next (next playlist item if any, else stay cleanly)
+            win.clearProperty("ms_chap_tgt")
+            win.clearProperty("ms_chap_ts")
+            xbmc.executebuiltin("PlayerControl(Next)")
+            return
+        target_ch = base_ch + 1
+    else:
+        if base_ch <= 1:
+            win.setProperty("ms_chap_tgt", "1")
+            win.setProperty("ms_chap_ts", str(now))
+            try:
+                player.seekTime(0.0)
+            except Exception:
+                xbmc.executebuiltin("PlayerControl(Previous)")
+            return
+        target_ch = base_ch - 1
+
+    win.setProperty("ms_chap_tgt", str(target_ch))
+    win.setProperty("ms_chap_ts", str(now))
+
+    # Jump directly to target chapter timestamp via deduplicated Player.Chapters ranges ('0,16.6,16.6,33.3,...')
+    raw_chaps = (xbmc.getInfoLabel("Player.Chapters") or "").strip()
+    pcts = []
+    if raw_chaps:
+        for tok in raw_chaps.split(","):
+            tok = tok.strip()
+            try:
+                v = float(tok)
+            except ValueError:
+                continue
+            if not pcts or (v - pcts[-1]) > 0.01:
+                pcts.append(v)
+    try:
+        total_sec = float(player.getTotalTime() or 0.0)
+    except Exception:
+        total_sec = 0.0
+
+    if total_sec > 1.0 and len(pcts) >= target_ch:
+        pct = max(0.0, min(99.5, pcts[target_ch - 1]))
+        target_sec = (pct / 100.0) * total_sec
+        if target_ch > 1:
+            target_sec = min(total_sec - 0.5, target_sec + 0.30)
+        player.seekTime(target_sec)
+        return
+
+    # Fallback: step directly via native Kodi chapter action
+    xbmc.executebuiltin("Action(ChapterOrBigStepForward)" if direction == "next" else "Action(ChapterOrBigStepBack)")
+
+
+def action_cycle_motion_speed(_args):
+    """MS-13.5e §9: Cycle Animation Speed (Fast / Normal / Slow)."""
+    cur = (xbmc.getInfoLabel("Skin.String(ms_motion_speed)") or "").strip().lower()
+    order = ["normal", "fast", "slow"]
+    idx = order.index(cur) if cur in order else 0
+    nxt = order[(idx + 1) % len(order)]
+    xbmc.executebuiltin(f"Skin.SetString(ms_motion_speed,{nxt})")
+    labels = {"fast": "Rapida", "normal": "Normale", "slow": "Lenta"}
+    notify("Velocità animazioni", labels.get(nxt, "Normale"))
+
+
+def action_kb_open_suggestion(args):
+    """Open a live local library autocomplete suggestion from DialogKeyboard."""
+    idx = args.get("idx", "1")
+    win = xbmcgui.Window(10000)
+    title = win.getProperty(f"ms_kb_sug_{idx}")
+    mtype = win.getProperty(f"ms_kb_type_{idx}")
+    dbid = win.getProperty(f"ms_kb_id_{idx}")
+    fpath = win.getProperty(f"ms_kb_file_{idx}")
+    if not title:
+        return
+    # Save into recent searches (max 8 unique)
+    rec_raw = xbmc.getInfoLabel("Skin.String(ms_recent_searches)") or ""
+    recs = [r for r in rec_raw.split("|") if r and r.lower() != title.lower()]
+    recs.insert(0, title)
+    xbmc.executebuiltin(f"Skin.SetString(ms_recent_searches,{'|'.join(recs[:8])})")
+    xbmc.executebuiltin("Dialog.Close(virtualkeyboard,true)")
+    xbmc.sleep(150)
+    if mtype == "tvshow" and dbid:
+        xbmc.executebuiltin(f"ActivateWindow(Videos,videodb://tvshows/titles/{dbid}/,return)")
+    elif mtype == "movie" and dbid:
+        # Open native DialogVideoInfo directly for the matched movie via JSON-RPC details!
+        res = rpc("VideoLibrary.GetMovieDetails", {
+            "movieid": int(dbid),
+            "properties": ["title", "year", "plot", "rating", "genre", "runtime", "file", "art", "playcount", "resume"],
+        }).get("result", {}).get("moviedetails")
+        if res:
+            li = xbmcgui.ListItem(label=res.get("title", title), path=res.get("file", fpath), offscreen=True)
+            tag = li.getVideoInfoTag()
+            tag.setDbId(int(dbid))
+            tag.setMediaType("movie")
+            tag.setTitle(res.get("title", title))
+            if res.get("year"):
+                tag.setYear(int(res["year"]))
+            if res.get("plot"):
+                tag.setPlot(res["plot"])
+            if res.get("rating"):
+                tag.setRating(float(res["rating"]))
+            if res.get("genre"):
+                tag.setGenres(res["genre"])
+            if res.get("runtime"):
+                tag.setDuration(int(res["runtime"]))
+            if res.get("playcount") is not None:
+                tag.setPlaycount(int(res["playcount"]))
+            if res.get("art"):
+                li.setArt(res["art"])
+            xbmcgui.Dialog().info(li)
+        elif fpath:
+            xbmc.executebuiltin(f'PlayMedia("{fpath}")')
+    elif mtype == "recent":
+        xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
+
+
 def action_show_plot(_args):
     """Display complete plot text in Kodi native text viewer (respecting Spoiler Guard!)."""
     title = xbmc.getInfoLabel("ListItem.Title") or xbmc.getInfoLabel("ListItem.Label") or "MEDIA Studio"
@@ -868,10 +1498,36 @@ def main():
             action_home_rename(args)
         elif act == "home_reset":
             action_home_reset(args)
+        elif act == "sidebar_init":
+            action_sidebar_init(args)
+        elif act == "sidebar_toggle":
+            action_sidebar_toggle(args)
+        elif act == "sidebar_move":
+            action_sidebar_move(args)
+        elif act == "sidebar_reset":
+            action_sidebar_reset(args)
         elif act == "set_ep_view":
             action_set_ep_view(args)
         elif act == "cycle_clearlogo":
             action_cycle_clearlogo(args)
+        elif act == "cycle_sidebar_style":
+            action_cycle_sidebar_style(args)
+        elif act == "cycle_canvas_mode":
+            action_cycle_canvas_mode(args)
+        elif act == "cycle_motion_level":
+            action_cycle_motion_level(args)
+        elif act == "cycle_motion_speed":
+            action_cycle_motion_speed(args)
+        elif act == "jump_open":
+            action_jump_open(args)
+        elif act == "jump_set_mode":
+            action_jump_set_mode(args)
+        elif act == "jump_toggle_mode":
+            action_jump_toggle_mode(args)
+        elif act == "chapter_step":
+            action_chapter_step(args)
+        elif act == "kb_open_suggestion":
+            action_kb_open_suggestion(args)
         elif act == "show_plot":
             action_show_plot(args)
     except Exception as exc:

@@ -360,3 +360,171 @@ msgstr "Alba"
 msgctxt "#31178"
 msgid "Sunset"
 msgstr "Tramonto"
+
+msgctxt "#31179"
+msgid "Technical Info"
+msgstr "Info tecniche"
+
+msgctxt "#31180"
+msgid "Customize Sidebar"
+msgstr "Personalizza Sidebar"
+
+msgctxt "#31181"
+msgid "Show, hide and reorder sidebar sections. Settings and Exit stay anchored at the bottom."
+msgstr "Mostra, nascondi e riordina le sezioni della sidebar. Impostazioni ed Esci restano ancorati in basso."
+
+msgctxt "#31182"
+msgid "Reset default sidebar"
+msgstr "Ripristina Sidebar predefinita"
+
+msgctxt "#31183"
+msgid "Section & Visibility"
+msgstr "SEZIONE & VISIBILITÀ"
+
+msgctxt "#31184"
+msgid "Order"
+msgstr "ORDINE"
+
+msgctxt "#31185"
+msgid "Status"
+msgstr "STATO"
+
+msgctxt "#31186"
+msgid "Always visible"
+msgstr "Sempre visibile"
+
+msgctxt "#31187"
+msgid "Visible"
+msgstr "Visibile"
+
+msgctxt "#31188"
+msgid "Hidden"
+msgstr "Nascosta"
+
+msgctxt "#31189"
+msgid "Done"
+msgstr "Fatto"
+
+msgctxt "#31190"
+msgid "Open Sidebar Customization (Show, hide and reorder sections)"
+msgstr "Apri Personalizzazione Sidebar (Mostra, nascondi e riordina sezioni)"
+
+msgctxt "#31191"
+msgid "Additional Kodi sections (Music, Pictures, Live TV, Radio, Music Videos, Files, Games, Programs) will appear here once completed."
+msgstr "Le nuove sezioni Kodi (Musica, Foto, TV Live, Radio, Video musicali, Video e file, Giochi, Programmi) appariranno qui al completamento."
+
+msgctxt "#31192"
+msgid "Music"
+msgstr "Musica"
+
+msgctxt "#31193"
+msgid "Pictures"
+msgstr "Foto"
+
+msgctxt "#31194"
+msgid "Live TV"
+msgstr "TV Live"
+
+msgctxt "#31195"
+msgid "Radio"
+msgstr "Radio"
+
+msgctxt "#31196"
+msgid "Music Videos"
+msgstr "Video musicali"
+
+msgctxt "#31197"
+msgid "Videos & Files"
+msgstr "Video e file"
+
+msgctxt "#31198"
+msgid "Games"
+msgstr "Giochi"
+
+msgctxt "#31199"
+msgid "Programs"
+msgstr "Programmi"
+
+msgctxt "#31200"
+msgid "Sidebar style"
+msgstr "Stile Sidebar"
+
+msgctxt "#31201"
+msgid "Cinematic"
+msgstr "Cinematica"
+
+msgctxt "#31202"
+msgid "OLED Glass"
+msgstr "OLED Glass"
+
+msgctxt "#31203"
+msgid "Pure Black"
+msgstr "Pure Black"
+
+msgctxt "#31204"
+msgid "Reduce motion (keep gentle fades, disable slides and zoom)"
+msgstr "Riduci movimento (mantieni dissolvenze leggere, disattiva scorrimenti e zoom)"
+
+msgctxt "#31205"
+msgid "Sidebar style"
+msgstr "Stile Sidebar"
+
+msgctxt "#31206"
+msgid "Local library suggestions"
+msgstr "Suggerimenti dalla libreria locale"
+
+msgctxt "#31207"
+msgid "Type a movie or TV show title on the left to see instant matches from your library."
+msgstr "Digita un film o una serie TV a sinistra per vedere suggerimenti istantanei dalla tua libreria."
+
+msgctxt "#31208"
+msgid "OLED Canvas Mode"
+msgstr "Sfondo OLED"
+
+msgctxt "#31209"
+msgid "Pure Black (#000000)"
+msgstr "Pure Black (#000000)"
+
+msgctxt "#31210"
+msgid "Soft Dark (#0B0B0D)"
+msgstr "Soft Dark (#0B0B0D)"
+
+msgctxt "#31211"
+msgid "Auto Day/Night (Sunrise–Sunset)"
+msgstr "Auto Giorno/Notte (Alba–Tramonto)"
+
+msgctxt "#31212"
+msgid "Recent searches"
+msgstr "Ricerche recenti"
+
+msgctxt "#31220"
+msgid "Motion Engine Level"
+msgstr "Livello Motion Engine"
+
+msgctxt "#31221"
+msgid "Off (Instant)"
+msgstr "Disattivo (Immediato)"
+
+msgctxt "#31222"
+msgid "Standard (Fast & Discreet)"
+msgstr "Standard (Rapido e discreto)"
+
+msgctxt "#31223"
+msgid "Cinematic (Full)"
+msgstr "Cinematic (Completo)"
+
+msgctxt "#31224"
+msgid "Animation Speed"
+msgstr "Velocità animazioni"
+
+msgctxt "#31225"
+msgid "Fast"
+msgstr "Rapida"
+
+msgctxt "#31226"
+msgid "Normal"
+msgstr "Normale"
+
+msgctxt "#31227"
+msgid "Slow"
+msgstr "Lenta"

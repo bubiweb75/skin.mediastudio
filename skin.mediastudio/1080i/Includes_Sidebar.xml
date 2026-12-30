@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!-- MS-10.3: Responsive Pushing Sidebar (96px collapsed -> 264px expanded, +168px synchronized content shift, 0px overlap, localized labels, active section focus) -->
+    <!-- MS-13.5a NEXT: 3-Mode Configurable Sidebar (Cinematica default on new installs | OLED Glass | Pure Black), 96px -> 288px (+192px push), 64x39 tight monogram + 28px MEDIA Studio, 22px nav text, 34x34 Phosphor icons -->
+    <expression name="MS_SidebarIsCinematic">String.IsEqual(Skin.String(ms_sidebar_style),cinematic) | String.IsEmpty(Skin.String(ms_sidebar_style))</expression>
+    <expression name="MS_SidebarIsGlass">String.IsEqual(Skin.String(ms_sidebar_style),glass)</expression>
+    <expression name="MS_SidebarIsBlack">String.IsEqual(Skin.String(ms_sidebar_style),black)</expression>
+
     <include name="MS_OnLeftSidebar">
-        <onleft condition="Window.IsActive(home)">9001</onleft>
-        <onleft condition="Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)">9005</onleft>
-        <onleft condition="Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]">9010</onleft>
-        <onleft condition="Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]">9004</onleft>
-        <onleft condition="Window.IsActive(videos)">9003</onleft>
-        <onleft condition="Window.IsActive(10060)">9006</onleft>
-        <onleft condition="Window.IsActive(addonbrowser)">9009</onleft>
-        <onleft condition="Window.IsActive(settings) | Window.IsActive(skinsettings)">9007</onleft>
-        <onleft>9001</onleft>
+        <onleft condition="Window.IsActive(home) + !String.IsEmpty(Skin.String(ms_sb_pos_home))">SetFocus(9050,$INFO[Skin.String(ms_sb_pos_home)],absolute)</onleft>
+        <onleft condition="Window.IsActive(home) + String.IsEmpty(Skin.String(ms_sb_pos_home))">SetFocus(9050,0,absolute)</onleft>
+
+        <onleft condition="Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching) + !String.IsEmpty(Skin.String(ms_sb_pos_continue))">SetFocus(9050,$INFO[Skin.String(ms_sb_pos_continue)],absolute)</onleft>
+        <onleft condition="Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching) + String.IsEmpty(Skin.String(ms_sb_pos_continue))">SetFocus(9050,5,absolute)</onleft>
+
+        <onleft condition="Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)] + !String.Contains(Container.FolderPath,continue_watching) + !String.IsEmpty(Skin.String(ms_sb_pos_sets))">SetFocus(9050,$INFO[Skin.String(ms_sb_pos_sets)],absolute)</onleft>
+        <onleft condition="Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)] + !String.Contains(Container.FolderPath,continue_watching) + String.IsEmpty(Skin.String(ms_sb_pos_sets))">SetFocus(9050,4,absolute)</onleft>
+
+        <onleft condition="Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !String.Contains(Container.FolderPath,continue_watching) + !String.IsEmpty(Skin.String(ms_sb_pos_tvshows))">SetFocus(9050,$INFO[Skin.String(ms_sb_pos_tvshows)],absolute)</onleft>
+        <onleft condition="Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !String.Contains(Container.FolderPath,continue_watching) + String.IsEmpty(Skin.String(ms_sb_pos_tvshows))">SetFocus(9050,3,absolute)</onleft>
+
+        <onleft condition="Window.IsActive(videos) + !String.Contains(Container.FolderPath,continue_watching) + !Container.Content(sets) + !String.Contains(Container.FolderPath,movies/sets) + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(episodes) + !String.IsEmpty(Skin.String(ms_sb_pos_movies))">SetFocus(9050,$INFO[Skin.String(ms_sb_pos_movies)],absolute)</onleft>
+        <onleft condition="Window.IsActive(videos) + !String.Contains(Container.FolderPath,continue_watching) + !Container.Content(sets) + !String.Contains(Container.FolderPath,movies/sets) + !Container.Content(tvshows) + !Container.Content(seasons) + !Container.Content(episodes) + String.IsEmpty(Skin.String(ms_sb_pos_movies))">SetFocus(9050,2,absolute)</onleft>
+
+        <onleft condition="Window.IsActive(10060) + !String.IsEmpty(Skin.String(ms_sb_pos_favourites))">SetFocus(9050,$INFO[Skin.String(ms_sb_pos_favourites)],absolute)</onleft>
+        <onleft condition="Window.IsActive(10060) + String.IsEmpty(Skin.String(ms_sb_pos_favourites))">SetFocus(9050,6,absolute)</onleft>
+
+        <onleft condition="Window.IsActive(addonbrowser) + !String.IsEmpty(Skin.String(ms_sb_pos_addons))">SetFocus(9050,$INFO[Skin.String(ms_sb_pos_addons)],absolute)</onleft>
+        <onleft condition="Window.IsActive(addonbrowser) + String.IsEmpty(Skin.String(ms_sb_pos_addons))">SetFocus(9050,7,absolute)</onleft>
+
+        <onleft condition="Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)">9007</onleft>
+
+        <onleft condition="!Window.IsActive(home) + !Window.IsActive(videos) + !Window.IsActive(10060) + !Window.IsActive(addonbrowser) + !Window.IsActive(settings) + !Window.IsActive(skinsettings) + !Window.IsActive(interfacesettings) + !Window.IsActive(playersettings) + !Window.IsActive(mediasettings) + !Window.IsActive(systemsettings) + !Window.IsActive(servicesettings) + !Window.IsActive(pvrsettings) + !Window.IsActive(systeminfo) + !Window.IsActive(profiles) + !Window.IsActive(filemanager)">9050</onleft>
     </include>
 
     <include name="MS_SidebarOnRight">
@@ -27,250 +46,390 @@
         <onright>9500</onright>
     </include>
 
+    <!-- MS-13.5d §8: On Home, Back from Sidebar opens ShutdownMenu (2-step Home -> Sidebar -> Exit); on all other windows, closes Sidebar back to content! -->
+    <include name="MS_SidebarOnBack">
+        <onback condition="Window.IsActive(home)">ActivateWindow(ShutdownMenu)</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(57)">57</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(58)">58</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(55)">55</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(56)">56</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(53)">53</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(54)">54</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(51)">51</onback>
+        <onback condition="Window.IsActive(videos) + Control.IsVisible(52)">52</onback>
+        <onback condition="Window.IsActive(videos) | Window.IsActive(10060) | Window.IsActive(addonbrowser)">50</onback>
+        <onback>9500</onback>
+    </include>
+
+    <include name="MS_SidebarItemOnClick">
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),home)">ActivateWindow(Home)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),search) + System.HasAddon(script.globalsearch)">RunScript(script.globalsearch)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),search) + !System.HasAddon(script.globalsearch)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),search) + !System.HasAddon(script.globalsearch)">SendClick(8)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),movies) + Window.IsActive(videos)">Container.Update(videodb://movies/titles/,replace)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),movies) + !Window.IsActive(videos)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),tvshows) + Window.IsActive(videos)">Container.Update(videodb://tvshows/titles/,replace)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),tvshows) + !Window.IsActive(videos)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),sets) + Window.IsActive(videos)">Container.Update(videodb://movies/sets/,replace)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),sets) + !Window.IsActive(videos)">ActivateWindow(Videos,videodb://movies/sets/,return)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),continue) + Window.IsActive(videos)">Container.Update(special://skin/playlists/continue_watching.xsp,replace)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),continue) + !Window.IsActive(videos)">ActivateWindow(Videos,special://skin/playlists/continue_watching.xsp,return)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),favourites)">ActivateWindow(FavouritesBrowser)</onclick>
+        <onclick condition="String.IsEqual(Container(9050).ListItem.Property(sid),addons)">ActivateWindow(AddonBrowser)</onclick>
+    </include>
+
+    <include name="MS_SidebarItemContent">
+        <!-- Active Section Pill (collapsed 64px vs expanded 256px, 100% theme-adaptive & live evaluated) -->
+        <control type="image">
+            <left>0</left><top>0</top><width>64</width><height>56</height>
+            <texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture>
+            <visible>!ControlGroup(9000).HasFocus + [[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>256</width><height>56</height>
+            <texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture>
+            <visible>ControlGroup(9000).HasFocus + [[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
+        </control>
+        <!-- Crisp 34x34 Phosphor Bold/Fill Icon (from 64x64 phosphor_lg, <2x downscale) -->
+        <control type="image">
+            <left>15</left><top>11</top><width>34</width><height>34</height><aspectratio>keep</aspectratio>
+            <texture colordiffuse="ms_focus">$INFO[ListItem.Property(icon_active)]</texture>
+            <visible>[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]</visible>
+        </control>
+        <control type="image">
+            <left>15</left><top>11</top><width>34</width><height>34</height><aspectratio>keep</aspectratio>
+            <texture colordiffuse="ddffffff">$INFO[ListItem.Property(icon_idle)]</texture>
+            <visible>![[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
+        </control>
+        <!-- Crisp 22px Medium Label (Zero truncation across IT/EN inside 184px pure text lane + soft shadow over Cinematic fanart) -->
+        <control type="label">
+            <left>60</left><top>0</top><width>184</width><height>56</height>
+            <align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll>
+            <textcolor>ms_focus</textcolor><shadowcolor>bb000000</shadowcolor>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>ControlGroup(9000).HasFocus + [[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
+        </control>
+        <control type="label">
+            <left>60</left><top>0</top><width>184</width><height>56</height>
+            <align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll>
+            <textcolor>ms_text_secondary</textcolor><shadowcolor>bb000000</shadowcolor>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>ControlGroup(9000).HasFocus + ![[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
+        </control>
+    </include>
+
     <include name="MS_Sidebar">
         <control type="group" id="8999">
-            <left>0</left><top>0</top><width>336</width><height>1080</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
 
-            <!-- MS-10.4 B: OLED Glass Depth Sidebar (Collapsed 96px: satin gradient + soft lateral depth shadow + subtle ambient reflection + integrated 1px specular edge; ZERO realtime blur!) -->
+            <!-- NEXT-inspired click/tap-outside catcher for mouse & touch (slides off-screen when closed so zero stray clicks) -->
+            <control type="button" id="9099">
+                <left>288</left><top>0</top><width>1632</width><height>1080</height>
+                <label/>
+                <texturefocus/><texturenofocus/>
+                <visible>ControlGroup(9000).HasFocus</visible>
+                <animation effect="slide" end="-6000,0" time="1" condition="!ControlGroup(9000).HasFocus">Conditional</animation>
+                <onclick condition="Window.IsActive(home)">SetFocus(5000)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(57)">SetFocus(57)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(58)">SetFocus(58)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(55)">SetFocus(55)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(56)">SetFocus(56)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(53)">SetFocus(53)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(54)">SetFocus(54)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(51)">SetFocus(51)</onclick>
+                <onclick condition="Window.IsActive(videos) + Control.IsVisible(52)">SetFocus(52)</onclick>
+                <onclick condition="Window.IsActive(videos) | Window.IsActive(10060) | Window.IsActive(addonbrowser)">SetFocus(50)</onclick>
+                <onclick condition="!Window.IsActive(home) + !Window.IsActive(videos) + !Window.IsActive(10060) + !Window.IsActive(addonbrowser)">SetFocus(9500)</onclick>
+            </control>
+
+            <!-- ====================================================================== -->
+            <!-- MODE 1: CINEMATICA (Default new installs — transparent, zero panel, zero border, subtle horizontal readability scrim) -->
+            <!-- ====================================================================== -->
+            <control type="image">
+                <left>0</left><top>0</top><width>160</width><height>1080</height>
+                <texture>ui/sidebar_scrim_cinematic.png</texture>
+                <visible>$EXP[MS_SidebarIsCinematic] + !ControlGroup(9000).HasFocus</visible>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>360</width><height>1080</height>
+                <texture>ui/sidebar_scrim_cinematic_exp.png</texture>
+                <visible>$EXP[MS_SidebarIsCinematic] + ControlGroup(9000).HasFocus</visible>
+                <animation effect="fade" start="0" end="100" time="210" tween="sine" easing="out" condition="$EXP[MS_MotionCinematic] + $EXP[MS_SpeedFast]">Visible</animation>
+                <animation effect="fade" start="0" end="100" time="300" tween="sine" easing="out" condition="$EXP[MS_MotionCinematic] + $EXP[MS_SpeedNormal]">Visible</animation>
+                <animation effect="fade" start="0" end="100" time="405" tween="sine" easing="out" condition="$EXP[MS_MotionCinematic] + $EXP[MS_SpeedSlow]">Visible</animation>
+                <animation effect="fade" start="0" end="100" time="180" tween="sine" easing="out" condition="$EXP[MS_MotionStandard]">Visible</animation>
+            </control>
+
+            <!-- ====================================================================== -->
+            <!-- MODE 2: OLED GLASS (Preserved for existing users — neutral satin OLED Glass + soft shadow + ambient reflection) -->
+            <!-- ====================================================================== -->
             <control type="image">
                 <left>96</left><top>0</top><width>56</width><height>1080</height>
                 <texture>ui/sidebar_shadow.png</texture>
-                <visible>!ControlGroup(9000).HasFocus</visible>
+                <visible>$EXP[MS_SidebarIsGlass] + !ControlGroup(9000).HasFocus</visible>
             </control>
             <control type="image">
                 <left>0</left><top>0</top><width>96</width><height>1080</height>
                 <texture>ui/sidebar_rail_glass.png</texture>
-                <visible>!ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass)</visible>
+                <visible>$EXP[MS_SidebarIsGlass] + !ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass)</visible>
             </control>
             <control type="image">
                 <left>0</left><top>0</top><width>96</width><height>1080</height>
-                <texture colordiffuse="ff07090f">colors/white.png</texture>
-                <visible>!ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible>
+                <texture colordiffuse="ff09090b">colors/white.png</texture>
+                <visible>$EXP[MS_SidebarIsGlass] + !ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible>
             </control>
             <control type="image">
                 <left>32</left><top>0</top><width>64</width><height>620</height>
                 <texture colordiffuse="ms_glow_25">ui/sidebar_ambient_reflect.png</texture>
-                <visible>!ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass) + !Skin.HasSetting(ms_fx_no_ambient) + !Skin.HasSetting(ms_ambient_off)</visible>
+                <visible>$EXP[MS_SidebarIsGlass] + !ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass) + !Skin.HasSetting(ms_fx_no_ambient) + !Skin.HasSetting(ms_ambient_off)</visible>
             </control>
 
-            <!-- MS-10.4 B: OLED Glass Depth Sidebar (Expanded 264px: unified satin gradient + soft lateral shadow + subtle ambient reflection + specular edge) -->
             <control type="image">
-                <left>264</left><top>0</top><width>72</width><height>1080</height>
+                <left>288</left><top>0</top><width>72</width><height>1080</height>
                 <texture>ui/sidebar_shadow.png</texture>
-                <visible>ControlGroup(9000).HasFocus</visible>
-                <animation effect="slide" start="-168,0" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Visible</animation>
+                <visible>$EXP[MS_SidebarIsGlass] + ControlGroup(9000).HasFocus</visible>
+                <animation effect="slide" start="-192,0" end="0,0" time="300" tween="cubic" easing="out" condition="$EXP[MS_MotionCinematic]">Visible</animation>
+                <animation effect="slide" start="-192,0" end="0,0" time="180" tween="cubic" easing="out" condition="$EXP[MS_MotionStandard] + !Skin.HasSetting(ms_reduce_motion)">Visible</animation>
             </control>
             <control type="image">
-                <left>0</left><top>0</top><width>264</width><height>1080</height>
+                <left>0</left><top>0</top><width>288</width><height>1080</height>
                 <texture>ui/sidebar_expanded_glass.png</texture>
-                <visible>ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass)</visible>
-                <animation effect="slide" start="-168,0" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Visible</animation>
+                <visible>$EXP[MS_SidebarIsGlass] + ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass)</visible>
+                <animation effect="slide" start="-192,0" end="0,0" time="300" tween="cubic" easing="out" condition="$EXP[MS_MotionCinematic]">Visible</animation>
+                <animation effect="slide" start="-192,0" end="0,0" time="180" tween="cubic" easing="out" condition="$EXP[MS_MotionStandard] + !Skin.HasSetting(ms_reduce_motion)">Visible</animation>
             </control>
             <control type="image">
-                <left>0</left><top>0</top><width>264</width><height>1080</height>
-                <texture colordiffuse="ff080a10">colors/white.png</texture>
-                <visible>ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible>
+                <left>0</left><top>0</top><width>288</width><height>1080</height>
+                <texture colordiffuse="ff0a0a0c">colors/white.png</texture>
+                <visible>$EXP[MS_SidebarIsGlass] + ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible>
             </control>
             <control type="image">
-                <left>168</left><top>0</top><width>96</width><height>680</height>
+                <left>192</left><top>0</top><width>96</width><height>680</height>
                 <texture colordiffuse="ms_glow_25">ui/sidebar_ambient_reflect.png</texture>
-                <visible>ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass) + !Skin.HasSetting(ms_fx_no_ambient) + !Skin.HasSetting(ms_ambient_off)</visible>
-                <animation effect="slide" start="-168,0" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Visible</animation>
+                <visible>$EXP[MS_SidebarIsGlass] + ControlGroup(9000).HasFocus + !Skin.HasSetting(ms_fx_no_glass) + !Skin.HasSetting(ms_fx_no_ambient) + !Skin.HasSetting(ms_ambient_off)</visible>
+                <animation effect="slide" start="-192,0" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light) + !Skin.HasSetting(ms_reduce_motion)">Visible</animation>
+            </control>
+            <control type="image"><left>96</left><top>0</top><width>1</width><height>1080</height><texture colordiffuse="ms_divider">colors/white.png</texture><visible>$EXP[MS_SidebarIsGlass] + !ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><left>288</left><top>0</top><width>1</width><height>1080</height><texture colordiffuse="28ffffff">colors/white.png</texture><visible>$EXP[MS_SidebarIsGlass] + ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <!-- ====================================================================== -->
+            <!-- MODE 3: PURE BLACK (#000000 OLED solid panel + crisp 1px divider) -->
+            <!-- ====================================================================== -->
+            <control type="image">
+                <left>0</left><top>0</top><width>96</width><height>1080</height>
+                <texture>colors/black.png</texture>
+                <visible>$EXP[MS_SidebarIsBlack] + !ControlGroup(9000).HasFocus</visible>
+            </control>
+            <control type="image">
+                <left>96</left><top>0</top><width>1</width><height>1080</height>
+                <texture colordiffuse="ms_divider">colors/white.png</texture>
+                <visible>$EXP[MS_SidebarIsBlack] + !ControlGroup(9000).HasFocus</visible>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>288</width><height>1080</height>
+                <texture>colors/black.png</texture>
+                <visible>$EXP[MS_SidebarIsBlack] + ControlGroup(9000).HasFocus</visible>
+                <animation effect="slide" start="-192,0" end="0,0" time="300" tween="cubic" easing="out" condition="$EXP[MS_MotionCinematic]">Visible</animation>
+                <animation effect="slide" start="-192,0" end="0,0" time="180" tween="cubic" easing="out" condition="$EXP[MS_MotionStandard] + !Skin.HasSetting(ms_reduce_motion)">Visible</animation>
+            </control>
+            <control type="image">
+                <left>288</left><top>0</top><width>1</width><height>1080</height>
+                <texture colordiffuse="28ffffff">colors/white.png</texture>
+                <visible>$EXP[MS_SidebarIsBlack] + ControlGroup(9000).HasFocus</visible>
+                <animation effect="slide" start="-192,0" end="0,0" time="300" tween="cubic" easing="out" condition="$EXP[MS_MotionCinematic]">Visible</animation>
+                <animation effect="slide" start="-192,0" end="0,0" time="180" tween="cubic" easing="out" condition="$EXP[MS_MotionStandard] + !Skin.HasSetting(ms_reduce_motion)">Visible</animation>
             </control>
 
-            <!-- Opaque fallback hairline ONLY when glass is disabled -->
-            <control type="image"><left>96</left><top>0</top><width>1</width><height>1080</height><texture colordiffuse="ms_divider">colors/white.png</texture><visible>!ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible></control>
-            <control type="image"><left>264</left><top>0</top><width>1</width><height>1080</height><texture colordiffuse="28ffffff">colors/white.png</texture><visible>ControlGroup(9000).HasFocus + Skin.HasSetting(ms_fx_no_glass)</visible></control>
-
-            <!-- Brand Logo (exact 38x28 1:1) -->
-            <control type="image"><left>29</left><top>42</top><width>38</width><height>28</height><texture>icons/play_logo.png</texture></control>
+            <!-- MS-13.5a: Prominent Tight-Cropped 64x39 Flat MS Monogram + 28px MEDIA Studio on same line -->
+            <control type="image">
+                <left>16</left><top>34</top><width>64</width><height>39</height>
+                <aspectratio>keep</aspectratio>
+                <texture>brand/sidebar_logo.png</texture>
+            </control>
             <control type="label">
-                <left>76</left><top>38</top><width>176</width><height>36</height>
-                <font>ms_body_lg</font><textcolor>ms_text_primary</textcolor>
-                <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
+                <left>88</left><top>35</top><width>192</width><height>38</height>
+                <align>left</align><aligny>center</aligny><font>ms_brand_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>bb000000</shadowcolor><scroll>false</scroll>
+                <label>[B]MEDIA[/B] [COLOR ms_text_secondary]Studio[/COLOR]</label>
                 <visible>ControlGroup(9000).HasFocus</visible>
             </control>
 
-            <!-- Active Section Backdrop (100% Theme-Adaptive, step=62px, y=118..552) -->
-            <control type="image"><left>16</left><top>118</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(home) + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>118</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(home) + ControlGroup(9000).HasFocus + !Control.HasFocus(9001)</visible></control>
+            <!-- Pinned Settings Active Pill -->
+            <control type="image">
+                <left>16</left><top>900</top><width>64</width><height>56</height>
+                <texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture>
+                <visible>[Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)] + !ControlGroup(9000).HasFocus</visible>
+            </control>
+            <control type="image">
+                <left>16</left><top>900</top><width>256</width><height>56</height>
+                <texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture>
+                <visible>[Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)] + ControlGroup(9000).HasFocus + !Control.HasFocus(9007)</visible>
+            </control>
 
-            <control type="image"><left>16</left><top>242</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets) + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>242</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets) + ControlGroup(9000).HasFocus + !Control.HasFocus(9003)</visible></control>
+            <!-- Subtle Scroll Indicators (only when list overflows vertically) -->
+            <control type="image">
+                <left>40</left><top>94</top><width>16</width><height>16</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="88ffffff">icons/phosphor/arrow_up.png</texture>
+                <visible>Container(9050).HasPrevious</visible>
+            </control>
+            <control type="image">
+                <left>40</left><top>866</top><width>16</width><height>16</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="88ffffff">icons/phosphor/chevron_down.png</texture>
+                <visible>Container(9050).HasNext</visible>
+            </control>
 
-            <control type="image"><left>16</left><top>304</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>304</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + ControlGroup(9000).HasFocus + !Control.HasFocus(9004)</visible></control>
+            <!-- MS-13.5b: Horizontal divider above Settings/Exit removed per manual QA for clean seamless Cinematic & OLED vertical flow -->
 
-            <control type="image"><left>16</left><top>366</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)] + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>366</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)] + ControlGroup(9000).HasFocus + !Control.HasFocus(9010)</visible></control>
-
-            <control type="image"><left>16</left><top>428</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching) + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>428</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching) + ControlGroup(9000).HasFocus + !Control.HasFocus(9005)</visible></control>
-
-            <control type="image"><left>16</left><top>490</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(10060) + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>490</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(10060) + ControlGroup(9000).HasFocus + !Control.HasFocus(9006)</visible></control>
-
-            <control type="image"><left>16</left><top>552</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(addonbrowser) + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>552</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Window.IsActive(addonbrowser) + ControlGroup(9000).HasFocus + !Control.HasFocus(9009)</visible></control>
-
-            <control type="image"><left>16</left><top>908</top><width>64</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>[Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)] + !ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>16</left><top>908</top><width>232</width><height>52</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>[Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)] + ControlGroup(9000).HasFocus + !Control.HasFocus(9007)</visible></control>
-
-            <!-- Delicate bottom divider -->
-            <control type="image"><left>20</left><top>890</top><width>56</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture><visible>!ControlGroup(9000).HasFocus</visible></control>
-            <control type="image"><left>20</left><top>890</top><width>224</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture><visible>ControlGroup(9000).HasFocus</visible></control>
-
-            <!-- D-pad Navigation Group (Uniform Medium 500 typography + consistent OLED Glass focus!) -->
+            <!-- D-pad Navigation Group 9000 (preserves ControlGroup(9000).HasFocus across all 43 windows!) -->
             <control type="group" id="9000">
-                <control type="button" id="9001">
-                    <left>16</left><top>118</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblHome]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_focus</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9008</onup><ondown>9002</ondown>
+                <!-- Scrollable Customizable Main Sections (up to 12 visible rows before smooth scrolling) -->
+                <control type="list" id="9050">
+                    <left>16</left><top>114</top><width>256</width><height>756</height>
+                    <orientation>vertical</orientation>
+                    <scrolltime tween="cubic" easing="out">180</scrolltime>
+                    <onup>9008</onup><ondown>9007</ondown>
                     <include>MS_SidebarOnRight</include>
-                    <onclick>ActivateWindow(Home)</onclick>
+                    <include>MS_SidebarOnBack</include>
+
+                    <itemlayout width="256" height="63">
+                        <include>MS_SidebarItemContent</include>
+                    </itemlayout>
+
+                    <focusedlayout width="256" height="63">
+                        <!-- Focused state ONLY when list 9050 truly has D-pad focus (100% Theme-Adaptive!) -->
+                        <control type="group">
+                            <visible>Control.HasFocus(9050)</visible>
+                            <control type="image">
+                                <left>0</left><top>0</top><width>256</width><height>56</height>
+                                <texture border="10">ui/btn_glass_focus.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>0</left><top>0</top><width>256</width><height>56</height>
+                                <texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>15</left><top>11</top><width>34</width><height>34</height><aspectratio>keep</aspectratio>
+                                <texture colordiffuse="ms_focus">$INFO[ListItem.Property(icon_active)]</texture>
+                            </control>
+                            <control type="label">
+                                <left>60</left><top>0</top><width>184</width><height>56</height>
+                                <align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll>
+                                <textcolor>ms_text_primary</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                        <!-- Idle state when focus is outside 9050 (collapsed sidebar or pinned Settings/Exit) -->
+                        <control type="group">
+                            <visible>!Control.HasFocus(9050)</visible>
+                            <include>MS_SidebarItemContent</include>
+                        </control>
+                    </focusedlayout>
+
+                    <content>
+                        <item id="1">
+                            <visible>!Skin.HasSetting(ms_sb1_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel1]</label>
+                            <property name="sid">$VAR[SidebarSlotId1]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle1]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive1]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                        <item id="2">
+                            <visible>!Skin.HasSetting(ms_sb2_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel2]</label>
+                            <property name="sid">$VAR[SidebarSlotId2]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle2]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive2]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                        <item id="3">
+                            <visible>!Skin.HasSetting(ms_sb3_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel3]</label>
+                            <property name="sid">$VAR[SidebarSlotId3]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle3]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive3]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                        <item id="4">
+                            <visible>!Skin.HasSetting(ms_sb4_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel4]</label>
+                            <property name="sid">$VAR[SidebarSlotId4]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle4]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive4]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                        <item id="5">
+                            <visible>!Skin.HasSetting(ms_sb5_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel5]</label>
+                            <property name="sid">$VAR[SidebarSlotId5]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle5]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive5]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                        <item id="6">
+                            <visible>!Skin.HasSetting(ms_sb6_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel6]</label>
+                            <property name="sid">$VAR[SidebarSlotId6]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle6]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive6]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                        <item id="7">
+                            <visible>!Skin.HasSetting(ms_sb7_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel7]</label>
+                            <property name="sid">$VAR[SidebarSlotId7]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle7]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive7]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                        <item id="8">
+                            <visible>!Skin.HasSetting(ms_sb8_hide)</visible>
+                            <label>$VAR[SidebarSlotLabel8]</label>
+                            <property name="sid">$VAR[SidebarSlotId8]</property>
+                            <property name="icon_idle">$VAR[SidebarSlotIconIdle8]</property>
+                            <property name="icon_active">$VAR[SidebarSlotIconActive8]</property>
+                            <include>MS_SidebarItemOnClick</include>
+                        </item>
+                    </content>
                 </control>
-                <control type="button" id="9002">
-                    <left>16</left><top>180</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblSearch]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9001</onup><ondown>9003</ondown>
-                    <include>MS_SidebarOnRight</include>
-                    <onclick condition="System.HasAddon(script.globalsearch)">RunScript(script.globalsearch)</onclick>
-                    <onclick condition="!System.HasAddon(script.globalsearch)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
-                    <onclick condition="!System.HasAddon(script.globalsearch)">SendClick(8)</onclick>
-                </control>
-                <control type="button" id="9003">
-                    <left>16</left><top>242</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblMovies]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9002</onup><ondown>9004</ondown>
-                    <include>MS_SidebarOnRight</include>
-                    <onclick condition="Window.IsActive(videos)">Container.Update(videodb://movies/titles/,replace)</onclick>
-                    <onclick condition="!Window.IsActive(videos)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
-                </control>
-                <control type="button" id="9004">
-                    <left>16</left><top>304</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblTV]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9003</onup><ondown>9010</ondown>
-                    <include>MS_SidebarOnRight</include>
-                    <onclick condition="Window.IsActive(videos)">Container.Update(videodb://tvshows/titles/,replace)</onclick>
-                    <onclick condition="!Window.IsActive(videos)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
-                </control>
-                <control type="button" id="9010">
-                    <left>16</left><top>366</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblSets]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9004</onup><ondown>9005</ondown>
-                    <include>MS_SidebarOnRight</include>
-                    <onclick condition="Window.IsActive(videos)">Container.Update(videodb://movies/sets/,replace)</onclick>
-                    <onclick condition="!Window.IsActive(videos)">ActivateWindow(Videos,videodb://movies/sets/,return)</onclick>
-                </control>
-                <control type="button" id="9005">
-                    <left>16</left><top>428</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblContinue]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9010</onup><ondown>9006</ondown>
-                    <include>MS_SidebarOnRight</include>
-                    <onclick condition="Window.IsActive(videos)">Container.Update(special://skin/playlists/continue_watching.xsp,replace)</onclick>
-                    <onclick condition="!Window.IsActive(videos)">ActivateWindow(Videos,special://skin/playlists/continue_watching.xsp,return)</onclick>
-                </control>
-                <control type="button" id="9006">
-                    <left>16</left><top>490</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblFav]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9005</onup><ondown>9009</ondown>
-                    <include>MS_SidebarOnRight</include>
-                    <onclick>ActivateWindow(FavouritesBrowser)</onclick>
-                </control>
-                <control type="button" id="9009">
-                    <left>16</left><top>552</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblAddons]</label>
-                    <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9006</onup><ondown>9007</ondown>
-                    <include>MS_SidebarOnRight</include>
-                    <onclick>ActivateWindow(AddonBrowser)</onclick>
-                </control>
+
+                <!-- Pinned Bottom: Settings (overlaid label eliminates 2x textoffsetx bug -> Impostazioni ALWAYS written in full!) -->
                 <control type="button" id="9007">
-                    <left>16</left><top>908</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblSettings]</label>
+                    <left>16</left><top>900</top><width>256</width><height>56</height>
+                    <label/>
                     <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
-                    <onup>9009</onup><ondown>9008</ondown>
+                    <onup>9050</onup><ondown>9008</ondown>
                     <include>MS_SidebarOnRight</include>
+                    <include>MS_SidebarOnBack</include>
                     <onclick>ActivateWindow(Settings)</onclick>
                 </control>
+
+                <!-- Pinned Bottom: Exit -->
                 <control type="button" id="9008">
-                    <left>16</left><top>970</top><width>232</width><height>52</height>
-                    <align>left</align><textoffsetx>58</textoffsetx><font>ms_btn_md</font>
-                    <label>$VAR[SidebarLblQuit]</label>
+                    <left>16</left><top>964</top><width>256</width><height>56</height>
+                    <label/>
                     <texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus/>
-                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_error</focusedcolor>
-                    <onup>9007</onup><ondown>9001</ondown>
+                    <onup>9007</onup><ondown>9050</ondown>
                     <include>MS_SidebarOnRight</include>
+                    <include>MS_SidebarOnBack</include>
                     <onclick>ActivateWindow(ShutdownMenu)</onclick>
                 </control>
             </control>
 
-            <!-- Crisp 1:1 32x32 Phosphor Bold/Fill Icons -->
-            <control type="image"><left>32</left><top>128</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/home_fill.png</texture><visible>Window.IsActive(home) | Control.HasFocus(9001)</visible></control>
-            <control type="image"><left>32</left><top>128</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/home.png</texture><visible>!Window.IsActive(home) + !Control.HasFocus(9001)</visible></control>
+            <!-- Theme-adaptive focus border for pinned Settings & Exit -->
+            <control type="image"><left>16</left><top>900</top><width>256</width><height>56</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(9007)</visible></control>
+            <control type="image"><left>16</left><top>964</top><width>256</width><height>56</height><texture border="12" colordiffuse="ms_error">ui/btn_theme_border.png</texture><visible>Control.HasFocus(9008)</visible></control>
 
-            <control type="image"><left>32</left><top>190</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/search.png</texture><visible>Control.HasFocus(9002)</visible></control>
-            <control type="image"><left>32</left><top>190</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/search.png</texture><visible>!Control.HasFocus(9002)</visible></control>
+            <!-- Crisp 34x34 Phosphor Icons & 22px Labels for Pinned Settings & Exit (pixel-aligned with list 9050!) -->
+            <control type="image"><left>31</left><top>911</top><width>34</width><height>34</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_lg/settings_fill.png</texture><visible>Control.HasFocus(9007) | Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)</visible></control>
+            <control type="image"><left>31</left><top>911</top><width>34</width><height>34</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor_lg/settings.png</texture><visible>!Control.HasFocus(9007) + !Window.IsActive(settings) + !Window.IsActive(skinsettings) + !Window.IsActive(interfacesettings) + !Window.IsActive(playersettings) + !Window.IsActive(mediasettings) + !Window.IsActive(systemsettings) + !Window.IsActive(servicesettings) + !Window.IsActive(pvrsettings) + !Window.IsActive(systeminfo) + !Window.IsActive(profiles) + !Window.IsActive(filemanager)</visible></control>
+            <control type="label"><left>76</left><top>900</top><width>184</width><height>56</height><align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31007]</label><visible>Control.HasFocus(9007)</visible></control>
+            <control type="label"><left>76</left><top>900</top><width>184</width><height>56</height><align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll><textcolor>ms_focus</textcolor><label>$LOCALIZE[31007]</label><visible>ControlGroup(9000).HasFocus + !Control.HasFocus(9007) + [Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)]</visible></control>
+            <control type="label"><left>76</left><top>900</top><width>184</width><height>56</height><align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31007]</label><visible>ControlGroup(9000).HasFocus + !Control.HasFocus(9007) + !Window.IsActive(settings) + !Window.IsActive(skinsettings) + !Window.IsActive(interfacesettings) + !Window.IsActive(playersettings) + !Window.IsActive(mediasettings) + !Window.IsActive(systemsettings) + !Window.IsActive(servicesettings) + !Window.IsActive(pvrsettings) + !Window.IsActive(systeminfo) + !Window.IsActive(profiles) + !Window.IsActive(filemanager)</visible></control>
 
-            <control type="image"><left>32</left><top>252</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/movies_fill.png</texture><visible>Control.HasFocus(9003) | [Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)]</visible></control>
-            <control type="image"><left>32</left><top>252</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/movies.png</texture><visible>!Control.HasFocus(9003) + ![Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)]</visible></control>
-
-            <control type="image"><left>32</left><top>314</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/tv_fill.png</texture><visible>Control.HasFocus(9004) | [Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]</visible></control>
-            <control type="image"><left>32</left><top>314</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/tv.png</texture><visible>!Control.HasFocus(9004) + ![Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]]</visible></control>
-
-            <control type="image"><left>32</left><top>376</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture><visible>Control.HasFocus(9010) | [Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]]</visible></control>
-            <control type="image"><left>32</left><top>376</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/layers.png</texture><visible>!Control.HasFocus(9010) + ![Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]]</visible></control>
-
-            <control type="image"><left>32</left><top>438</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/continue_fill.png</texture><visible>Control.HasFocus(9005) | [Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)]</visible></control>
-            <control type="image"><left>32</left><top>438</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/continue.png</texture><visible>!Control.HasFocus(9005) + ![Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)]</visible></control>
-
-            <control type="image"><left>32</left><top>500</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/fav_fill.png</texture><visible>Control.HasFocus(9006) | Window.IsActive(10060)</visible></control>
-            <control type="image"><left>32</left><top>500</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/fav.png</texture><visible>!Control.HasFocus(9006) + !Window.IsActive(10060)</visible></control>
-
-            <control type="image"><left>32</left><top>562</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/puzzle.png</texture><visible>Control.HasFocus(9009) | Window.IsActive(addonbrowser)</visible></control>
-            <control type="image"><left>32</left><top>562</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/puzzle.png</texture><visible>!Control.HasFocus(9009) + !Window.IsActive(addonbrowser)</visible></control>
-
-            <control type="image"><left>32</left><top>918</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/settings_fill.png</texture><visible>Control.HasFocus(9007) | Window.IsActive(settings) | Window.IsActive(skinsettings) | Window.IsActive(interfacesettings) | Window.IsActive(playersettings) | Window.IsActive(mediasettings) | Window.IsActive(systemsettings) | Window.IsActive(servicesettings) | Window.IsActive(pvrsettings) | Window.IsActive(systeminfo) | Window.IsActive(profiles) | Window.IsActive(filemanager)</visible></control>
-            <control type="image"><left>32</left><top>918</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/settings.png</texture><visible>!Control.HasFocus(9007) + !Window.IsActive(settings) + !Window.IsActive(skinsettings) + !Window.IsActive(interfacesettings) + !Window.IsActive(playersettings) + !Window.IsActive(mediasettings) + !Window.IsActive(systemsettings) + !Window.IsActive(servicesettings) + !Window.IsActive(pvrsettings) + !Window.IsActive(systeminfo) + !Window.IsActive(profiles) + !Window.IsActive(filemanager)</visible></control>
-
-            <control type="image"><left>32</left><top>980</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_error">icons/phosphor/quit.png</texture><visible>Control.HasFocus(9008)</visible></control>
-            <control type="image"><left>32</left><top>980</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/quit.png</texture><visible>!Control.HasFocus(9008)</visible></control>
+            <control type="image"><left>31</left><top>975</top><width>34</width><height>34</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_error">icons/phosphor_lg/quit.png</texture><visible>Control.HasFocus(9008)</visible></control>
+            <control type="image"><left>31</left><top>975</top><width>34</width><height>34</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor_lg/quit.png</texture><visible>!Control.HasFocus(9008)</visible></control>
+            <control type="label"><left>76</left><top>964</top><width>184</width><height>56</height><align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll><textcolor>ms_error</textcolor><label>$LOCALIZE[31008]</label><visible>Control.HasFocus(9008)</visible></control>
+            <control type="label"><left>76</left><top>964</top><width>184</width><height>56</height><align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31008]</label><visible>ControlGroup(9000).HasFocus + !Control.HasFocus(9008)</visible></control>
         </control>
     </include>
-
-    <variable name="SidebarLblHome"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31001]</value><value/></variable>
-    <variable name="SidebarLblSearch"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31002]</value><value/></variable>
-    <variable name="SidebarLblMovies"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31003]</value><value/></variable>
-    <variable name="SidebarLblTV"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31004]</value><value/></variable>
-    <variable name="SidebarLblSets"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31140]</value><value/></variable>
-    <variable name="SidebarLblContinue"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31156]</value><value/></variable>
-    <variable name="SidebarLblFav"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31006]</value><value/></variable>
-    <variable name="SidebarLblAddons"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31157]</value><value/></variable>
-    <variable name="SidebarLblSettings"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31007]</value><value/></variable>
-    <variable name="SidebarLblQuit"><value condition="ControlGroup(9000).HasFocus">$LOCALIZE[31008]</value><value/></variable>
 </includes>

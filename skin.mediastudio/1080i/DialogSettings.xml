@@ -13,7 +13,7 @@
             <visible>!Window.IsVisible(sliderdialog)</visible>
             <left>948</left><top>110</top><width>932</width><height>860</height>
             <animation effect="slide" start="0,0" end="0,106" time="0" condition="Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)">Conditional</animation>
-            <animation effect="slide" start="40,0" end="0,0" time="160" tween="cubic" easing="out" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">WindowOpen</animation>
+            <include>MS_MotionDialogDrawer</include>
 
             <!-- Compact Background (648px) for Audio & Subtitles — eliminates wasted bottom space! -->
             <control type="image">
@@ -22,7 +22,7 @@
             </control>
             <control type="image">
                 <visible>[Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)] + Skin.HasSetting(ms_fx_no_glass)</visible>
-                <width>932</width><height>648</height><texture border="16" colordiffuse="ff0b0d14">ui/fill_r10.png</texture>
+                <width>932</width><height>648</height><texture border="16" colordiffuse="ff0a0a0c">ui/fill_r10.png</texture>
             </control>
             <!-- Full Background (860px) for Video & General Settings -->
             <control type="image">
@@ -31,7 +31,7 @@
             </control>
             <control type="image">
                 <visible>![Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)] + Skin.HasSetting(ms_fx_no_glass)</visible>
-                <width>932</width><height>860</height><texture border="16" colordiffuse="ff0b0d14">ui/fill_r10.png</texture>
+                <width>932</width><height>860</height><texture border="16" colordiffuse="ff0a0a0c">ui/fill_r10.png</texture>
             </control>
 
             <!-- Header with contextual Phosphor icon + Title (id="2") + Active Track/Source Subtitle -->
@@ -52,13 +52,13 @@
             </control>
             <control type="image"><left>32</left><top>98</top><width>868</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
-            <!-- Control Area (id="5"): Full 648px scroll height; Audio/Subtitles items naturally fit above compact divider -->
+            <!-- Control Area (id="5"): MS-13.5c D-pad routes cleanly to footer grouplist id="9001" so Down from last item ALWAYS reaches Chiudi (29) even when OK (28) is hidden! -->
             <control type="grouplist" id="5">
                 <description>control area</description>
                 <left>32</left><top>112</top><width>852</width><height>644</height>
                 <orientation>vertical</orientation><itemgap>4</itemgap>
                 <pagecontrol>60</pagecontrol>
-                <onright>60</onright><onup>29</onup><ondown>28</ondown>
+                <onright>60</onright><onup>9001</onup><ondown>9001</ondown>
             </control>
             <control type="scrollbar" id="60">
                 <visible>![Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)]</visible>
@@ -117,18 +117,18 @@
                 <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
             </control>
 
-            <!-- Footer Divider & Action Buttons (slides smoothly up by -212px in compact Audio/Subtitles mode!) -->
+            <!-- Footer Divider & Action Buttons (MS-13.5c: explicit id="9001" + adaptive OSD-grade buttons + clean Up/Down return to id="5"!) -->
             <control type="group">
                 <left>0</left><top>772</top><width>932</width><height>88</height>
                 <animation effect="slide" start="0,0" end="0,-212" time="0" condition="Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)">Conditional</animation>
                 <control type="image"><left>32</left><top>0</top><width>868</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
-                <control type="grouplist">
+                <control type="grouplist" id="9001">
                     <left>32</left><top>20</top><width>868</width><height>50</height>
                     <orientation>horizontal</orientation><itemgap>12</itemgap><align>right</align>
-                    <onup>5</onup>
-                    <control type="button" id="28"><width>180</width><include>MS_BtnPrimaryStyle</include><align>center</align></control>
-                    <control type="button" id="29"><width>210</width><include>MS_BtnGlassStyle</include><align>center</align></control>
-                    <control type="button" id="30"><width>260</width><include>MS_BtnGlassStyle</include><align>center</align></control>
+                    <onup>5</onup><ondown>5</ondown>
+                    <control type="button" id="28"><include>MS_BtnAdaptivePrimaryStyle</include><onup>5</onup><ondown>5</ondown></control>
+                    <control type="button" id="29"><include>MS_BtnAdaptiveGlassStyle</include><onup>5</onup><ondown>5</ondown></control>
+                    <control type="button" id="30"><include>MS_BtnAdaptiveGlassStyle</include><onup>5</onup><ondown>5</ondown></control>
                 </control>
             </control>
         </control>

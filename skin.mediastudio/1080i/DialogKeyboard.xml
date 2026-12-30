@@ -23,13 +23,8 @@
             </control>
         </control>
         <control type="label">
-            <left>1460</left><top>38</top><width>320</width><height>36</height>
-            <align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-            <label>[B]MEDIA[/B] [COLOR ffb8c0d4]Studio[/COLOR]</label>
-        </control>
-        <control type="label">
-            <left>1780</left><top>38</top><width>96</width><height>36</height>
-            <align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+            <left>1768</left><top>44</top><width>104</width><height>36</height>
+            <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
             <label>$INFO[System.Time(HH:mm)]</label>
         </control>
 
@@ -499,43 +494,43 @@
                 <control type="button" id="304">
                     <width>96</width><height>54</height><font/><label/>
                     <textcolor>00000000</textcolor><focusedcolor>00000000</focusedcolor>
-                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                    <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
                     <onup>160</onup><ondown>300</ondown>
                 </control>
                 <control type="button" id="303">
-                    <width>96</width><height>54</height><font>ms_label_md</font><align>center</align>
+                    <width>96</width><height>54</height><font>ms_btn_md</font><align>center</align>
                     <label>MAIUSC</label>
-                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
-                    <textcolor>ms_text_primary</textcolor>
+                    <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
+                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                     <onup>162</onup><ondown>300</ondown>
                 </control>
                 <control type="button" id="302">
-                    <width>88</width><height>54</height><font>ms_label_md</font><align>center</align>
+                    <width>88</width><height>54</height><font>ms_btn_md</font><align>center</align>
                     <label>Shift</label>
-                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
-                    <textcolor>ms_text_primary</textcolor>
+                    <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
+                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                     <onup>163</onup><ondown>301</ondown>
                 </control>
                 <control type="button" id="32">
-                    <width>240</width><height>54</height><font>ms_label_md</font><align>center</align>
+                    <width>240</width><height>54</height><font>ms_btn_md</font><align>center</align>
                     <label>Spazio</label>
-                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
-                    <textcolor>ms_text_primary</textcolor>
+                    <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
+                    <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                     <onup>165</onup><ondown>300</ondown>
                 </control>
                 <control type="button" id="305">
                     <width>62</width><height>54</height><label/>
-                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                    <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
                     <onup>168</onup><ondown>301</ondown>
                 </control>
                 <control type="button" id="306">
                     <width>62</width><height>54</height><label/>
-                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                    <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
                     <onup>169</onup><ondown>301</ondown>
                 </control>
                 <control type="button" id="8">
                     <width>112</width><height>54</height><label/>
-                    <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus>
+                    <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
                     <onup>170</onup><ondown>300</ondown>
                 </control>
             </control>
@@ -546,37 +541,28 @@
             <control type="image"><left>746</left><top>317</top><width>28</width><height>28</height><texture colordiffuse="ms_text_primary">icons/phosphor/backspace.png</texture></control>
         </control>
 
-        <!-- Pulsanti azione rettangolari sotto la tastiera ($LOCALIZE[12321] = OK/Conferma per compatibilità password/IP!) -->
+        <!-- MS-13.5b: Unified Adaptive OSD-Grade Action Buttons -->
         <control type="grouplist" id="95200">
             <left>152</left><top>580</top><width>800</width><height>58</height>
-            <orientation>horizontal</orientation><itemgap>14</itemgap>
+            <orientation>horizontal</orientation><itemgap>12</itemgap>
             <onup>304</onup><onright>9010</onright>
             <control type="button" id="300">
-                <width>200</width><height>52</height><font>ms_label_lg</font>
+                <include>MS_BtnAdaptivePrimaryStyle</include>
                 <label>$LOCALIZE[12321]</label>
-                <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus>
-                <texturenofocus border="10">ui/btn_dark.png</texturenofocus>
-                <textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
             </control>
             <control type="button" id="301">
-                <width>180</width><height>52</height><font>ms_label_lg</font>
+                <include>MS_BtnAdaptiveGlassStyle</include>
                 <label>$LOCALIZE[222]</label>
-                <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus>
-                <texturenofocus border="10">ui/btn_dark.png</texturenofocus>
-                <textcolor>ms_text_primary</textcolor>
             </control>
             <control type="button" id="307">
-                <width>160</width><height>52</height><font>ms_label_md</font>
+                <include>MS_BtnAdaptiveGlassStyle</include>
                 <label>IP</label>
-                <texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus>
-                <texturenofocus border="10">ui/btn_dark.png</texturenofocus>
-                <textcolor>ms_text_secondary</textcolor>
             </control>
             <control type="button" id="309"><width>1</width><height>1</height><visible>false</visible></control>
             <control type="button" id="310"><width>1</width><height>1</height><visible>false</visible></control>
         </control>
 
-        <!-- Colonna destra: pannello arrotondato Stitch con stato vuoto strutturato + risultati -->
+        <!-- Colonna destra: MS-13.5b NEXT Live Local Library Autocomplete & Recent Searches (ZERO add-on esterni!) -->
         <control type="image">
             <left>996</left><top>104</top><width>876</width><height>876</height>
             <texture border="16">ui/glass_modal.png</texture>
@@ -584,37 +570,46 @@
         <control type="label">
             <left>1032</left><top>132</top><width>680</width><height>36</height>
             <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
-            <label>Ricerca nella libreria locale</label>
+            <label>$INFO[Window(Home).Property(ms_kb_header)]</label>
+            <visible>!String.IsEmpty(Window(Home).Property(ms_kb_header))</visible>
+        </control>
+        <control type="label">
+            <left>1032</left><top>132</top><width>680</width><height>36</height>
+            <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+            <label>$LOCALIZE[31206]</label>
+            <visible>String.IsEmpty(Window(Home).Property(ms_kb_header))</visible>
         </control>
         <control type="image"><left>1032</left><top>180</top><width>804</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
         <control type="group">
-            <visible>!Integer.IsGreater(Container(9010).NumItems,0)</visible>
+            <visible>String.IsEmpty(Window(Home).Property(ms_kb_sug_1))</visible>
             <left>1032</left><top>340</top><width>804</width><height>260</height>
-            <control type="image"><left>362</left><top>0</top><width>80</width><height>80</height><texture colordiffuse="ff182644">ui/mask_circle.png</texture></control>
-            <control type="image"><left>382</left><top>20</top><width>40</width><height>40</height><texture colordiffuse="ms_focus">icons/phosphor/search.png</texture></control>
+            <control type="image"><left>366</left><top>8</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/search.png</texture></control>
             <control type="label">
-                <left>40</left><top>100</top><width>724</width><height>38</height>
+                <left>40</left><top>104</top><width>724</width><height>38</height>
                 <align>center</align><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
-                <label>Cerca film e serie TV sul NAS</label>
+                <label>$LOCALIZE[31206]</label>
             </control>
             <control type="label">
-                <left>60</left><top>148</top><width>684</width><height>56</height>
+                <left>60</left><top>152</top><width>684</width><height>56</height>
                 <align>center</align><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline>
-                <label>Digita un titolo con la tastiera a sinistra e premi OK per visualizzare i risultati locali.</label>
+                <label>$LOCALIZE[31207]</label>
             </control>
         </control>
-        <control type="panel" id="9010">
-            <left>1032</left><top>200</top><width>804</width><height>748</height>
-            <orientation>vertical</orientation>
+        <control type="grouplist" id="9010">
+            <visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_1))</visible>
+            <left>1032</left><top>198</top><width>804</width><height>748</height>
+            <orientation>vertical</orientation><itemgap>8</itemgap>
             <onleft>95200</onleft>
-            <itemlayout width="400" height="68">
-                <control type="image"><width>384</width><height>56</height><texture border="11">ui/badge_bg.png</texture></control>
-                <control type="label"><left>20</left><width>344</width><height>56</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
-            </itemlayout>
-            <focusedlayout width="400" height="68">
-                <control type="image"><width>384</width><height>56</height><texture border="14">ui/row_focus.png</texture></control>
-                <control type="label"><left>20</left><width>344</width><height>56</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
-            </focusedlayout>
+            <control type="button" id="9011"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_1))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_1)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_1)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=1)</onclick></control>
+            <control type="button" id="9012"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_2))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_2)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_2)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=2)</onclick></control>
+            <control type="button" id="9013"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_3))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_3)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_3)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=3)</onclick></control>
+            <control type="button" id="9014"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_4))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_4)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_4)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=4)</onclick></control>
+            <control type="button" id="9015"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_5))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_5)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_5)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=5)</onclick></control>
+            <control type="button" id="9016"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_6))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_6)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_6)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=6)</onclick></control>
+            <control type="button" id="9017"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_7))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_7)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_7)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=7)</onclick></control>
+            <control type="button" id="9018"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_8))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_8)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_8)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=8)</onclick></control>
+            <control type="button" id="9019"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_9))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_9)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_9)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=9)</onclick></control>
+            <control type="button" id="9020"><visible>!String.IsEmpty(Window(Home).Property(ms_kb_sug_10))</visible><width>804</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus><label>$INFO[Window(Home).Property(ms_kb_sug_10)]</label><label2>$INFO[Window(Home).Property(ms_kb_meta_10)]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=kb_open_suggestion,idx=10)</onclick></control>
         </control>
 
         <!-- Label password / secondo campo richiesti da Kodi -->

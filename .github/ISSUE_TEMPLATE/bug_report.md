@@ -1,25 +1,25 @@
 ---
 name: Bug Report
-about: Segnala un malfunzionamento o difetto visivo su MEDIA Studio
+about: Report a bug, focus trap, or visual defect in MEDIA Studio
 title: "[BUG] "
 labels: bug
 ---
 
-## Ambiente
-- **Versione MEDIA Studio:** (es. `0.9.5-beta`)
-- **Versione Kodi:** (es. `22.0-BETA1`, `xbmc.gui 5.18.0`)
-- **Dispositivo / OS:** (es. Sony Bravia Android TV 12, Windows 11, LibreELEC)
-- **Risoluzione GUI / Display:** (es. `1920×1080` GUI / `3840×2160` Display)
-- **Profilo prestazionale & Palette attiva:** (es. Balanced / Royal Blue)
+## Environment
+- **MEDIA Studio Version:** (e.g. `1.1.0~beta10` or `1.0.0`)
+- **Kodi Version:** (e.g. `22.0-BETA1`, `xbmc.gui 5.18.0`)
+- **Operating System:** (e.g. Android TV 12, Windows 11, LibreELEC 13, macOS)
+- **Device:** (e.g. Sony Bravia OLED, NVIDIA Shield, Intel NUC, Raspberry Pi 5)
+- **GUI Resolution / Display:** (e.g. `1920×1080` GUI / `3840×2160` 4K OLED)
 
-## Descrizione del problema
-Descrivi chiaramente cosa succede e cosa ti aspettavi.
+## Problem Description
+Clearly describe what happened and what you expected to happen.
 
-## Passaggi per riprodurre
-1. Apri…
-2. Premi…
-3. Osserva…
+## Steps to Reproduce
+1. Open ...
+2. Press ...
+3. Observe ...
 
-## Allegati utili
-- Screenshot o foto dello schermo (se difetto visivo)
-- Estratto di `kodi.log` privo di indirizzi IP/credenziali personali
+## Optional Attachments
+- Screenshot or photo of the screen (helpful for visual/layout reports; please avoid showing personal media info if you prefer)
+- **Anonymized `kodi.log`** snippet (please remove any local IPs, NAS hostnames, credentials, or personal file paths before uploading)

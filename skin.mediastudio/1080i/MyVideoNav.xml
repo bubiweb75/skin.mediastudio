@@ -12,59 +12,107 @@
             <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
         </control>
 
-        <!-- MS-09.1 P0.3: Responsive Pushing Content Group (+208px synchronized with 304px Sidebar, 1536px viewport = ZERO overlap & ZERO right-edge clipping!) -->
+        <!-- MS-13.5e §9 + MS-13.5h §2: Full-bleed edge-to-edge fanart expanded to 840px to complement lowered Cinematic posters (Standard 250ms / Cinematic 650ms x Speed, Off/Light 1ms) -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>840</height>
+            <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>650</fadetime>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + $EXP[MS_MotionCinematic] + $EXP[MS_SpeedNormal]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>840</height>
+            <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>455</fadetime>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + $EXP[MS_MotionCinematic] + $EXP[MS_SpeedFast]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>840</height>
+            <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>880</fadetime>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + $EXP[MS_MotionCinematic] + $EXP[MS_SpeedSlow]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>840</height>
+            <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>250</fadetime>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + $EXP[MS_MotionStandard]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>840</height>
+            <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>1</fadetime>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + $EXP[MS_MotionOff]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1320</width><height>840</height>
+            <texture colordiffuse="84ffffff">colors/scrim_hero_left.png</texture>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + $EXP[MS_SidebarIsCinematic]</visible>
+        </control>
+        <control type="image">
+            <left>96</left><top>0</top><width>1568</width><height>840</height>
+            <texture>colors/scrim_hero_left.png</texture>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + !$EXP[MS_SidebarIsCinematic]</visible>
+        </control>
+        <control type="image">
+            <left>96</left><top>0</top><width>1248</width><height>840</height>
+            <texture colordiffuse="99000000">colors/scrim_hero_left.png</texture>
+            <visible>[Control.IsVisible(51) | Control.IsVisible(58)] + !$EXP[MS_SidebarIsCinematic]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>840</height>
+            <texture>colors/scrim_hero_bottom.png</texture>
+            <visible>Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>150</height>
+            <texture>colors/scrim_top.png</texture>
+            <visible>Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)</visible>
+        </control>
+        <!-- MS-13.5d §6: Wide seamless readability feather behind Cinematic Hero text (zero floating dark blob, preserves transparent Cinematic sidebar!) -->
+        <control type="image">
+            <left>72</left><top>104</top><width>1260</width><height>468</height>
+            <texture>ui/scrim_hero_text.png</texture>
+            <visible>Control.IsVisible(51) | Control.IsVisible(58)</visible>
+        </control>
+
+        <!-- Responsive Pushing Content Group (+192px synchronized with 288px Sidebar) -->
         <control type="group">
             <include>MS_SidebarSlideContent</include>
-            <!-- Fanart in Vista Cinematica (51), Episodi Cinematica (58) o Stagioni (54) -->
-            <control type="image">
-                <left>104</left><top>0</top><width>1816</width><height>780</height>
-                <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
-                <aspectratio align="right" aligny="top">scale</aspectratio>
-                <fadetime>320</fadetime>
-                <visible>[Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)] + !Skin.HasSetting(ms_perf_light)</visible>
-            </control>
-            <control type="image">
-                <left>104</left><top>0</top><width>1560</width><height>780</height>
-                <texture>colors/scrim_hero_left.png</texture>
-                <visible>Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)</visible>
-            </control>
-            <control type="image">
-                <left>104</left><top>0</top><width>1240</width><height>780</height>
-                <texture colordiffuse="99000000">colors/scrim_hero_left.png</texture>
-                <visible>Control.IsVisible(51) | Control.IsVisible(58)</visible>
-            </control>
-            <control type="image">
-                <left>104</left><top>0</top><width>1816</width><height>780</height>
-                <texture>colors/scrim_hero_bottom.png</texture>
-                <visible>Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)</visible>
-            </control>
-            <control type="image">
-                <left>104</left><top>0</top><width>1816</width><height>150</height>
-                <texture>colors/scrim_top.png</texture>
-                <visible>Control.IsVisible(51) | Control.IsVisible(54) | Control.IsVisible(58)</visible>
-            </control>
 
             <!-- Ambient Glow 2.0 -->
             <include>MS_AmbientGlow</include>
 
             <!-- ====================================================================== -->
-            <!-- HEADER PULITO (Apple TV typography + icon-only controls)               -->
-            <!-- ====================================================================== -->
+            <!-- MS-13.5f §1: Episodes/Seasons Back arrow — restores focus to active view container BEFORE Action(Back) so Kodi cleanly returns to previous screen & original focused item (ZERO empty page!) -->
             <control type="button" id="9598">
                 <visible>Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
                 <left>152</left><top>40</top><width>48</width><height>48</height>
                 <label/>
-                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus>
-                <texturenofocus/>
+                <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
+                <texturenofocus border="8">ui/btn_glass.png</texturenofocus>
                 <include>MS_OnLeftSidebar</include>
-                <onright condition="Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)">9594</onright>
                 <onright>9597</onright>
                 <ondown condition="Control.IsVisible(54)">54</ondown>
                 <ondown>9592</ondown>
+                <onclick condition="Control.IsVisible(54)">SetFocus(54)</onclick>
+                <onclick condition="Control.IsVisible(57)">SetFocus(57)</onclick>
+                <onclick condition="Control.IsVisible(58)">SetFocus(58)</onclick>
+                <onclick condition="Control.IsVisible(53)">SetFocus(53)</onclick>
+                <onclick condition="Control.IsVisible(56)">SetFocus(56)</onclick>
                 <onclick>Action(Back)</onclick>
             </control>
             <control type="image">
-                <visible>Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
+                <visible>[Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + Control.HasFocus(9598)</visible>
+                <left>164</left><top>52</top><width>24</width><height>24</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="ms_focus">icons/phosphor/arrow_left.png</texture>
+            </control>
+            <control type="image">
+                <visible>[Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + !Control.HasFocus(9598)</visible>
                 <left>164</left><top>52</top><width>24</width><height>24</height><aspectratio>keep</aspectratio>
                 <texture colordiffuse="ms_text_primary">icons/phosphor/arrow_left.png</texture>
             </control>
@@ -85,67 +133,62 @@
                 <control type="label"><top>44</top><width>920</width><height>28</height><font>ms_label_md</font><textcolor>ms_text_muted</textcolor><label>$VAR[LibraryHeaderSubtitleVar]</label></control>
             </control>
 
-            <!-- Pulsante rapido Cambio Vista Episodi (sync persistente ms_view_episodes -> 57/58/53/56!) -->
-            <control type="button" id="9594">
-                <visible>Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
-                <left>1284</left><top>40</top><width>48</width><height>48</height>
-                <label/>
-                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus>
-                <texturenofocus/>
-                <onleft>9598</onleft><onright>9597</onright>
-                <ondown>9590</ondown>
-                <onclick condition="Control.IsVisible(57)">Skin.SetString(ms_view_episodes,58)</onclick>
-                <onclick condition="Control.IsVisible(57)">Container.SetViewMode(58)</onclick>
-                <onclick condition="Control.IsVisible(58)">Skin.SetString(ms_view_episodes,53)</onclick>
-                <onclick condition="Control.IsVisible(58)">Container.SetViewMode(53)</onclick>
-                <onclick condition="Control.IsVisible(53)">Skin.SetString(ms_view_episodes,56)</onclick>
-                <onclick condition="Control.IsVisible(53)">Container.SetViewMode(56)</onclick>
-                <onclick condition="Control.IsVisible(56)">Skin.SetString(ms_view_episodes,57)</onclick>
-                <onclick condition="Control.IsVisible(56)">Container.SetViewMode(57)</onclick>
-            </control>
-            <control type="image">
-                <visible>Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
-                <left>1295</left><top>51</top><width>26</width><height>26</height>
-                <texture colordiffuse="ms_text_primary">icons/phosphor/timeline.png</texture>
-            </control>
-
-            <!-- Pulsante Protezione Spoiler -->
+            <!-- Pulsante Protezione Spoiler (MS-13.5e §3: cleanly aligned next to Options & Clock, zero MEDIA Studio text!) -->
             <control type="button" id="9597">
                 <visible>Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
-                <left>1346</left><top>40</top><width>48</width><height>48</height>
+                <left>1640</left><top>40</top><width>48</width><height>48</height>
                 <label/>
-                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus>
-                <texturenofocus/>
-                <onleft condition="Control.IsVisible(54)">9598</onleft>
-                <onleft>9594</onleft>
+                <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
+                <texturenofocus border="8">ui/btn_glass.png</texturenofocus>
+                <onleft>9598</onleft>
                 <onright>9599</onright>
                 <ondown condition="Control.IsVisible(54)">54</ondown>
                 <ondown>9590</ondown>
                 <onclick>Skin.ToggleSetting(ms_spoiler_guard)</onclick>
             </control>
             <control type="image">
-                <visible>[Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + Skin.HasSetting(ms_spoiler_guard) + !Control.HasFocus(9597)</visible>
-                <left>1346</left><top>40</top><width>48</width><height>48</height>
-                <texture border="10" colordiffuse="ms_active_bg">ui/btn_icon_active.png</texture>
-            </control>
-            <control type="image">
                 <visible>[Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + Skin.HasSetting(ms_spoiler_guard)</visible>
-                <left>1357</left><top>51</top><width>26</width><height>26</height>
+                <left>1651</left><top>51</top><width>26</width><height>26</height>
                 <texture colordiffuse="ms_focus">icons/phosphor/eye_off.png</texture>
             </control>
             <control type="image">
-                <visible>[Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + !Skin.HasSetting(ms_spoiler_guard)</visible>
-                <left>1357</left><top>51</top><width>26</width><height>26</height>
+                <visible>[Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + !Skin.HasSetting(ms_spoiler_guard) + Control.HasFocus(9597)</visible>
+                <left>1651</left><top>51</top><width>26</width><height>26</height>
+                <texture colordiffuse="ms_focus">icons/phosphor/eye.png</texture>
+            </control>
+            <control type="image">
+                <visible>[Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + !Skin.HasSetting(ms_spoiler_guard) + !Control.HasFocus(9597)</visible>
+                <left>1651</left><top>51</top><width>26</width><height>26</height>
                 <texture colordiffuse="ms_text_primary">icons/phosphor/eye.png</texture>
             </control>
 
-            <!-- Pulsante Opzioni -->
+            <!-- MS-13.5g §4 + MS-13.5h §4: Dynamic Quick Jump Bar Button (active across Grid 50, Cinematic 51 & List 52!) -->
+            <control type="button" id="9596">
+                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + Integer.IsGreater(Container.NumItems,1)</visible>
+                <left>1608</left><top>40</top><width>80</width><height>48</height>
+                <align>center</align><font>ms_btn_sm</font><scroll>false</scroll>
+                <textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+                <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
+                <texturenofocus border="8">ui/btn_glass.png</texturenofocus>
+                <label>$VAR[JumpBarHeaderLabelVar]</label>
+                <onleft condition="Control.IsVisible(52)">52</onleft>
+                <onleft condition="Control.IsVisible(51)">51</onleft>
+                <onleft>50</onleft>
+                <onright>9599</onright>
+                <ondown condition="Control.IsVisible(52)">52</ondown>
+                <ondown condition="Control.IsVisible(51)">51</ondown>
+                <ondown>50</ondown>
+                <onclick>RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onclick>
+            </control>
+
+            <!-- Pulsante Opzioni (uniform 48x48 OLED Glass + OSD focus!) -->
             <control type="button" id="9599">
-                <left>1408</left><top>40</top><width>48</width><height>48</height>
+                <left>1700</left><top>40</top><width>48</width><height>48</height>
                 <label/>
-                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus>
-                <texturenofocus/>
+                <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
+                <texturenofocus border="8">ui/btn_glass.png</texturenofocus>
                 <onleft condition="Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)">9597</onleft>
+                <onleft condition="[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + Integer.IsGreater(Container.NumItems,1)">9596</onleft>
                 <onleft condition="Control.IsVisible(55)">55</onleft>
                 <onleft condition="Control.IsVisible(51)">51</onleft>
                 <onleft condition="Control.IsVisible(52)">52</onleft>
@@ -163,44 +206,49 @@
                 <onclick>SetFocus(9500)</onclick>
             </control>
             <control type="image">
-                <left>1419</left><top>51</top><width>26</width><height>26</height>
+                <left>1711</left><top>51</top><width>26</width><height>26</height>
+                <texture colordiffuse="ms_focus">icons/phosphor/options.png</texture>
+                <visible>Control.HasFocus(9599)</visible>
+            </control>
+            <control type="image">
+                <left>1711</left><top>51</top><width>26</width><height>26</height>
                 <texture colordiffuse="ms_text_primary">icons/phosphor/options.png</texture>
+                <visible>!Control.HasFocus(9599)</visible>
             </control>
 
-            <!-- Branding + Orologio 24h -->
-            <control type="label">
-                <left>1520</left><top>44</top><width>240</width><height>36</height>
-                <align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-                <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
-                <visible>!ControlGroup(9000).HasFocus</visible>
-            </control>
+            <!-- Orologio 24h (MS-13.5e §3: clean header without redundant MEDIA Studio text) -->
             <control type="label">
                 <left>1768</left><top>44</top><width>104</width><height>36</height>
-                <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+                <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
                 <label>$INFO[System.Time(HH:mm)]</label>
             </control>
 
             <!-- ====================================================================== -->
-            <!-- VIEW 50: Griglia Poster 6 colonne 2:3 responsive (persistenza indipendente per Film, Serie TV e Collezioni) -->
+            <!-- VIEW 50: Griglia Poster 6 colonne 2:3 responsive (Estuary pattern: ZERO Visible fade on <views> container so Back navigation NEVER drops m_currentView!) -->
             <!-- ====================================================================== -->
             <control type="panel" id="50">
                 <viewtype label="Griglia">icon</viewtype>
-                <visible>[Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + [String.IsEqual(Skin.String(ms_view_movies),50) | String.IsEmpty(Skin.String(ms_view_movies))]] | [Container.Content(tvshows) + [String.IsEqual(Skin.String(ms_view_tvshows),50) | String.IsEmpty(Skin.String(ms_view_tvshows))]] | [Container.Content(sets) + [String.IsEqual(Skin.String(ms_view_sets),50) | String.IsEmpty(Skin.String(ms_view_sets))]] | [!Container.Content(movies) + !Container.Content(tvshows) + !Container.Content(sets) + !Container.Content(episodes) + !Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)]</visible>
+                <visible>!String.Contains(Container.FolderPath,continue_watching) + !Container.Content(episodes) + !Container.Content(seasons)</visible>
                 <include>MS_SafeAreaGrid</include><top>114</top><height>900</height>
+                <animation effect="slide" start="0,0" end="-44,0" time="160" tween="cubic" easing="out" condition="ControlGroup(5600).HasFocus + !Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light) + !Skin.HasSetting(ms_reduce_motion)" reversible="true">Conditional</animation>
+                <animation effect="slide" start="0,0" end="-44,0" time="0" condition="ControlGroup(5600).HasFocus + [Skin.HasSetting(ms_fx_no_transitions) | Skin.HasSetting(ms_perf_light) | Skin.HasSetting(ms_reduce_motion)]" reversible="true">Conditional</animation>
                 <orientation>vertical</orientation>
                 <pagecontrol>60</pagecontrol>
                 <scrolltime tween="cubic" easing="out">220</scrolltime>
-                <include>MS_OnLeftSidebar</include><onup>9599</onup><onright>9500</onright>
+                <onfocus condition="Integer.IsEqual(Container.NumItems,0)">SetFocus(5591)</onfocus>
+                <include>MS_OnLeftSidebar</include><onup>9599</onup>
+                <onright condition="Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onright>
+                <onright>9500</onright>
                 <include>MS_CardPoster</include>
             </control>
             <control type="group">
-                <visible>Control.IsVisible(50) + !String.IsEmpty(ListItem.SortLetter)</visible>
+                <visible>Control.IsVisible(50) + !String.IsEmpty(ListItem.SortLetter) + !ControlGroup(5600).HasFocus</visible>
                 <left>1840</left><top>122</top><width>34</width><height>34</height>
                 <control type="image"><width>34</width><height>34</height><texture border="6">ui/badge_subtle.png</texture></control>
                 <control type="label"><width>34</width><height>34</height><align>center</align><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.SortLetter]</label></control>
             </control>
             <control type="scrollbar" id="60">
-                <visible>Control.IsVisible(50)</visible>
+                <visible>Control.IsVisible(50) + !ControlGroup(5600).HasFocus</visible>
                 <left>1862</left><top>166</top><width>5</width><height>830</height>
                 <orientation>vertical</orientation>
                 <showonepage>false</showonepage>
@@ -216,17 +264,17 @@
             <!-- VIEW 51: VISTA CINEMATICA APPROVATA + ClearLogo 3 modalità (auto/text/both) + 6x256=1536px responsive! -->
             <!-- ====================================================================== -->
             <control type="group">
-                <visible>Control.IsVisible(51)</visible>
+                <visible>Control.IsVisible(51) + Integer.IsGreater(Container.NumItems,0)</visible>
                 <control type="image">
-                    <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                    <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEqual(Window(Home).Property(ms_logo_fallback),1) + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
                     <include>MS_SafeAreaHeaderAlign</include><top>138</top><width>520</width><height>94</height>
                     <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
                     <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 </control>
                 <control type="label">
-                    <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),text) | String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                    <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),text) | String.IsEqual(Window(Home).Property(ms_logo_fallback),1) | String.IsEmpty(ListItem.Art(clearlogo))</visible>
                     <include>MS_SafeAreaHeaderAlign</include><top>156</top><width>1180</width><height>74</height>
-                    <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>99000000</shadowcolor>
+                    <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>bb000000</shadowcolor>
                     <label>$INFO[ListItem.Title]</label>
                 </control>
                 <control type="label">
@@ -236,19 +284,19 @@
                     <label>$INFO[ListItem.Title]</label>
                 </control>
 
-                <!-- Metadati Editoriali (durata umana Xh Ymin!) -->
+                <!-- Metadati Editoriali (durata umana Xh Ymin! + shadow per fanart luminose) -->
                 <control type="grouplist">
                     <include>MS_SafeAreaHeaderAlign</include><top>244</top><width>1240</width><height>30</height>
                     <orientation>horizontal</orientation><itemgap>14</itemgap>
                     <control type="label">
                         <width>auto</width><height>28</height>
-                        <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                        <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
                         <label>$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]$INFO[ListItem.Duration(h),  ·  ,h ]$INFO[ListItem.Duration(m),,min]</label>
                         <visible>Integer.IsGreater(ListItem.Duration(h),0)</visible>
                     </control>
                     <control type="label">
                         <width>auto</width><height>28</height>
-                        <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                        <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
                         <label>$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]$INFO[ListItem.Duration(mins),  ·  , min]</label>
                         <visible>!Integer.IsGreater(ListItem.Duration(h),0)</visible>
                     </control>
@@ -256,31 +304,37 @@
                         <visible>Container.Content(tvshows) + !String.IsEmpty(ListItem.Property(TotalSeasons))</visible>
                         <width>480</width><height>28</height>
                         <control type="image"><top>4</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
-                        <control type="label"><left>28</left><width>452</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$VAR[TVShowMetaSummaryVar]</label></control>
+                        <control type="label"><left>28</left><width>452</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><shadowcolor>cc000000</shadowcolor><label>$VAR[TVShowMetaSummaryVar]</label></control>
                     </control>
                 </control>
 
                 <!-- Badge Tecnici Discreti -->
                 <include content="MS_TechBadgesItem"><param name="x" value="144"/><param name="y" value="282"/></include>
 
-                <!-- MS-10.4 E: Exact 4-line plot box (4 x 37.52px = 150.1px -> height=152px) + autoscroll verticale automatico -->
+                <!-- MS-10.4 E + MS-13.5d §6: Exact 4-line plot box with crisp shadow for bright fanart readability -->
                 <control type="textbox">
                     <include>MS_SafeAreaHeaderAlign</include><top>318</top><width>1080</width><height>152</height>
-                    <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                    <font>ms_body_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
                     <autoscroll delay="4500" time="2200" repeat="6000">true</autoscroll>
                     <label>$VAR[PlotSpoilerSafeVar]</label>
                 </control>
 
-                <!-- Progress System 3.0 (§8): Theme accent for 1-99%, Semantic Green #22C55E at 100% completion! -->
+                <!-- MS-13.5d §10: OBBLIGATORIO Serie TV Progress System 3.0 (barra avanzamento + percentuale + episodi visti + completata verde!) -->
                 <control type="progress">
-                    <visible>Container.Content(tvshows) + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),0) + Integer.IsLess(ListItem.Property(WatchedEpisodePercent),100)</visible>
+                    <visible>[Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),0) + Integer.IsLess(ListItem.Property(WatchedEpisodePercent),100)</visible>
                     <include>MS_SafeAreaHeaderAlign</include><top>482</top><width>420</width><height>6</height>
                     <texturebg border="3">ui/prog_track.png</texturebg>
                     <midtexture border="3" colordiffuse="ms_progress">ui/prog_fill.png</midtexture>
                     <info>ListItem.Property(WatchedEpisodePercent)</info>
                 </control>
+                <control type="label">
+                    <visible>Container.Content(tvshows) + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),0) + Integer.IsLess(ListItem.Property(WatchedEpisodePercent),100)</visible>
+                    <left>584</left><top>473</top><width>480</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor><shadowcolor>cc000000</shadowcolor><scroll>false</scroll>
+                    <label>$VAR[TVShowProgressFullVar]</label>
+                </control>
                 <control type="progress">
-                    <visible>Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)</visible>
+                    <visible>[Container.Content(tvshows) | Container.Content(sets)] + Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)</visible>
                     <include>MS_SafeAreaHeaderAlign</include><top>482</top><width>420</width><height>6</height>
                     <texturebg border="3">ui/prog_track.png</texturebg>
                     <midtexture border="3" colordiffuse="ms_watched_green">ui/prog_fill.png</midtexture>
@@ -288,52 +342,74 @@
                 </control>
                 <control type="label">
                     <visible>Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)</visible>
-                    <left>590</left><top>473</top><width>180</width><height>24</height>
-                    <font>ms_label_sm</font><textcolor>ms_watched_green</textcolor>
-                    <label>Completata · 100%</label>
+                    <left>584</left><top>473</top><width>320</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_watched_green</textcolor><shadowcolor>cc000000</shadowcolor><scroll>false</scroll>
+                    <label>Completata · 100% ($INFO[ListItem.Property(TotalEpisodes)] episodi)</label>
+                </control>
+                <control type="label">
+                    <visible>Container.Content(sets) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)</visible>
+                    <left>584</left><top>473</top><width>360</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor><shadowcolor>cc000000</shadowcolor><scroll>false</scroll>
+                    <label>$INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] film visti · $INFO[ListItem.Property(WatchedEpisodePercent),,%]</label>
                 </control>
             </control>
-            <!-- 6 card piene x 256px = 1536px (ZERO taglio destro con sidebar espansa!) + OLED Glass Chevrons -->
+            <!-- MS-13.5h §2 & §4: Centralized lowered Cinematic Poster Strip (top=614, +60px more fanart!) + coherent Down Jump Bar access without interrupting horizontal Left/Right scrolling! -->
             <control type="panel" id="51">
                 <viewtype label="Cinematica">wide</viewtype>
-                <visible>[Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + String.IsEqual(Skin.String(ms_view_movies),51)] | [Container.Content(tvshows) + String.IsEqual(Skin.String(ms_view_tvshows),51)] | [Container.Content(sets) + String.IsEqual(Skin.String(ms_view_sets),51)]</visible>
-                <include>MS_SafeAreaCarousel</include><top>554</top><height>454</height>
+                <visible>[Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching)] | Container.Content(tvshows) | Container.Content(sets)</visible>
+                <include>MS_SafeAreaCinematicStrip</include>
+                <animation effect="slide" start="0,0" end="-44,0" time="160" tween="cubic" easing="out" condition="ControlGroup(5600).HasFocus + !Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light) + !Skin.HasSetting(ms_reduce_motion)" reversible="true">Conditional</animation>
+                <animation effect="slide" start="0,0" end="-44,0" time="0" condition="ControlGroup(5600).HasFocus + [Skin.HasSetting(ms_fx_no_transitions) | Skin.HasSetting(ms_perf_light) | Skin.HasSetting(ms_reduce_motion)]" reversible="true">Conditional</animation>
                 <orientation>horizontal</orientation>
                 <scrolltime tween="cubic" easing="out">220</scrolltime>
+                <onfocus condition="Integer.IsEqual(Container.NumItems,0)">SetFocus(5591)</onfocus>
                 <include>MS_OnLeftSidebar</include><onup>9599</onup>
+                <ondown condition="Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</ondown>
                 <include>MS_CardPosterCinematic</include>
             </control>
-            <include content="MS_CarouselChevrons"><param name="id" value="51"/><param name="left_x" value="96"/><param name="right_x" value="1822"/><param name="top" value="706"/></include>
+            <control type="group">
+                <include content="MS_CarouselChevrons"><param name="id" value="51"/><param name="left_x" value="96"/><param name="right_x" value="1822"/><param name="top" value="768"/></include>
+            </control>
 
             <!-- ====================================================================== -->
             <!-- VIEW 52: APPLE TV BORDERLESS LIST + CLEAN PREVIEW (ZERO BOX ANNIDATI!) -->
             <!-- ====================================================================== -->
             <control type="list" id="52">
                 <viewtype label="Elenco">list</viewtype>
-                <visible>[Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + String.IsEqual(Skin.String(ms_view_movies),52)] | [Container.Content(tvshows) + String.IsEqual(Skin.String(ms_view_tvshows),52)] | [Container.Content(sets) + String.IsEqual(Skin.String(ms_view_sets),52)]</visible>
+                <visible>[Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching)] | Container.Content(tvshows) | Container.Content(sets)</visible>
                 <left>152</left><top>124</top><width>1000</width><height>904</height>
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
-                <include>MS_OnLeftSidebar</include><onup>9599</onup><onright>9500</onright>
+                <onfocus condition="Integer.IsEqual(Container.NumItems,0)">SetFocus(5591)</onfocus>
+                <include>MS_OnLeftSidebar</include><onup>9599</onup>
+                <onright condition="Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onright>
+                <onright>9500</onright>
+                <!-- MS-13.5b NEXT: Automatic Overlap Prevention (CGUILabel::CheckAndCorrectOverlap — title claims full unused room left of right-aligned metadata!) -->
                 <itemlayout width="1000" height="62">
-                    <include content="MS_WatchIndicatorRow"><param name="x" value="16"/><param name="y" value="18"/></include>
-                    <control type="label"><left>54</left><top>0</top><width>510</width><height>60</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[ListRowLabelVar]</label></control>
-                    <control type="label"><left>572</left><top>0</top><width>230</width><height>60</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$VAR[ListRowMidColVar]</label></control>
-                    <control type="label"><left>810</left><top>0</top><width>172</width><height>60</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$VAR[ListRowRightColVar]</label></control>
-                    <control type="image"><left>16</left><top>61</top><width>968</width><height>1</height><texture colordiffuse="16ffffff">colors/white.png</texture></control>
+                    <control type="group">
+                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                        <include content="MS_WatchIndicatorRow"><param name="x" value="16"/><param name="y" value="18"/></include>
+                        <control type="label"><left>54</left><top>0</top><width>710</width><height>60</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[ListRowLabelVar]</label></control>
+                        <control type="label"><left>520</left><top>0</top><width>246</width><height>60</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>   $VAR[ListRowMidColVar]</label></control>
+                        <control type="label"><left>774</left><top>0</top><width>208</width><height>60</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><scroll>false</scroll><label>   $VAR[ListRowRightColVar]</label></control>
+                        <control type="image"><left>16</left><top>61</top><width>968</width><height>1</height><texture colordiffuse="16ffffff">colors/white.png</texture></control>
+                    </control>
                 </itemlayout>
                 <focusedlayout width="1000" height="62">
-                    <control type="image"><width>1000</width><height>58</height><texture border="10">ui/row_focus.png</texture></control>
-                    <include content="MS_WatchIndicatorRow"><param name="x" value="16"/><param name="y" value="18"/></include>
-                    <control type="label"><left>54</left><top>0</top><width>510</width><height>58</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$VAR[ListRowLabelVar]</label></control>
-                    <control type="label"><left>572</left><top>0</top><width>230</width><height>58</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[ListRowMidColVar]</label></control>
-                    <control type="label"><left>810</left><top>0</top><width>172</width><height>58</height><align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$VAR[ListRowRightColVar]</label></control>
+                    <control type="group">
+                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                        <control type="image"><width>1000</width><height>58</height><texture border="10">ui/row_focus.png</texture></control>
+                        <include content="MS_WatchIndicatorRow"><param name="x" value="16"/><param name="y" value="18"/></include>
+                        <control type="label"><left>54</left><top>0</top><width>710</width><height>58</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$VAR[ListRowLabelVar]</label></control>
+                        <control type="label"><left>520</left><top>0</top><width>246</width><height>58</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>   $VAR[ListRowMidColVar]</label></control>
+                        <control type="label"><left>774</left><top>0</top><width>208</width><height>58</height><align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><scroll>false</scroll><label>   $VAR[ListRowRightColVar]</label></control>
+                    </control>
                 </focusedlayout>
             </control>
 
-            <!-- Vertical Hairline Divider + Borderless Preview (View 52) -->
-            <control type="image"><visible>Control.IsVisible(52)</visible><left>1180</left><top>128</top><width>1</width><height>896</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <!-- Vertical Hairline Divider + Borderless Preview (View 52 — hidden when empty!) -->
+            <control type="image"><visible>Control.IsVisible(52) + Integer.IsGreater(Container.NumItems,0)</visible><left>1180</left><top>128</top><width>1</width><height>896</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
             <control type="group">
-                <visible>Control.IsVisible(52)</visible>
+                <visible>Control.IsVisible(52) + Integer.IsGreater(Container.NumItems,0)</visible>
                 <left>1212</left><top>124</top><width>660</width><height>900</height>
                 <control type="image"><left>0</left><top>8</top><width>240</width><height>360</height><texture colordiffuse="ff12151e">ui/mask_2x3.png</texture></control>
                 <control type="image">
@@ -428,14 +504,47 @@
             </control>
 
             <!-- ====================================================================== -->
-            <!-- VIEW 55: CONTINUA A GUARDARE 4 COLONNE 16:9 (Film + Episodi)           -->
+            <!-- MS-13.5k §1: Clean Empty State for Movies / TV Shows / Collections (ZERO ghost posters, ZERO Bias Light, valid CTA + Sidebar focus!) -->
+            <!-- ====================================================================== -->
+            <control type="group">
+                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + !String.Contains(Container.FolderPath,continue_watching) + Integer.IsEqual(Container.NumItems,0)</visible>
+                <left>560</left><top>340</top><width>800</width><height>320</height>
+                <control type="image"><visible>Container.Content(tvshows)</visible><left>364</left><top>16</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/tv.png</texture></control>
+                <control type="image"><visible>Container.Content(sets)</visible><left>364</left><top>16</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/layers.png</texture></control>
+                <control type="image"><visible>!Container.Content(tvshows) + !Container.Content(sets)</visible><left>364</left><top>16</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/movies.png</texture></control>
+                <control type="label"><left>0</left><top>112</top><width>800</width><height>40</height><align>center</align><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Nessun contenuto trovato</label></control>
+                <control type="label"><left>60</left><top>160</top><width>680</width><height>54</height><align>center</align><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>Aggiungi sorgenti multimediali o rimuovi eventuali filtri attivi dal pannello Opzioni.</label></control>
+                <control type="button" id="5591">
+                    <left>290</left><top>238</top><width>220</width><height>46</height>
+                    <include>MS_BtnGlassStyle</include>
+                    <align>center</align>
+                    <label>Apri Opzioni</label>
+                    <include>MS_OnLeftSidebar</include>
+                    <onup>9599</onup><onright>9500</onright>
+                    <onback>SetFocus(9050)</onback>
+                    <onclick>SetFocus(9500)</onclick>
+                </control>
+            </control>
+
+            <!-- ====================================================================== -->
+            <!-- VIEW 55: CONTINUA A GUARDARE 4 COLONNE 16:9 (Film + Episodi) — MS-13.5k §1: ZERO ghost poster, crisp 144px Phosphor Play SVG, valid focus! -->
             <!-- ====================================================================== -->
             <control type="group">
                 <visible>Control.IsVisible(55) + !Integer.IsGreater(Container(55).NumItems,0) + !Integer.IsGreater(Container(5501).NumItems,0)</visible>
-                <left>560</left><top>380</top><width>800</width><height>240</height>
-                <control type="image"><left>364</left><top>16</top><width>72</width><height>72</height><texture colordiffuse="ms_focus">icons/phosphor/play_circle.png</texture></control>
-                <control type="label"><left>0</left><top>108</top><width>800</width><height>40</height><align>center</align><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Nessuna riproduzione in sospeso</label></control>
-                <control type="label"><left>0</left><top>154</top><width>800</width><height>32</height><align>center</align><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>I film e gli episodi interrotti appariranno qui automaticamente.</label></control>
+                <left>560</left><top>340</top><width>800</width><height>320</height>
+                <control type="image"><left>364</left><top>16</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/play_circle.png</texture></control>
+                <control type="label"><left>0</left><top>112</top><width>800</width><height>40</height><align>center</align><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Nessuna riproduzione in sospeso</label></control>
+                <control type="label"><left>60</left><top>160</top><width>680</width><height>54</height><align>center</align><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>I film e gli episodi interrotti appariranno qui automaticamente.</label></control>
+                <control type="button" id="5590">
+                    <left>290</left><top>238</top><width>220</width><height>46</height>
+                    <include>MS_BtnGlassStyle</include>
+                    <align>center</align>
+                    <label>Esplora Film</label>
+                    <include>MS_OnLeftSidebar</include>
+                    <onup>9599</onup><onright>9500</onright>
+                    <onback>SetFocus(9050)</onback>
+                    <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
+                </control>
             </control>
             <control type="label">
                 <visible>Control.IsVisible(55) + Integer.IsGreater(Container(55).NumItems,0) + Integer.IsGreater(Container(5501).NumItems,0)</visible>
@@ -449,18 +558,24 @@
                 <left>148</left><top>156</top><width>1728</width><height>322</height>
                 <orientation>vertical</orientation>
                 <scrolltime tween="cubic" easing="out">220</scrolltime>
+                <onfocus condition="!Integer.IsGreater(Container(55).NumItems,0) + Integer.IsGreater(Container(5501).NumItems,0)">SetFocus(5501)</onfocus>
+                <onfocus condition="!Integer.IsGreater(Container(55).NumItems,0) + !Integer.IsGreater(Container(5501).NumItems,0)">SetFocus(5590)</onfocus>
                 <include>MS_OnLeftSidebar</include><onup>9599</onup><onright>9500</onright>
                 <ondown condition="Integer.IsGreater(Container(5501).NumItems,0)">5501</ondown>
                 <itemlayout width="432" height="322">
-                    <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
-                    <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture background="true" diffuse="ui/mask_16x9.png">$VAR[CardLandscapeVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
-                    <control type="image"><left>13</left><top>128</top><width>406</width><height>110</height><texture diffuse="ui/mask_16x9.png">colors/scrim_hero_bottom.png</texture><aspectratio scalediffuse="false">stretch</aspectratio></control>
-                    <include content="MS_WatchIndicator"><param name="x" value="379"/><param name="y" value="20"/></include>
-                    <control type="label"><left>15</left><top>248</top><width>402</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Title]</label></control>
-                    <control type="label"><left>15</left><top>280</top><width>402</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$VAR[ContinueSubtitleVar]</label></control>
+                    <control type="group">
+                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                        <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
+                        <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture background="true" diffuse="ui/mask_16x9.png">$VAR[CardLandscapeVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
+                        <control type="image"><left>13</left><top>128</top><width>406</width><height>110</height><texture diffuse="ui/mask_16x9.png">colors/scrim_hero_bottom.png</texture><aspectratio scalediffuse="false">stretch</aspectratio></control>
+                        <include content="MS_WatchIndicator"><param name="x" value="379"/><param name="y" value="20"/></include>
+                        <control type="label"><left>15</left><top>248</top><width>402</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Title]</label></control>
+                        <control type="label"><left>15</left><top>280</top><width>402</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$VAR[ContinueSubtitleVar]</label></control>
+                    </control>
                 </itemlayout>
                 <focusedlayout width="432" height="322">
                     <control type="group">
+                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
                         <control type="image"><left>-7</left><top>-10</top><width>446</width><height>268</height><texture border="40" colordiffuse="ms_focus_glow">ui/glow_perimeter.png</texture><visible>Control.HasFocus(55) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible></control>
                         <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
                         <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture background="true" diffuse="ui/mask_16x9.png">$VAR[CardLandscapeVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
@@ -468,9 +583,9 @@
                         <include content="MS_WatchIndicator"><param name="x" value="379"/><param name="y" value="20"/></include>
                         <control type="image"><left>10</left><top>7</top><width>412</width><height>234</height><texture border="20">ui/ring_landscape_sep.png</texture><visible>Control.HasFocus(55)</visible></control>
                         <control type="image"><left>10</left><top>7</top><width>412</width><height>234</height><texture border="20" colordiffuse="ms_focus">ui/ring_landscape.png</texture><visible>Control.HasFocus(55)</visible></control>
+                        <control type="label"><left>15</left><top>248</top><width>402</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Title]</label></control>
+                        <control type="label"><left>15</left><top>280</top><width>402</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$VAR[ContinueSubtitleVar]</label></control>
                     </control>
-                    <control type="label"><left>15</left><top>248</top><width>402</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Title]</label></control>
-                    <control type="label"><left>15</left><top>280</top><width>402</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$VAR[ContinueSubtitleVar]</label></control>
                 </focusedlayout>
             </control>
 
@@ -485,7 +600,10 @@
                 <left>148</left><top>538</top><width>1728</width><height>490</height>
                 <orientation>vertical</orientation>
                 <scrolltime tween="cubic" easing="out">220</scrolltime>
-                <include>MS_OnLeftSidebar</include><onup>55</onup><onright>9500</onright>
+                <include>MS_OnLeftSidebar</include>
+                <onup condition="Integer.IsGreater(Container(55).NumItems,0)">55</onup>
+                <onup>9599</onup>
+                <onright>9500</onright>
                 <content target="videos">special://skin/playlists/continue_watching_episodes.xsp</content>
                 <itemlayout width="432" height="322">
                     <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
@@ -513,49 +631,48 @@
             <!-- ====================================================================== -->
             <!-- UNIFIED SEASON TAB BAR FOR ALL 4 EPISODE VIEWS (53, 56, 57, 58)        -->
             <!-- ====================================================================== -->
-            <!-- MS-10.3: Refined Tutti / Stagioni Tab Selector — Clear visual distinction between Active (theme tint + 3px bottom bar) and Remote Focus (high-contrast white Apple TV pill)! -->
+            <!-- MS-13.5e §7: Fixed Tutti season button (empty <label/> on button prevents Kodi first-<textcolor> duplicate text overlap! Single crisp label + persistent checkmark + Micro-radius 8px) -->
             <control type="button" id="9592">
                 <visible>Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
-                <left>144</left><top>116</top><width>116</width><height>44</height>
-                <align>center</align><font>ms_btn_md</font>
-                <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor>
-                <texturefocus border="8">ui/cta_white.png</texturefocus>
-                <texturenofocus border="8">ui/tab_idle.png</texturenofocus>
-                <label>$LOCALIZE[31171]</label>
+                <left>144</left><top>116</top><width>104</width><height>44</height>
+                <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
+                <texturenofocus border="8">ui/btn_glass.png</texturenofocus>
+                <label/>
                 <include>MS_OnLeftSidebar</include><onright>9590</onright><onup>9598</onup>
                 <ondown condition="Control.IsVisible(57)">57</ondown>
                 <ondown condition="Control.IsVisible(58)">58</ondown>
                 <ondown condition="Control.IsVisible(56)">56</ondown>
                 <ondown>53</ondown>
-                <onclick>Container.Update(videodb://tvshows/titles/$VAR[ActiveTVShowDBIDVar]/-1/)</onclick>
+                <onclick>Container.Update(videodb://tvshows/titles/$VAR[ActiveTVShowDBIDVar]/-1/,replace)</onclick>
             </control>
-            <!-- Active indicator when Tutti is selected & unfocused -->
+            <!-- Crisp single label & active checkmark on Tutti -->
             <control type="image">
-                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + String.Contains(Container.FolderPath,/-1/) + !Control.HasFocus(9592)</visible>
-                <left>144</left><top>116</top><width>116</width><height>44</height>
-                <texture border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture>
+                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + String.Contains(Container.FolderPath,/-1/)</visible>
+                <left>158</left><top>130</top><width>16</width><height>16</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture>
             </control>
             <control type="label">
-                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + String.Contains(Container.FolderPath,/-1/) + !Control.HasFocus(9592)</visible>
-                <left>144</left><top>116</top><width>116</width><height>44</height>
-                <align>center</align><font>ms_label_md</font><textcolor>ms_focus</textcolor>
+                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + String.Contains(Container.FolderPath,/-1/)</visible>
+                <left>178</left><top>116</top><width>60</width><height>44</height>
+                <align>left</align><aligny>center</aligny><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><scroll>false</scroll>
                 <label>$LOCALIZE[31171]</label>
             </control>
-            <!-- Persistent 3px active underline on Tutti (ms_focus unfocused, ms_accent when focused!) -->
-            <control type="image">
-                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + String.Contains(Container.FolderPath,/-1/) + !Control.HasFocus(9592)</visible>
-                <left>164</left><top>157</top><width>76</width><height>3</height>
-                <texture border="1" colordiffuse="ms_focus">ui/prog_fill.png</texture>
+            <control type="label">
+                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + !String.Contains(Container.FolderPath,/-1/) + Control.HasFocus(9592)</visible>
+                <left>144</left><top>116</top><width>104</width><height>44</height>
+                <align>center</align><aligny>center</aligny><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><scroll>false</scroll>
+                <label>$LOCALIZE[31171]</label>
             </control>
-            <control type="image">
-                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + String.Contains(Container.FolderPath,/-1/) + Control.HasFocus(9592)</visible>
-                <left>164</left><top>156</top><width>76</width><height>3</height>
-                <texture border="1" colordiffuse="ms_accent">ui/prog_fill.png</texture>
+            <control type="label">
+                <visible>[Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + !String.Contains(Container.FolderPath,/-1/) + !Control.HasFocus(9592)</visible>
+                <left>144</left><top>116</top><width>104</width><height>44</height>
+                <align>center</align><aligny>center</aligny><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><scroll>false</scroll>
+                <label>$LOCALIZE[31171]</label>
             </control>
 
             <control type="list" id="9590">
                 <visible>Control.IsVisible(53) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)</visible>
-                <left>272</left><top>116</top><width>1540</width><height>48</height>
+                <left>258</left><top>116</top><width>1554</width><height>48</height>
                 <orientation>horizontal</orientation>
                 <scrolltime tween="cubic" easing="out">180</scrolltime>
                 <onleft>9592</onleft><onup>9597</onup>
@@ -564,27 +681,26 @@
                 <ondown condition="Control.IsVisible(56)">56</ondown>
                 <ondown>53</ondown>
                 <content target="videos">videodb://tvshows/titles/$VAR[ActiveTVShowDBIDVar]/</content>
-                <itemlayout width="174" height="48">
-                    <control type="image"><width>162</width><height>44</height><texture border="8">ui/tab_idle.png</texture><visible>!String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="image"><width>162</width><height>44</height><texture border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="image"><left>26</left><top>41</top><width>110</width><height>3</height><texture border="1" colordiffuse="ms_focus">ui/prog_fill.png</texture><visible>String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="label"><left>10</left><width>142</width><height>44</height><align>center</align><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>!String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="label"><left>10</left><width>142</width><height>44</height><align>center</align><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
+                <itemlayout width="166" height="48">
+                    <control type="image"><width>156</width><height>44</height><texture border="10">ui/btn_glass.png</texture></control>
+                    <control type="image"><left>14</left><top>14</top><width>16</width><height>16</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
+                    <control type="label"><left>36</left><width>112</width><height>44</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
+                    <control type="label"><left>12</left><width>132</width><height>44</height><align>center</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_secondary</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>!String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
                 </itemlayout>
-                <focusedlayout width="174" height="48">
-                    <control type="image"><width>162</width><height>44</height><texture border="8">ui/cta_white.png</texture><visible>Control.HasFocus(9590)</visible></control>
-                    <control type="image"><left>26</left><top>40</top><width>110</width><height>3</height><texture border="1" colordiffuse="ms_accent">ui/prog_fill.png</texture><visible>Control.HasFocus(9590) + String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="image"><width>162</width><height>44</height><texture border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>!Control.HasFocus(9590) + String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="image"><left>26</left><top>41</top><width>110</width><height>3</height><texture border="1" colordiffuse="ms_focus">ui/prog_fill.png</texture><visible>!Control.HasFocus(9590) + String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="image"><width>162</width><height>44</height><texture border="8">ui/tab_idle.png</texture><visible>!Control.HasFocus(9590) + !String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="label"><left>10</left><width>142</width><height>44</height><align>center</align><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>Control.HasFocus(9590)</visible></control>
-                    <control type="label"><left>10</left><width>142</width><height>44</height><align>center</align><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>!Control.HasFocus(9590) + String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
-                    <control type="label"><left>10</left><width>142</width><height>44</height><align>center</align><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>!Control.HasFocus(9590) + !String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
+                <focusedlayout width="166" height="48">
+                    <!-- OSD-grade Remote Focus: ms_active_bg surface + crisp 2px ms_focus border + white text -->
+                    <control type="image"><width>156</width><height>44</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Control.HasFocus(9590)</visible></control>
+                    <control type="image"><width>156</width><height>44</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(9590)</visible></control>
+                    <control type="image"><width>156</width><height>44</height><texture border="10">ui/btn_glass.png</texture><visible>!Control.HasFocus(9590)</visible></control>
+                    <control type="image"><left>14</left><top>14</top><width>16</width><height>16</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
+                    <control type="label"><left>36</left><width>112</width><height>44</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>String.IsEqual(ListItem.Label,Container.FolderName)</visible></control>
+                    <control type="label"><left>12</left><width>132</width><height>44</height><align>center</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>!String.IsEqual(ListItem.Label,Container.FolderName) + Control.HasFocus(9590)</visible></control>
+                    <control type="label"><left>12</left><width>132</width><height>44</height><align>center</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_secondary</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>!String.IsEqual(ListItem.Label,Container.FolderName) + !Control.HasFocus(9590)</visible></control>
                 </focusedlayout>
             </control>
             <include content="MS_CarouselChevrons">
                 <param name="id" value="9590"/>
-                <param name="left_x" value="224"/>
+                <param name="left_x" value="196"/>
                 <param name="right_x" value="1822"/>
                 <param name="top" value="116"/>
             </include>
@@ -610,6 +726,7 @@
                 </itemlayout>
                 <focusedlayout width="432" height="316">
                     <control type="group">
+                        <include>MS_MotionCardFocus</include>
                         <control type="image"><left>-7</left><top>-10</top><width>446</width><height>268</height><texture border="40" colordiffuse="ms_focus_glow">ui/glow_perimeter.png</texture><visible>Control.HasFocus(57) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible></control>
                         <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
                         <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture background="true" diffuse="ui/mask_16x9.png">$VAR[EpisodeThumbSpoilerSafeVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
@@ -754,7 +871,7 @@
                 <include>MS_OnLeftSidebar</include><onup>9590</onup><onright>9500</onright>
                 <itemlayout width="420" height="468">
                     <control type="label"><left>12</left><top>6</top><width>396</width><height>26</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$VAR[TimelineNodeLabelVar]</label></control>
-                    <control type="image"><left>200</left><top>44</top><width>20</width><height>20</height><texture colordiffuse="ff475569">ui/mask_circle.png</texture><visible>Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable</visible></control>
+                    <control type="image"><left>200</left><top>44</top><width>20</width><height>20</height><texture colordiffuse="ms_text_muted">ui/mask_circle.png</texture><visible>Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable</visible></control>
                     <control type="image"><left>200</left><top>44</top><width>20</width><height>20</height><texture colordiffuse="ms_watched_green">ui/mask_circle.png</texture><visible>Integer.IsGreater(ListItem.PlayCount,0) + !ListItem.IsResumable</visible></control>
                     <control type="image"><left>200</left><top>44</top><width>20</width><height>20</height><texture colordiffuse="ms_inprogress_blue">ui/mask_circle.png</texture><visible>ListItem.IsResumable</visible></control>
                     <control type="image"><left>12</left><top>88</top><width>396</width><height>223</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
@@ -769,6 +886,7 @@
                     <control type="image"><left>190</left><top>34</top><width>40</width><height>40</height><texture colordiffuse="ms_active_soft">ui/mask_circle.png</texture></control>
                     <control type="image"><left>198</left><top>42</top><width>24</width><height>24</height><texture colordiffuse="ms_text_primary">ui/mask_circle.png</texture></control>
                     <control type="group">
+                        <include>MS_MotionCardFocus</include>
                         <control type="image"><left>0</left><top>76</top><width>420</width><height>247</height><texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture><visible>!Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible></control>
                         <control type="image"><left>12</left><top>88</top><width>396</width><height>223</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
                         <control type="image"><left>12</left><top>88</top><width>396</width><height>223</height><texture background="true" diffuse="ui/mask_16x9.png">$VAR[EpisodeThumbSpoilerSafeVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
@@ -784,12 +902,11 @@
             <include content="MS_CarouselChevrons"><param name="id" value="56"/><param name="left_x" value="96"/><param name="right_x" value="1822"/><param name="top" value="664"/></include>
 
             <!-- ====================================================================== -->
-            <!-- VIEW 54: STAGIONI COMPATTA (Tab orizzontali + 4-col Episodi 16:9)      -->
-            <!-- ====================================================================== -->
+            <!-- VIEW 54: STAGIONI COMPATTA (MS-13.5b: OSD-Grade Season Selector Pills — exact visual parity with Player OSD!) -->
             <control type="list" id="54">
                 <viewtype label="Stagioni">wide</viewtype>
                 <visible>Container.Content(seasons)</visible>
-                <left>144</left><top>120</top><width>1668</width><height>52</height>
+                <left>144</left><top>116</top><width>1668</width><height>52</height>
                 <orientation>horizontal</orientation>
                 <scrolltime tween="cubic" easing="out">180</scrolltime>
                 <include>MS_OnLeftSidebar</include><onup>9598</onup>
@@ -798,19 +915,18 @@
                 <ondown condition="Control.IsVisible(5403)">5403</ondown>
                 <ondown>5406</ondown>
                 <onright>9500</onright>
-                <itemlayout width="192" height="52">
-                    <control type="image"><width>180</width><height>44</height><texture border="8">ui/tab_idle.png</texture></control>
-                    <control type="label"><left>12</left><width>156</width><height>44</height><align>center</align><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[CleanSeasonTabVar]</label></control>
+                <itemlayout width="166" height="48">
+                    <control type="image"><width>156</width><height>44</height><texture border="10">ui/btn_glass.png</texture></control>
+                    <control type="label"><left>12</left><width>132</width><height>44</height><align>center</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_secondary</textcolor><label>$VAR[CleanSeasonTabVar]</label></control>
                 </itemlayout>
-                <focusedlayout width="192" height="52">
-                    <!-- Remote Focus state: crisp white Apple TV pill + theme accent underline -->
-                    <control type="image"><width>180</width><height>44</height><texture border="8">ui/cta_white.png</texture><visible>Control.HasFocus(54)</visible></control>
-                    <control type="image"><left>28</left><top>40</top><width>124</width><height>3</height><texture border="1" colordiffuse="ms_accent">ui/prog_fill.png</texture><visible>Control.HasFocus(54)</visible></control>
-                    <control type="label"><left>12</left><width>156</width><height>44</height><align>center</align><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>Control.HasFocus(54)</visible></control>
-                    <!-- Active Season state (when focus is in episode grid below): subtle theme tint + ms_focus text + 3px theme underline -->
-                    <control type="image"><width>180</width><height>44</height><texture border="8" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>!Control.HasFocus(54)</visible></control>
-                    <control type="image"><left>28</left><top>41</top><width>124</width><height>3</height><texture border="1" colordiffuse="ms_focus">ui/prog_fill.png</texture><visible>!Control.HasFocus(54)</visible></control>
-                    <control type="label"><left>12</left><width>156</width><height>44</height><align>center</align><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$VAR[CleanSeasonTabVar]</label><visible>!Control.HasFocus(54)</visible></control>
+                <focusedlayout width="166" height="48">
+                    <!-- OSD-grade Remote Focus: ms_active_bg + crisp 2px ms_focus border + white text -->
+                    <control type="image"><width>156</width><height>44</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Control.HasFocus(54)</visible></control>
+                    <control type="image"><width>156</width><height>44</height><texture border="12" colordiffuse="ms_focus">ui/btn_theme_border.png</texture><visible>Control.HasFocus(54)</visible></control>
+                    <!-- Unfocused Active Season (when browsing episodes below): clean OLED Glass + ms_focus checkmark + bright white label -->
+                    <control type="image"><width>156</width><height>44</height><texture border="10">ui/btn_glass.png</texture><visible>!Control.HasFocus(54)</visible></control>
+                    <control type="image"><left>14</left><top>14</top><width>16</width><height>16</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture></control>
+                    <control type="label"><left>36</left><width>112</width><height>44</height><align>left</align><aligny>center</aligny><font>ms_btn_md</font><scroll>false</scroll><textcolor>ms_text_primary</textcolor><label>$VAR[CleanSeasonTabVar]</label></control>
                 </focusedlayout>
             </control>
             <include content="MS_CarouselChevrons">
@@ -839,6 +955,7 @@
                 </itemlayout>
                 <focusedlayout width="432" height="316">
                     <control type="group">
+                        <include>MS_MotionCardFocus</include>
                         <control type="image"><left>-7</left><top>-10</top><width>446</width><height>268</height><texture border="40" colordiffuse="ms_focus_glow">ui/glow_perimeter.png</texture><visible>Control.HasFocus(5401) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible></control>
                         <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
                         <control type="image"><left>13</left><top>10</top><width>406</width><height>228</height><texture background="true" diffuse="ui/mask_16x9.png">$VAR[EpisodeThumbSpoilerSafeVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
@@ -952,7 +1069,7 @@
                 <content target="videos" browse="never" sortby="episode" sortorder="ascending">$INFO[Container(54).ListItem.FolderPath]</content>
                 <itemlayout width="420" height="468">
                     <control type="label"><left>12</left><top>6</top><width>396</width><height>26</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$VAR[TimelineNodeLabelVar]</label></control>
-                    <control type="image"><left>200</left><top>44</top><width>20</width><height>20</height><texture colordiffuse="ff475569">ui/mask_circle.png</texture></control>
+                    <control type="image"><left>200</left><top>44</top><width>20</width><height>20</height><texture colordiffuse="ms_text_muted">ui/mask_circle.png</texture></control>
                     <control type="image"><left>12</left><top>88</top><width>396</width><height>223</height><texture colordiffuse="ff12151e">ui/mask_16x9.png</texture></control>
                     <control type="image"><left>12</left><top>88</top><width>396</width><height>223</height><texture background="true" diffuse="ui/mask_16x9.png">$VAR[EpisodeThumbSpoilerSafeVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
                     <include content="MS_WatchIndicator"><param name="x" value="366"/><param name="y" value="98"/></include>
@@ -997,15 +1114,32 @@
             <animation effect="slide" start="468,0" end="0,0" time="200" tween="cubic" easing="out" condition="ControlGroup(9500).HasFocus + !Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)" reversible="true">Conditional</animation>
             <visible>ControlGroup(9500).HasFocus</visible>
 
-            <control type="image"><width>468</width><height>1080</height><texture>ui/glass_drawer.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
-            <control type="image"><width>468</width><height>1080</height><texture colordiffuse="ff0b0d14">colors/white.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
-            <control type="image"><left>0</left><top>0</top><width>1</width><height>1080</height><texture colordiffuse="33ffffff">colors/white.png</texture></control>
+            <!-- MS-13.5b: Click-outside catcher for Options Drawer (mouse & touch, off-screen when closed!) -->
+            <control type="button" id="9595">
+                <left>-1452</left><top>0</top><width>1452</width><height>1080</height>
+                <label/><texturefocus/><texturenofocus/>
+                <visible>ControlGroup(9500).HasFocus</visible>
+                <animation effect="slide" end="-6000,0" time="1" condition="!ControlGroup(9500).HasFocus">Conditional</animation>
+                <onclick condition="Control.IsVisible(57)">SetFocus(57)</onclick>
+                <onclick condition="Control.IsVisible(58)">SetFocus(58)</onclick>
+                <onclick condition="Control.IsVisible(55)">SetFocus(55)</onclick>
+                <onclick condition="Control.IsVisible(56)">SetFocus(56)</onclick>
+                <onclick condition="Control.IsVisible(53)">SetFocus(53)</onclick>
+                <onclick condition="Control.IsVisible(54)">SetFocus(54)</onclick>
+                <onclick condition="Control.IsVisible(51)">SetFocus(51)</onclick>
+                <onclick condition="Control.IsVisible(52)">SetFocus(52)</onclick>
+                <onclick condition="!Control.IsVisible(57) + !Control.IsVisible(58) + !Control.IsVisible(55) + !Control.IsVisible(56) + !Control.IsVisible(53) + !Control.IsVisible(54) + !Control.IsVisible(51) + !Control.IsVisible(52)">SetFocus(50)</onclick>
+            </control>
 
-            <control type="label"><left>32</left><top>40</top><width>404</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Opzioni</label></control>
-            <control type="image"><left>32</left><top>94</top><width>404</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <!-- MS-13.5f §2: Borderless Floating 12px Micro-Radius OLED Glass Options Drawer (ZERO bright outer border, ZERO left vertical line, high opacity!) -->
+            <control type="image"><left>0</left><top>16</top><width>452</width><height>1048</height><texture border="12">ui/glass_drawer.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><left>0</left><top>16</top><width>452</width><height>1048</height><texture border="12" colordiffuse="ff0c0c0e">ui/glass_drawer.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <control type="label"><left>28</left><top>44</top><width>396</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Opzioni</label></control>
+            <control type="image"><left>28</left><top>96</top><width>396</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
             <control type="grouplist" id="9500">
-                <left>24</left><top>114</top><width>420</width><height>930</height>
+                <left>16</left><top>114</top><width>420</width><height>930</height>
                 <orientation>vertical</orientation><itemgap>4</itemgap>
                 <onleft condition="Control.IsVisible(57)">57</onleft>
                 <onleft condition="Control.IsVisible(58)">58</onleft>
@@ -1027,16 +1161,15 @@
                 <onback>50</onback>
                 <onup>9500</onup><ondown>9500</ondown>
 
-                <!-- MS-10.4 D: VISUALIZZAZIONE FILM, SERIE TV & COLLEZIONI (Icone Phosphor + Stato Attivo reale Kodi + Spunta persistente + Focus remoto distinto) -->
+                <!-- MS-13.5c: VISUALIZZAZIONE FILM, SERIE TV & COLLEZIONI (Checkmark-only active view + white focus w/ dark text/icon + explicit child-level MS_OptionsOnBack!) -->
                 <control type="label" id="9551"><visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>30</height><textoffsetx>14</textoffsetx><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>VISUALIZZAZIONE</label></control>
                 <control type="group" id="91010">
                     <visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)</visible>
                     <width>420</width><height>48</height>
-                    <control type="image"><width>420</width><height>48</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Control.IsVisible(50) + !Control.HasFocus(9101)</visible></control>
-                    <control type="image"><left>0</left><top>10</top><width>3</width><height>28</height><texture colordiffuse="ms_focus">colors/white.png</texture><visible>Control.IsVisible(50) + !Control.HasFocus(9101)</visible></control>
                     <control type="button" id="9101">
                         <width>420</width><height>48</height><label/>
                         <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
                         <onup>619</onup><ondown>9102</ondown>
                         <onclick condition="Container.Content(movies)">Skin.SetString(ms_view_movies,50)</onclick>
                         <onclick condition="Container.Content(tvshows)">Skin.SetString(ms_view_tvshows,50)</onclick>
@@ -1044,22 +1177,21 @@
                         <onclick>Container.SetViewMode(50)</onclick><onclick>SetFocus(50)</onclick>
                     </control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_secondary">icons/phosphor/grid.png</texture><visible>!Control.HasFocus(9101) + !Control.IsVisible(50)</visible></control>
-                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_focus">icons/phosphor/grid.png</texture><visible>!Control.HasFocus(9101) + Control.IsVisible(50)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_primary">icons/phosphor/grid.png</texture><visible>!Control.HasFocus(9101) + Control.IsVisible(50)</visible></control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_cta_fg">icons/phosphor/grid.png</texture><visible>Control.HasFocus(9101)</visible></control>
                     <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Griglia Poster</label><visible>!Control.HasFocus(9101) + !Control.IsVisible(50)</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>Griglia Poster</label><visible>!Control.HasFocus(9101) + Control.IsVisible(50)</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>Griglia Poster</label><visible>Control.HasFocus(9101)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>Griglia Poster</label><visible>!Control.HasFocus(9101) + Control.IsVisible(50)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Griglia Poster</label><visible>Control.HasFocus(9101)</visible></control>
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(50) + !Control.HasFocus(9101)</visible></control>
-                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_accent">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(50) + Control.HasFocus(9101)</visible></control>
+                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(50) + Control.HasFocus(9101)</visible></control>
                 </control>
                 <control type="group" id="91020">
                     <visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)</visible>
                     <width>420</width><height>48</height>
-                    <control type="image"><width>420</width><height>48</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Control.IsVisible(51) + !Control.HasFocus(9102)</visible></control>
-                    <control type="image"><left>0</left><top>10</top><width>3</width><height>28</height><texture colordiffuse="ms_focus">colors/white.png</texture><visible>Control.IsVisible(51) + !Control.HasFocus(9102)</visible></control>
                     <control type="button" id="9102">
                         <width>420</width><height>48</height><label/>
                         <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
                         <onup>9101</onup><ondown>9103</ondown>
                         <onclick condition="Container.Content(movies)">Skin.SetString(ms_view_movies,51)</onclick>
                         <onclick condition="Container.Content(tvshows)">Skin.SetString(ms_view_tvshows,51)</onclick>
@@ -1067,22 +1199,21 @@
                         <onclick>Container.SetViewMode(51)</onclick><onclick>SetFocus(51)</onclick>
                     </control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_secondary">icons/phosphor/cinematic.png</texture><visible>!Control.HasFocus(9102) + !Control.IsVisible(51)</visible></control>
-                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_focus">icons/phosphor/cinematic.png</texture><visible>!Control.HasFocus(9102) + Control.IsVisible(51)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_primary">icons/phosphor/cinematic.png</texture><visible>!Control.HasFocus(9102) + Control.IsVisible(51)</visible></control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_cta_fg">icons/phosphor/cinematic.png</texture><visible>Control.HasFocus(9102)</visible></control>
                     <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Vista Cinematica</label><visible>!Control.HasFocus(9102) + !Control.IsVisible(51)</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>Vista Cinematica</label><visible>!Control.HasFocus(9102) + Control.IsVisible(51)</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>Vista Cinematica</label><visible>Control.HasFocus(9102)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>Vista Cinematica</label><visible>!Control.HasFocus(9102) + Control.IsVisible(51)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Vista Cinematica</label><visible>Control.HasFocus(9102)</visible></control>
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(51) + !Control.HasFocus(9102)</visible></control>
-                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_accent">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(51) + Control.HasFocus(9102)</visible></control>
+                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(51) + Control.HasFocus(9102)</visible></control>
                 </control>
                 <control type="group" id="91030">
                     <visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)</visible>
                     <width>420</width><height>48</height>
-                    <control type="image"><width>420</width><height>48</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>Control.IsVisible(52) + !Control.HasFocus(9103)</visible></control>
-                    <control type="image"><left>0</left><top>10</top><width>3</width><height>28</height><texture colordiffuse="ms_focus">colors/white.png</texture><visible>Control.IsVisible(52) + !Control.HasFocus(9103)</visible></control>
                     <control type="button" id="9103">
                         <width>420</width><height>48</height><label/>
                         <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
                         <onup>9102</onup><ondown>3</ondown>
                         <onclick condition="Container.Content(movies)">Skin.SetString(ms_view_movies,52)</onclick>
                         <onclick condition="Container.Content(tvshows)">Skin.SetString(ms_view_tvshows,52)</onclick>
@@ -1090,25 +1221,24 @@
                         <onclick>Container.SetViewMode(52)</onclick><onclick>SetFocus(52)</onclick>
                     </control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_secondary">icons/phosphor/list.png</texture><visible>!Control.HasFocus(9103) + !Control.IsVisible(52)</visible></control>
-                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_focus">icons/phosphor/list.png</texture><visible>!Control.HasFocus(9103) + Control.IsVisible(52)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_primary">icons/phosphor/list.png</texture><visible>!Control.HasFocus(9103) + Control.IsVisible(52)</visible></control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_cta_fg">icons/phosphor/list.png</texture><visible>Control.HasFocus(9103)</visible></control>
                     <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Vista Elenco</label><visible>!Control.HasFocus(9103) + !Control.IsVisible(52)</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>Vista Elenco</label><visible>!Control.HasFocus(9103) + Control.IsVisible(52)</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>Vista Elenco</label><visible>Control.HasFocus(9103)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>Vista Elenco</label><visible>!Control.HasFocus(9103) + Control.IsVisible(52)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Vista Elenco</label><visible>Control.HasFocus(9103)</visible></control>
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(52) + !Control.HasFocus(9103)</visible></control>
-                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_accent">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(52) + Control.HasFocus(9103)</visible></control>
+                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(52) + Control.HasFocus(9103)</visible></control>
                 </control>
 
-                <!-- MS-10.4 D: TUTTE LE 4 VISTE EPISODI (Icone Phosphor + Stato Attivo reale Kodi + Spunta persistente + Focus remoto distinto) -->
+                <!-- MS-13.5c: TUTTE LE 4 VISTE EPISODI (Checkmark-only active view + white focus w/ dark text/icon + explicit child-level MS_OptionsOnBack!) -->
                 <control type="label" id="9552"><visible>Container.Content(episodes) | Container.Content(seasons)</visible><width>420</width><height>30</height><textoffsetx>14</textoffsetx><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>VISUALIZZAZIONE EPISODI</label></control>
                 <control type="group" id="91070">
                     <visible>Container.Content(episodes) | Container.Content(seasons)</visible>
                     <width>420</width><height>48</height>
-                    <control type="image"><width>420</width><height>48</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>[Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]] + !Control.HasFocus(9107)</visible></control>
-                    <control type="image"><left>0</left><top>10</top><width>3</width><height>28</height><texture colordiffuse="ms_focus">colors/white.png</texture><visible>[Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]] + !Control.HasFocus(9107)</visible></control>
                     <control type="button" id="9107">
                         <width>420</width><height>48</height><label/>
                         <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
                         <onup>619</onup><ondown>9108</ondown>
                         <onclick>Skin.SetString(ms_view_episodes,57)</onclick>
                         <onclick>Skin.SetString(ms_ep_view,grid)</onclick>
@@ -1118,22 +1248,21 @@
                         <onclick condition="Container.Content(seasons)">SetFocus(54)</onclick>
                     </control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_secondary">icons/phosphor/grid.png</texture><visible>!Control.HasFocus(9107) + !Control.IsVisible(57) + ![Control.IsVisible(54) + Control.IsVisible(5401)]</visible></control>
-                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_focus">icons/phosphor/grid.png</texture><visible>!Control.HasFocus(9107) + [Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]]</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_primary">icons/phosphor/grid.png</texture><visible>!Control.HasFocus(9107) + [Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]]</visible></control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_cta_fg">icons/phosphor/grid.png</texture><visible>Control.HasFocus(9107)</visible></control>
                     <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Griglia Landscape 16:9</label><visible>!Control.HasFocus(9107) + !Control.IsVisible(57) + ![Control.IsVisible(54) + Control.IsVisible(5401)]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>Griglia Landscape 16:9</label><visible>!Control.HasFocus(9107) + [Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>Griglia Landscape 16:9</label><visible>Control.HasFocus(9107)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>Griglia Landscape 16:9</label><visible>!Control.HasFocus(9107) + [Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]]</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Griglia Landscape 16:9</label><visible>Control.HasFocus(9107)</visible></control>
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]] + !Control.HasFocus(9107)</visible></control>
-                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_accent">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]] + Control.HasFocus(9107)</visible></control>
+                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(57) | [Control.IsVisible(54) + Control.IsVisible(5401)]] + Control.HasFocus(9107)</visible></control>
                 </control>
                 <control type="group" id="91080">
                     <visible>Container.Content(episodes) | Container.Content(seasons)</visible>
                     <width>420</width><height>48</height>
-                    <control type="image"><width>420</width><height>48</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>[Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]] + !Control.HasFocus(9108)</visible></control>
-                    <control type="image"><left>0</left><top>10</top><width>3</width><height>28</height><texture colordiffuse="ms_focus">colors/white.png</texture><visible>[Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]] + !Control.HasFocus(9108)</visible></control>
                     <control type="button" id="9108">
                         <width>420</width><height>48</height><label/>
                         <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
                         <onup>9107</onup><ondown>9105</ondown>
                         <onclick>Skin.SetString(ms_view_episodes,58)</onclick>
                         <onclick>Skin.SetString(ms_ep_view,cinematic)</onclick>
@@ -1143,22 +1272,21 @@
                         <onclick condition="Container.Content(seasons)">SetFocus(54)</onclick>
                     </control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_secondary">icons/phosphor/cinematic.png</texture><visible>!Control.HasFocus(9108) + !Control.IsVisible(58) + ![Control.IsVisible(54) + Control.IsVisible(5408)]</visible></control>
-                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_focus">icons/phosphor/cinematic.png</texture><visible>!Control.HasFocus(9108) + [Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]]</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_primary">icons/phosphor/cinematic.png</texture><visible>!Control.HasFocus(9108) + [Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]]</visible></control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_cta_fg">icons/phosphor/cinematic.png</texture><visible>Control.HasFocus(9108)</visible></control>
                     <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Cinematica Episodi</label><visible>!Control.HasFocus(9108) + !Control.IsVisible(58) + ![Control.IsVisible(54) + Control.IsVisible(5408)]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>Cinematica Episodi</label><visible>!Control.HasFocus(9108) + [Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>Cinematica Episodi</label><visible>Control.HasFocus(9108)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>Cinematica Episodi</label><visible>!Control.HasFocus(9108) + [Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]]</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Cinematica Episodi</label><visible>Control.HasFocus(9108)</visible></control>
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]] + !Control.HasFocus(9108)</visible></control>
-                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_accent">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]] + Control.HasFocus(9108)</visible></control>
+                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(58) | [Control.IsVisible(54) + Control.IsVisible(5408)]] + Control.HasFocus(9108)</visible></control>
                 </control>
                 <control type="group" id="91050">
                     <visible>Container.Content(episodes) | Container.Content(seasons)</visible>
                     <width>420</width><height>48</height>
-                    <control type="image"><width>420</width><height>48</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>[Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]] + !Control.HasFocus(9105)</visible></control>
-                    <control type="image"><left>0</left><top>10</top><width>3</width><height>28</height><texture colordiffuse="ms_focus">colors/white.png</texture><visible>[Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]] + !Control.HasFocus(9105)</visible></control>
                     <control type="button" id="9105">
                         <width>420</width><height>48</height><label/>
                         <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
                         <onup>9108</onup><ondown>9106</ondown>
                         <onclick>Skin.SetString(ms_view_episodes,53)</onclick>
                         <onclick>Skin.SetString(ms_ep_view,split)</onclick>
@@ -1168,22 +1296,21 @@
                         <onclick condition="Container.Content(seasons)">SetFocus(54)</onclick>
                     </control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_secondary">icons/phosphor/list.png</texture><visible>!Control.HasFocus(9105) + !Control.IsVisible(53) + ![Control.IsVisible(54) + Control.IsVisible(5403)]</visible></control>
-                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_focus">icons/phosphor/list.png</texture><visible>!Control.HasFocus(9105) + [Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]]</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_primary">icons/phosphor/list.png</texture><visible>!Control.HasFocus(9105) + [Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]]</visible></control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_cta_fg">icons/phosphor/list.png</texture><visible>Control.HasFocus(9105)</visible></control>
                     <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Elenco con Anteprima</label><visible>!Control.HasFocus(9105) + !Control.IsVisible(53) + ![Control.IsVisible(54) + Control.IsVisible(5403)]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>Elenco con Anteprima</label><visible>!Control.HasFocus(9105) + [Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>Elenco con Anteprima</label><visible>Control.HasFocus(9105)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>Elenco con Anteprima</label><visible>!Control.HasFocus(9105) + [Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]]</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Elenco con Anteprima</label><visible>Control.HasFocus(9105)</visible></control>
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]] + !Control.HasFocus(9105)</visible></control>
-                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_accent">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]] + Control.HasFocus(9105)</visible></control>
+                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(53) | [Control.IsVisible(54) + Control.IsVisible(5403)]] + Control.HasFocus(9105)</visible></control>
                 </control>
                 <control type="group" id="91060">
                     <visible>Container.Content(episodes) | Container.Content(seasons)</visible>
                     <width>420</width><height>48</height>
-                    <control type="image"><width>420</width><height>48</height><texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture><visible>[Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]] + !Control.HasFocus(9106)</visible></control>
-                    <control type="image"><left>0</left><top>10</top><width>3</width><height>28</height><texture colordiffuse="ms_focus">colors/white.png</texture><visible>[Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]] + !Control.HasFocus(9106)</visible></control>
                     <control type="button" id="9106">
                         <width>420</width><height>48</height><label/>
                         <texturefocus border="10">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
                         <onup>9105</onup><ondown>9109</ondown>
                         <onclick>Skin.SetString(ms_view_episodes,56)</onclick>
                         <onclick>Skin.SetString(ms_ep_view,timeline)</onclick>
@@ -1193,40 +1320,123 @@
                         <onclick condition="Container.Content(seasons)">SetFocus(54)</onclick>
                     </control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_secondary">icons/phosphor/timeline.png</texture><visible>!Control.HasFocus(9106) + !Control.IsVisible(56) + ![Control.IsVisible(54) + Control.IsVisible(5406)]</visible></control>
-                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_focus">icons/phosphor/timeline.png</texture><visible>!Control.HasFocus(9106) + [Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]]</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_text_primary">icons/phosphor/timeline.png</texture><visible>!Control.HasFocus(9106) + [Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]]</visible></control>
                     <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><texture colordiffuse="ms_cta_fg">icons/phosphor/timeline.png</texture><visible>Control.HasFocus(9106)</visible></control>
                     <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Episode Timeline</label><visible>!Control.HasFocus(9106) + !Control.IsVisible(56) + ![Control.IsVisible(54) + Control.IsVisible(5406)]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>Episode Timeline</label><visible>!Control.HasFocus(9106) + [Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]]</visible></control>
-                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_label_md</font><textcolor>ms_cta_fg</textcolor><label>Episode Timeline</label><visible>Control.HasFocus(9106)</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>Episode Timeline</label><visible>!Control.HasFocus(9106) + [Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]]</visible></control>
+                    <control type="label"><left>52</left><width>316</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Episode Timeline</label><visible>Control.HasFocus(9106)</visible></control>
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]] + !Control.HasFocus(9106)</visible></control>
-                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_accent">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]] + Control.HasFocus(9106)</visible></control>
+                    <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>[Control.IsVisible(56) | [Control.IsVisible(54) + Control.IsVisible(5406)]] + Control.HasFocus(9106)</visible></control>
                 </control>
-                <control type="radiobutton" id="9109">
+                <control type="group" id="91090">
                     <visible>Container.Content(episodes) | Container.Content(seasons)</visible>
-                    <width>420</width><height>48</height><radioposx>352</radioposx>
-                    <onup>9106</onup><ondown>3</ondown>
-                    <label>Protezione spoiler</label>
-                    <selected>Skin.HasSetting(ms_spoiler_guard)</selected>
-                    <onclick>Skin.ToggleSetting(ms_spoiler_guard)</onclick>
+                    <width>420</width><height>48</height>
+                    <control type="radiobutton" id="9109">
+                        <width>420</width><height>48</height><textoffsetx>52</textoffsetx><radioposx>352</radioposx>
+                        <textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor>
+                        <texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/>
+                        <include>MS_OptionsOnBack</include>
+                        <onup>9106</onup><ondown>3</ondown>
+                        <label/>
+                        <selected>Skin.HasSetting(ms_spoiler_guard)</selected>
+                        <onclick>Skin.ToggleSetting(ms_spoiler_guard)</onclick>
+                    </control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/eye_off.png</texture><visible>Skin.HasSetting(ms_spoiler_guard) + Control.HasFocus(9109)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/eye_off.png</texture><visible>Skin.HasSetting(ms_spoiler_guard) + !Control.HasFocus(9109)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/eye.png</texture><visible>!Skin.HasSetting(ms_spoiler_guard) + Control.HasFocus(9109)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/eye.png</texture><visible>!Skin.HasSetting(ms_spoiler_guard) + !Control.HasFocus(9109)</visible></control>
+                    <control type="label"><left>52</left><width>292</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Protezione spoiler</label><visible>Control.HasFocus(9109)</visible></control>
+                    <control type="label"><left>52</left><width>292</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Protezione spoiler</label><visible>!Control.HasFocus(9109)</visible></control>
                 </control>
 
-                <!-- ORDINA E FILTRA (strettamente contestuale! id=3 scroll + id=4 native togglebutton without double-toggle!) -->
-                <control type="label" id="9553"><width>420</width><height>36</height><textoffsetx>14</textoffsetx><textoffsety>8</textoffsety><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>ORDINA E FILTRA</label></control>
-                <control type="button" id="3"><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><scroll>true</scroll><font>ms_btn_md</font><label>Ordina</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onup condition="Container.Content(episodes) | Container.Content(seasons)">9109</onup><onup condition="[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)">9103</onup><onup>619</onup><ondown>4</ondown></control>
-                <control type="togglebutton" id="4"><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><font>ms_btn_md</font><label>Direzione: $LOCALIZE[584]</label><altlabel>Direzione: $LOCALIZE[585]</altlabel><usealttexture>Container.SortDirection(descending)</usealttexture><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><alttexturefocus border="10">ui/row_focus.png</alttexturefocus><alttexturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor></control>
-                <control type="button" id="19"><visible>!Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><font>ms_btn_md</font><label>Filtra</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor></control>
-                <control type="button" id="8"><visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><font>ms_btn_md</font><label>Cerca</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor></control>
-                <control type="button" id="10"><visible>!Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><font>ms_btn_md</font><label>Stato visione</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor></control>
+                <!-- MS-13.5g §2 & §3: Complete unbroken D-pad chains (ZERO freeze on id=4!) + version-independent explicit dark ms_cta_fg labels & icons on white focus across ALL native Kodi buttons! -->
+                <control type="image" id="9560"><width>420</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+                <control type="label" id="9553"><width>420</width><height>34</height><textoffsetx>14</textoffsetx><textoffsety>6</textoffsety><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>ORDINA E FILTRA</label></control>
+                <control type="group" id="9530">
+                    <width>420</width><height>48</height>
+                    <control type="button" id="3"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Ordina</label><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><include>MS_OptionsOnBack</include><onup condition="Container.Content(episodes) | Container.Content(seasons)">9109</onup><onup condition="[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)">9103</onup><onup>619</onup><ondown>4</ondown></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/sliders.png</texture><visible>Control.HasFocus(3)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/sliders.png</texture><visible>!Control.HasFocus(3)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Control.GetLabel(3)]</label><visible>Control.HasFocus(3)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[Control.GetLabel(3)]</label><visible>!Control.HasFocus(3)</visible></control>
+                </control>
+                <control type="group" id="9540">
+                    <width>420</width><height>48</height>
+                    <control type="togglebutton" id="4"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Direzione: $LOCALIZE[584]</label><altlabel>Direzione: $LOCALIZE[585]</altlabel><usealttexture>Container.SortDirection(descending)</usealttexture><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><alttexturefocus border="8">ui/cta_white.png</alttexturefocus><alttexturenofocus/><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><include>MS_OptionsOnBack</include><onup>3</onup><ondown condition="!Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)">19</ondown><ondown>619</ondown></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/arrow_down.png</texture><visible>Container.SortDirection(descending) + Control.HasFocus(4)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/arrow_down.png</texture><visible>Container.SortDirection(descending) + !Control.HasFocus(4)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/arrow_up.png</texture><visible>!Container.SortDirection(descending) + Control.HasFocus(4)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/arrow_up.png</texture><visible>!Container.SortDirection(descending) + !Control.HasFocus(4)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Direzione: $LOCALIZE[585]</label><visible>Container.SortDirection(descending) + Control.HasFocus(4)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Direzione: $LOCALIZE[585]</label><visible>Container.SortDirection(descending) + !Control.HasFocus(4)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Direzione: $LOCALIZE[584]</label><visible>!Container.SortDirection(descending) + Control.HasFocus(4)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Direzione: $LOCALIZE[584]</label><visible>!Container.SortDirection(descending) + !Control.HasFocus(4)</visible></control>
+                </control>
+                <control type="group" id="9519">
+                    <visible>!Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)</visible>
+                    <width>420</width><height>48</height>
+                    <control type="button" id="19"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Filtra</label><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><include>MS_OptionsOnBack</include><onup>4</onup><ondown condition="Container.Content(movies) | Container.Content(tvshows)">8</ondown><ondown>10</ondown></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/filter.png</texture><visible>Control.HasFocus(19)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/filter.png</texture><visible>!Control.HasFocus(19)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Control.GetLabel(19)]</label><visible>Control.HasFocus(19)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[Control.GetLabel(19)]</label><visible>!Control.HasFocus(19)</visible></control>
+                </control>
+                <control type="group" id="9508">
+                    <visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.Contains(Container.FolderPath,continue_watching)</visible>
+                    <width>420</width><height>48</height>
+                    <control type="button" id="8"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Cerca</label><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><include>MS_OptionsOnBack</include><onup>19</onup><ondown>10</ondown></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/search.png</texture><visible>Control.HasFocus(8)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/search.png</texture><visible>!Control.HasFocus(8)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Control.GetLabel(8)]</label><visible>Control.HasFocus(8)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[Control.GetLabel(8)]</label><visible>!Control.HasFocus(8)</visible></control>
+                </control>
+                <control type="group" id="9510">
+                    <visible>!Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)</visible>
+                    <width>420</width><height>48</height>
+                    <control type="button" id="10"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label>Stato visione</label><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor><include>MS_OptionsOnBack</include><onup condition="Container.Content(movies) | Container.Content(tvshows)">8</onup><onup>19</onup><ondown condition="Container.Content(movies) | Container.Content(tvshows)">9104</ondown><ondown>619</ondown></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/check_circle.png</texture><visible>Control.HasFocus(10)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/check_circle.png</texture><visible>!Control.HasFocus(10)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Control.GetLabel(10)]</label><visible>Control.HasFocus(10)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[Control.GetLabel(10)]</label><visible>!Control.HasFocus(10)</visible></control>
+                </control>
 
                 <!-- ESPLORA (SOLO in Film e Serie TV — MAI in Stagioni, Episodi o Continua!) -->
-                <control type="label" id="9554"><visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>36</height><textoffsetx>14</textoffsetx><textoffsety>8</textoffsety><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>ESPLORA</label></control>
-                <control type="button" id="9104"><visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><font>ms_btn_md</font><label>Generi</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onclick>ActivateWindow(Videos,$VAR[GenresPathVar],return)</onclick></control>
-                <control type="button" id="9112"><visible>Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><font>ms_btn_md</font><label>$LOCALIZE[31140]</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><onclick>ActivateWindow(Videos,videodb://movies/sets/,return)</onclick></control>
+                <control type="image" id="9561"><visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+                <control type="label" id="9554"><visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>34</height><textoffsetx>14</textoffsetx><textoffsety>6</textoffsety><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>ESPLORA</label></control>
+                <control type="group" id="91040">
+                    <visible>[Container.Content(movies) | Container.Content(tvshows)] + !String.Contains(Container.FolderPath,continue_watching)</visible>
+                    <width>420</width><height>48</height>
+                    <control type="button" id="9104"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label/><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><include>MS_OptionsOnBack</include><onup>10</onup><ondown condition="Container.Content(movies)">9112</ondown><ondown>619</ondown><onclick>ActivateWindow(Videos,$VAR[GenresPathVar],return)</onclick></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/film_strip.png</texture><visible>Control.HasFocus(9104)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/film_strip.png</texture><visible>!Control.HasFocus(9104)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Generi</label><visible>Control.HasFocus(9104)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>Generi</label><visible>!Control.HasFocus(9104)</visible></control>
+                </control>
+                <control type="group" id="91120">
+                    <visible>Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching)</visible>
+                    <width>420</width><height>48</height>
+                    <control type="button" id="9112"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label/><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><include>MS_OptionsOnBack</include><onup>9104</onup><ondown>619</ondown><onclick>ActivateWindow(Videos,videodb://movies/sets/,return)</onclick></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/layers.png</texture><visible>Control.HasFocus(9112)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_secondary">icons/phosphor/layers.png</texture><visible>!Control.HasFocus(9112)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>$LOCALIZE[31140]</label><visible>Control.HasFocus(9112)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31140]</label><visible>!Control.HasFocus(9112)</visible></control>
+                </control>
 
                 <!-- LIBRERIA -->
-                <control type="button" id="619"><width>420</width><height>48</height><align>left</align><textoffsetx>18</textoffsetx><font>ms_btn_md</font><label>Aggiorna libreria</label><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/><textcolor>ms_text_muted</textcolor><focusedcolor>ms_text_primary</focusedcolor><onclick>UpdateLibrary(video)</onclick></control>
+                <control type="image" id="9562"><width>420</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+                <control type="group" id="96190">
+                    <width>420</width><height>48</height>
+                    <control type="button" id="619"><width>420</width><height>48</height><align>left</align><textoffsetx>52</textoffsetx><font>ms_btn_md</font><label/><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus/><include>MS_OptionsOnBack</include><onup condition="Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching)">9112</onup><onup condition="Container.Content(tvshows) + !String.Contains(Container.FolderPath,continue_watching)">9104</onup><onup condition="!Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)">10</onup><onup>4</onup><ondown condition="Container.Content(episodes) | Container.Content(seasons)">9107</ondown><ondown condition="[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)">9101</ondown><ondown>3</ondown><onclick>UpdateLibrary(video)</onclick></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/refresh.png</texture><visible>Control.HasFocus(619)</visible></control>
+                    <control type="image"><left>16</left><top>13</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_muted">icons/phosphor/refresh.png</texture><visible>!Control.HasFocus(619)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>Aggiorna libreria</label><visible>Control.HasFocus(619)</visible></control>
+                    <control type="label"><left>52</left><width>352</width><height>48</height><font>ms_btn_md</font><textcolor>ms_text_muted</textcolor><label>Aggiorna libreria</label><visible>!Control.HasFocus(619)</visible></control>
+                </control>
             </control>
         </control>
+
+        <!-- MS-13.5b NEXT: Quick Jump Bar (Letter / Year) -->
+        <include>MS_JumpBar</include>
 
         <include>MS_Sidebar</include>
     </controls>

@@ -37,6 +37,12 @@
             <size>23</size>
         </font>
         <font>
+            <name>ms_brand_md</name>
+            <filename>PlusJakartaSans-Regular.ttf</filename>
+            <size>28</size>
+            <style>lighten</style>
+        </font>
+        <font>
             <name>ms_body_lg</name>
             <filename>PlusJakartaSans-Regular.ttf</filename>
             <size>25</size>
@@ -73,6 +79,11 @@
             <size>17</size>
         </font>
         <!-- MS-09.2 Unified Button Design System: Static Full-Hinted Medium (500), ZERO synthetic bold -->
+        <font>
+            <name>ms_nav_md</name>
+            <filename>PlusJakartaSans-Medium.ttf</filename>
+            <size>22</size>
+        </font>
         <font>
             <name>ms_btn_lg</name>
             <filename>PlusJakartaSans-Medium.ttf</filename>
@@ -128,12 +139,14 @@
         <font><name>ms_headline_md</name><filename>NotoSans-Regular.ttf</filename><size>30</size><style>bold</style><linespacing>1.18</linespacing></font>
         <font><name>ms_title_lg</name><filename>NotoSans-Regular.ttf</filename><size>26</size><style>bold</style></font>
         <font><name>ms_title_md</name><filename>NotoSans-Regular.ttf</filename><size>23</size><style>bold</style></font>
+        <font><name>ms_brand_md</name><filename>NotoSans-Regular.ttf</filename><size>28</size><style>lighten</style></font>
         <font><name>ms_body_lg</name><filename>NotoSans-Regular.ttf</filename><size>25</size><style>lighten</style><linespacing>1.32</linespacing></font>
         <font><name>ms_body_md</name><filename>NotoSans-Regular.ttf</filename><size>22</size><style>lighten</style><linespacing>1.34</linespacing></font>
         <font><name>ms_label_lg</name><filename>NotoSans-Regular.ttf</filename><size>22</size><style>bold</style></font>
         <font><name>ms_label_md</name><filename>NotoSans-Regular.ttf</filename><size>20</size><style>bold</style></font>
         <font><name>ms_label_sm</name><filename>NotoSans-Regular.ttf</filename><size>19</size><style>lighten</style></font>
         <font><name>ms_badge_bold</name><filename>NotoSans-Regular.ttf</filename><size>17</size><style>bold</style></font>
+        <font><name>ms_nav_md</name><filename>NotoSans-Regular.ttf</filename><size>22</size></font>
         <font><name>ms_btn_lg</name><filename>NotoSans-Regular.ttf</filename><size>21</size></font>
         <font><name>ms_btn_md</name><filename>NotoSans-Regular.ttf</filename><size>20</size></font>
         <font><name>ms_btn_sm</name><filename>NotoSans-Regular.ttf</filename><size>18</size></font>
@@ -152,12 +165,14 @@
         <font><name>ms_headline_md</name><filename>arial.ttf</filename><size>30</size><style>bold</style><linespacing>1.18</linespacing></font>
         <font><name>ms_title_lg</name><filename>arial.ttf</filename><size>26</size><style>bold</style></font>
         <font><name>ms_title_md</name><filename>arial.ttf</filename><size>23</size><style>bold</style></font>
+        <font><name>ms_brand_md</name><filename>arial.ttf</filename><size>28</size></font>
         <font><name>ms_body_lg</name><filename>arial.ttf</filename><size>25</size><linespacing>1.32</linespacing></font>
         <font><name>ms_body_md</name><filename>arial.ttf</filename><size>22</size><linespacing>1.34</linespacing></font>
         <font><name>ms_label_lg</name><filename>arial.ttf</filename><size>22</size><style>bold</style></font>
         <font><name>ms_label_md</name><filename>arial.ttf</filename><size>20</size><style>bold</style></font>
         <font><name>ms_label_sm</name><filename>arial.ttf</filename><size>19</size></font>
         <font><name>ms_badge_bold</name><filename>arial.ttf</filename><size>17</size><style>bold</style></font>
+        <font><name>ms_nav_md</name><filename>arial.ttf</filename><size>22</size></font>
         <font><name>ms_btn_lg</name><filename>arial.ttf</filename><size>21</size></font>
         <font><name>ms_btn_md</name><filename>arial.ttf</filename><size>20</size></font>
         <font><name>ms_btn_sm</name><filename>arial.ttf</filename><size>18</size></font>

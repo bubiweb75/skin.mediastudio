@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- MS-13.5a SHARED UI COMPONENTS — Unified Settings & Customization Design System
+         Single source of truth for Settings.xml, SkinSettings.xml, and future Full Kodi settings/hubs:
+         - Header: left=144, title ms_headline_lg, subtitle ms_label_md, divider y=116
+         - Left Nav Column: x=152, width=380, row height=54, itemgap=4 (step=58), icon 24x24 at x=168, textoffsetx=54, font=ms_btn_md
+         - Vertical Hairline Divider: x=556, y=136..1032
+         - Right Content Column: x=596, width=1276, action rows height=56, font=ms_btn_md -->
+
+    <include name="MS_SettingsHeader">
+        <param name="title">Impostazioni</param>
+        <param name="subtitle">MEDIA Studio v$INFO[System.AddonVersion(skin.mediastudio)] · Palette $VAR[ActiveThemeNameVar] · Profilo $VAR[PerfProfileLabelVar]</param>
+        <definition>
+            <control type="group">
+                <include>MS_SafeAreaHeaderAlign</include><top>30</top><width>1180</width><height>72</height>
+                <control type="label"><width>980</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><scroll>false</scroll><label>$PARAM[title]</label></control>
+                <control type="label"><top>44</top><width>1180</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_muted</textcolor><scroll>false</scroll><label>$PARAM[subtitle]</label></control>
+            </control>
+            <control type="label">
+                <left>1768</left><top>44</top><width>104</width><height>36</height>
+                <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[System.Time(HH:mm)]</label>
+            </control>
+            <control type="image"><left>152</left><top>116</top><width>1720</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+        </definition>
+    </include>
+
+    <include name="MS_SettingsDividerV">
+        <control type="image"><left>556</left><top>136</top><width>1</width><height>896</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+    </include>
+
+    <include name="MS_SettingsNavBtnStyle">
+        <width>380</width><height>54</height>
+        <align>left</align><aligny>center</aligny><textoffsetx>54</textoffsetx><scroll>false</scroll>
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+    </include>
+
+    <include name="MS_SettingsActionBtnStyle">
+        <width>1276</width><height>56</height>
+        <align>left</align><aligny>center</aligny><textoffsetx>20</textoffsetx><scroll>false</scroll>
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="10">ui/row_focus.png</texturefocus>
+        <texturenofocus/>
+    </include>
+
+    <include name="MS_SettingsPrimaryActionStyle">
+        <width>1276</width><height>60</height>
+        <align>left</align><aligny>center</aligny><textoffsetx>20</textoffsetx><scroll>false</scroll>
+        <font>ms_btn_md</font>
+        <textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
+        <disabledcolor>ms_text_disabled</disabledcolor>
+        <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
+        <texturenofocus border="8">ui/row_idle_subtle.png</texturenofocus>
+    </include>
+
+    <include name="MS_SettingsRadioStyle">
+        <width>1276</width><height>56</height>
+        <radioposx>1196</radioposx>
+        <font>ms_btn_md</font>
+    </include>
+</includes>

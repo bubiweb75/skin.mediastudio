@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1118">
+    <!-- MS-13.3: Customizable Sidebar Dialog (8 active sections: Show/Hide & Up/Down Reorder; Home locked visible; Settings/Exit pinned at bottom; unimplemented Full Kodi sections strictly hidden until MS-13.6) -->
+    <defaultcontrol always="true">11811</defaultcontrol>
+    <onload>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_init)</onload>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="d9000000">colors/white.png</texture>
+        </control>
+
+        <control type="group">
+            <left>380</left><top>88</top><width>1160</width><height>904</height>
+            <control type="image"><width>1160</width><height>904</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>1160</width><height>904</height><texture border="16" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <control type="label"><left>48</left><top>32</top><width>900</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31180]</label></control>
+            <control type="label"><left>48</left><top>80</top><width>1064</width><height>26</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31181]</label></control>
+            <control type="image"><left>48</left><top>118</top><width>1064</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <control type="label"><left>56</left><top>132</top><width>580</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31183]</label></control>
+            <control type="label"><left>668</left><top>132</top><width>140</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31184]</label></control>
+            <control type="label"><left>824</left><top>132</top><width>280</width><height>22</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31185]</label></control>
+
+            <!-- ROW 1 -->
+            <control type="group">
+                <left>48</left><top>162</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11811) | Control.HasFocus(11812) | Control.HasFocus(11813)</visible></control>
+                <control type="radiobutton" id="11811"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>1. $VAR[SidebarSlotLabel1]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb1_hide)</selected><ondown>11821</ondown><onright>11812</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=1)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive1]</texture></control>
+                <control type="button" id="11812"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><ondown>11822</ondown><onleft>11811</onleft><onright>11813</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=1,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11813"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><ondown>11823</ondown><onleft>11812</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=1,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus1]</label></control>
+            </control>
+
+            <!-- ROW 2 -->
+            <control type="group">
+                <left>48</left><top>230</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11821) | Control.HasFocus(11822) | Control.HasFocus(11823)</visible></control>
+                <control type="radiobutton" id="11821"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>2. $VAR[SidebarSlotLabel2]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb2_hide)</selected><onup>11811</onup><ondown>11831</ondown><onright>11822</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=2)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive2]</texture></control>
+                <control type="button" id="11822"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11812</onup><ondown>11832</ondown><onleft>11821</onleft><onright>11823</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=2,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11823"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11813</onup><ondown>11833</ondown><onleft>11822</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=2,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus2]</label></control>
+            </control>
+
+            <!-- ROW 3 -->
+            <control type="group">
+                <left>48</left><top>298</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11831) | Control.HasFocus(11832) | Control.HasFocus(11833)</visible></control>
+                <control type="radiobutton" id="11831"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>3. $VAR[SidebarSlotLabel3]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb3_hide)</selected><onup>11821</onup><ondown>11841</ondown><onright>11832</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=3)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive3]</texture></control>
+                <control type="button" id="11832"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11822</onup><ondown>11842</ondown><onleft>11831</onleft><onright>11833</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=3,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11833"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11823</onup><ondown>11843</ondown><onleft>11832</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=3,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus3]</label></control>
+            </control>
+
+            <!-- ROW 4 -->
+            <control type="group">
+                <left>48</left><top>366</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11841) | Control.HasFocus(11842) | Control.HasFocus(11843)</visible></control>
+                <control type="radiobutton" id="11841"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>4. $VAR[SidebarSlotLabel4]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb4_hide)</selected><onup>11831</onup><ondown>11851</ondown><onright>11842</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=4)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive4]</texture></control>
+                <control type="button" id="11842"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11832</onup><ondown>11852</ondown><onleft>11841</onleft><onright>11843</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=4,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11843"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11833</onup><ondown>11853</ondown><onleft>11842</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=4,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus4]</label></control>
+            </control>
+
+            <!-- ROW 5 -->
+            <control type="group">
+                <left>48</left><top>434</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11851) | Control.HasFocus(11852) | Control.HasFocus(11853)</visible></control>
+                <control type="radiobutton" id="11851"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>5. $VAR[SidebarSlotLabel5]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb5_hide)</selected><onup>11841</onup><ondown>11861</ondown><onright>11852</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=5)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive5]</texture></control>
+                <control type="button" id="11852"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11842</onup><ondown>11862</ondown><onleft>11851</onleft><onright>11853</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=5,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11853"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11843</onup><ondown>11863</ondown><onleft>11852</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=5,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus5]</label></control>
+            </control>
+
+            <!-- ROW 6 -->
+            <control type="group">
+                <left>48</left><top>502</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11861) | Control.HasFocus(11862) | Control.HasFocus(11863)</visible></control>
+                <control type="radiobutton" id="11861"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>6. $VAR[SidebarSlotLabel6]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb6_hide)</selected><onup>11851</onup><ondown>11871</ondown><onright>11862</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=6)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive6]</texture></control>
+                <control type="button" id="11862"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11852</onup><ondown>11872</ondown><onleft>11861</onleft><onright>11863</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=6,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11863"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11853</onup><ondown>11873</ondown><onleft>11862</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=6,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus6]</label></control>
+            </control>
+
+            <!-- ROW 7 -->
+            <control type="group">
+                <left>48</left><top>570</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11871) | Control.HasFocus(11872) | Control.HasFocus(11873)</visible></control>
+                <control type="radiobutton" id="11871"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>7. $VAR[SidebarSlotLabel7]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb7_hide)</selected><onup>11861</onup><ondown>11881</ondown><onright>11872</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=7)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive7]</texture></control>
+                <control type="button" id="11872"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11862</onup><ondown>11882</ondown><onleft>11871</onleft><onright>11873</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=7,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11873"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11863</onup><ondown>11883</ondown><onleft>11872</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=7,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus7]</label></control>
+            </control>
+
+            <!-- ROW 8 -->
+            <control type="group">
+                <left>48</left><top>638</top><width>1064</width><height>62</height>
+                <control type="image"><width>1064</width><height>60</height><texture border="10" colordiffuse="3310141e">ui/fill_r10.png</texture><visible>Control.HasFocus(11881) | Control.HasFocus(11882) | Control.HasFocus(11883)</visible></control>
+                <control type="radiobutton" id="11881"><left>0</left><top>2</top><width>596</width><height>56</height><radioposx>524</radioposx><textoffsetx>58</textoffsetx><font>ms_btn_md</font><label>8. $VAR[SidebarSlotLabel8]</label><textcolor>ms_text_primary</textcolor><selected>!Skin.HasSetting(ms_sb8_hide)</selected><onup>11871</onup><ondown>11891</ondown><onright>11882</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_toggle,slot=8)</onclick></control>
+                <control type="image"><left>18</left><top>16</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">$VAR[SidebarSlotIconActive8]</texture></control>
+                <control type="button" id="11882"><left>614</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11872</onup><ondown>11891</ondown><onleft>11881</onleft><onright>11883</onright><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=8,dir=up)</onclick></control>
+                <control type="image"><left>629</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_up.png</texture></control>
+                <control type="button" id="11883"><left>674</left><top>5</top><width>50</width><height>50</height><label/><texturefocus border="10">ui/btn_glass_focus.png</texturefocus><texturenofocus border="10" colordiffuse="9910141e">ui/fill_r10.png</texturenofocus><onup>11873</onup><ondown>11892</ondown><onleft>11882</onleft><onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_move,slot=8,dir=down)</onclick></control>
+                <control type="image"><left>689</left><top>20</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ddffffff">icons/phosphor/arrow_down.png</texture></control>
+                <control type="label"><left>756</left><top>0</top><width>292</width><height>60</height><align>right</align><aligny>center</aligny><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[SidebarSlotStatus8]</label></control>
+            </control>
+
+            <!-- Notice on upcoming Full Kodi sections (kept hidden & non-activatable until implemented) -->
+            <control type="textbox">
+                <left>48</left><top>714</top><width>1064</width><height>54</height>
+                <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><autoscroll>false</autoscroll>
+                <label>$LOCALIZE[31191]</label>
+            </control>
+
+            <control type="image"><left>48</left><top>780</top><width>1064</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <control type="grouplist" id="11890">
+                <left>48</left><top>804</top><width>1064</width><height>54</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <onup>11881</onup>
+                <control type="button" id="11891">
+                    <include>MS_BtnAdaptiveGlassStyle</include><label>$LOCALIZE[31182]</label>
+                    <onclick>RunScript(special://skin/scripts/ms_actions.py,action=sidebar_reset)</onclick>
+                </control>
+                <control type="button" id="11892">
+                    <include>MS_BtnAdaptivePrimaryStyle</include><label>$LOCALIZE[31189]</label>
+                    <onclick>Close</onclick>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

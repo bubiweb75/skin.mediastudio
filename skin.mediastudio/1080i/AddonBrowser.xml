@@ -18,15 +18,14 @@
 
             <!-- Pulsante icon-only Opzioni Add-on -->
             <control type="button" id="9599">
-                <left>1408</left><top>44</top><width>48</width><height>48</height><label/>
-                <texturefocus border="10">ui/btn_icon_focus.png</texturefocus><texturenofocus/>
+                <left>1700</left><top>42</top><width>48</width><height>48</height><label/>
+                <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus>
                 <onleft>50</onleft><onright>9500</onright><ondown>50</ondown>
                 <onclick>SetFocus(9500)</onclick>
             </control>
-            <control type="image"><left>1419</left><top>55</top><width>26</width><height>26</height><texture colordiffuse="ms_text_primary">icons/phosphor/options.png</texture></control>
+            <control type="image"><left>1711</left><top>53</top><width>26</width><height>26</height><texture colordiffuse="ms_text_primary">icons/phosphor/options.png</texture></control>
 
-            <control type="label"><left>1520</left><top>48</top><width>260</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>[B]MEDIA[/B] [COLOR ffd6dce8]Studio[/COLOR]</label><visible>!ControlGroup(9000).HasFocus</visible></control>
-            <control type="label"><left>1780</left><top>48</top><width>96</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
+            <control type="label"><left>1768</left><top>44</top><width>104</width><height>36</height><align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
 
             <!-- Lista principale Add-on (id="50") a sinistra -->
             <control type="list" id="50">
@@ -78,19 +77,20 @@
             <visible>ControlGroup(9500).HasFocus</visible>
         </control>
         <control type="group" id="9499">
-            <left>1520</left><top>0</top><width>400</width><height>1080</height>
+            <left>1488</left><top>0</top><width>432</width><height>1080</height>
             <visible>ControlGroup(9500).HasFocus</visible>
-            <control type="image"><width>400</width><height>1080</height><texture colordiffuse="ff0a0c12">colors/white.png</texture></control>
-            <control type="image"><width>1</width><height>1080</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
-            <control type="label"><left>32</left><top>40</top><width>336</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Opzioni Add-on</label></control>
+            <control type="image"><left>0</left><top>16</top><width>416</width><height>1048</height><texture border="12">ui/glass_drawer.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><left>0</left><top>16</top><width>416</width><height>1048</height><texture border="12" colordiffuse="ff0c0c0e">ui/glass_drawer.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="label"><left>28</left><top>44</top><width>360</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Opzioni Add-on</label></control>
+            <control type="image"><left>28</left><top>96</top><width>360</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
             <control type="grouplist" id="9500">
-                <left>24</left><top>116</top><width>352</width><height>900</height>
-                <orientation>vertical</orientation><itemgap>10</itemgap>
+                <left>24</left><top>116</top><width>368</width><height>900</height>
+                <orientation>vertical</orientation><itemgap>8</itemgap>
                 <onleft>50</onleft><onback>50</onback><onup>9500</onup><ondown>9500</ondown>
-                <control type="button" id="9"><width>352</width><height>52</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[24034]</label><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
-                <control type="radiobutton" id="7"><visible>Control.IsEnabled(7)</visible><width>352</width><height>52</height><radioposx>282</radioposx><label>$LOCALIZE[25001]</label></control>
-                <control type="radiobutton" id="8"><visible>Control.IsEnabled(8)</visible><width>352</width><height>52</height><radioposx>282</radioposx><label>$LOCALIZE[24999]</label></control>
-                <control type="button" id="5"><width>352</width><height>52</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_title_md</font><label>$LOCALIZE[10004]</label><textcolor>ms_text_primary</textcolor><texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus></control>
+                <control type="button" id="9"><width>368</width><height>48</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>$LOCALIZE[24034]</label><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus><texturenofocus/></control>
+                <control type="radiobutton" id="7"><visible>Control.IsEnabled(7)</visible><width>368</width><height>48</height><textoffsetx>20</textoffsetx><radioposx>300</radioposx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus><texturenofocus/><label>$LOCALIZE[25001]</label></control>
+                <control type="radiobutton" id="8"><visible>Control.IsEnabled(8)</visible><width>368</width><height>48</height><textoffsetx>20</textoffsetx><radioposx>300</radioposx><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus><texturenofocus/><label>$LOCALIZE[24999]</label></control>
+                <control type="button" id="5"><width>368</width><height>48</height><align>left</align><textoffsetx>20</textoffsetx><font>ms_btn_md</font><label>$LOCALIZE[10004]</label><textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus><texturenofocus/></control>
             </control>
         </control>
 

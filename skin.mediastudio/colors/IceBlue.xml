@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
-    <!-- MEDIA Studio 0.9.0-beta Theme Engine — Palette: Ice Blue -->
+    <!-- MEDIA Studio v1.1.0 Theme Engine — Palette: Ice Blue (Crisp Glacial Cyan, clearly distinct from Royal Blue on OLED) -->
     <!-- Core OLED Surfaces -->
     <color name="ms_bg_base">ff000000</color>
     <color name="ms_bg_low">ff0a0c12</color>
@@ -9,26 +9,26 @@
     <color name="ms_bg_highest">ff252a3a</color>
 
     <!-- Centralized Dynamic Theme Tokens -->
-    <color name="ms_accent">ff0284c7</color>
-    <color name="ms_accent_light">ff7dd3fc</color>
-    <color name="ms_accent_dark">ff0369a1</color>
-    <color name="ms_royal_blue">ff0284c7</color>
-    <color name="ms_focus">ff7dd3fc</color>
-    <color name="ms_active_bg">ff0c2d48</color>
-    <color name="ms_selected_bg">ff0c2d48</color>
-    <color name="ms_selected_text">ffe0f2fe</color>
-    <color name="ms_progress">ff38bdf8</color>
-    <color name="ms_progress_focus">ff7dd3fc</color>
-    <color name="ms_glow">ff0ea5e9</color>
-    <color name="ms_inprogress_blue">ff38bdf8</color>
+    <color name="ms_accent">ff06b6d4</color>
+    <color name="ms_accent_light">ff67e8f9</color>
+    <color name="ms_accent_dark">ff0891b2</color>
+    <color name="ms_royal_blue">ff06b6d4</color>
+    <color name="ms_focus">ffa5f3fc</color>
+    <color name="ms_active_bg">ff083344</color>
+    <color name="ms_selected_bg">ff083344</color>
+    <color name="ms_selected_text">ffcffafe</color>
+    <color name="ms_progress">ff22d3ee</color>
+    <color name="ms_progress_focus">ff67e8f9</color>
+    <color name="ms_glow">ff06b6d4</color>
+    <color name="ms_inprogress_blue">ff22d3ee</color>
 
     <!-- Alpha variants for Ambient Glow 2.0 & Perimeter Focus Glow -->
-    <color name="ms_glow_25">220ea5e9</color>
-    <color name="ms_glow_50">3b0ea5e9</color>
-    <color name="ms_glow_75">550ea5e9</color>
-    <color name="ms_glow_100">720ea5e9</color>
-    <color name="ms_focus_glow">aa0ea5e9</color>
-    <color name="ms_active_soft">550284c7</color>
+    <color name="ms_glow_25">2206b6d4</color>
+    <color name="ms_glow_50">3b06b6d4</color>
+    <color name="ms_glow_75">5506b6d4</color>
+    <color name="ms_glow_100">7206b6d4</color>
+    <color name="ms_focus_glow">aa06b6d4</color>
+    <color name="ms_active_soft">5506b6d4</color>
 
     <!-- Apple TV Primary CTA Tokens (Crisp White Fill + Dark Ink) -->
     <color name="ms_cta_bg">ffffffff</color>

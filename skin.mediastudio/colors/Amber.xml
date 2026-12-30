@@ -3,10 +3,10 @@
     <!-- MEDIA Studio 0.9.0-beta Theme Engine — Palette: Amber -->
     <!-- Core OLED Surfaces -->
     <color name="ms_bg_base">ff000000</color>
-    <color name="ms_bg_low">ff0a0c12</color>
-    <color name="ms_bg_surface">ff12151e</color>
-    <color name="ms_bg_high">ff1b1f2c</color>
-    <color name="ms_bg_highest">ff252a3a</color>
+    <color name="ms_bg_low">ff0b0b0d</color>
+    <color name="ms_bg_surface">ff141417</color>
+    <color name="ms_bg_high">ff1e1e22</color>
+    <color name="ms_bg_highest">ff2a2a2f</color>
 
     <!-- Centralized Dynamic Theme Tokens -->
     <color name="ms_accent">ffd97706</color>

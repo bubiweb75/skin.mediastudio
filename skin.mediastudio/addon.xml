@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.mediastudio" version="1.0.0" name="MEDIA Studio" provider-name="MEDIA Studio">
+<addon id="skin.mediastudio" version="1.1.0~beta10" name="MEDIA Studio" provider-name="MEDIA Studio">
     <requires>
         <import addon="xbmc.gui" version="5.18.0"/>
     </requires>
@@ -23,6 +23,6 @@
         <summary lang="en_GB">MEDIA Studio — Premium Pure Black OLED cinematic skin for Kodi 22</summary>
         <description lang="it_IT">MEDIA Studio è una skin nativa XML per Kodi 22 (Piers) progettata per TV OLED 4K e navigazione D-pad da telecomando: sfondo Pure Black OLED, Theme Engine con 8 palette e colore HEX personalizzato, Home configurabile a 8 righe, caroselli Exact-Fit con indicatori OLED Glass, esperienza Serie TV dedicata, Collection Studio e Player OSD HDR/Dolby Vision-safe con timeline interattiva e capitoli reali.</description>
         <description lang="en_GB">MEDIA Studio is a native XML skin for Kodi 22 (Piers) crafted for 4K OLED TVs and D-pad remote navigation: Pure Black OLED canvas, Theme Engine with 8 curated palettes and custom HEX accent, 8-row customizable Home, Exact-Fit carousels with OLED Glass chevrons, dedicated TV Shows &amp; Seasons experience, Collection Studio, and HDR/Dolby Vision-safe Player OSD with interactive timeline and real chapters.</description>
-        <news>v1.0.0 (MS-12): First stable release of MEDIA Studio for Kodi 22 (Piers), promoted without UI or functional changes from v1.0.0-RC1 (35/35 cumulative Sony Bravia XR-55A80J OLED 4K verification checks PASS). Features Pure Black OLED &amp; OLED Glass design, Theme Engine (8 palettes + custom HEX + 5 Ambient Glow levels), 8-row customizable Home, Exact-Fit carousels, dedicated TV Shows/Seasons/Episodes views with Spoiler Guard, Collection Studio, Apple TV-style HDR/Dolby Vision-safe Player OSD with interactive D-pad timeline and real chapters, Kodi 22 Weather and Up Next compatibility, complete IT/EN localization, and full kodi-addon-checker compliance.</news>
+        <news>v1.1.0+beta.3 (MS-13.5d Final TV Edition Candidate): All 9 Bravia QA fixes (seamless Bias Light in Movie/TV Detail, normalized Dolby Atmos/DTS:X/DTS-HD MA/DD+/DD/DTS audio badges, refined bright-fanart readability, halo-free Weather header matching logo/clock, Home Back->Sidebar->ShutdownMenu flow, monotonic rapid Next/Prev Chapter stepper, adaptive Movies/TV/Collections Cinematic layout preserving TV progress bar, floating rounded Jump Bar w/ full container index and zero overlaps, Episode header cleanup); Satin Silver Brand Refresh preserving exact original SVG vector geometry; centralized 3-level Abyss Cinematic Motion Engine (Off/Standard/Cinematic default, reversible 2-3% artwork-only focus scale, coordinated Home/Detail/Library/OSD/Dialog transitions); full Next Logo Verdict (dimensions/aspect/transparency/luma + JSON cache + auto text fallback) and idle CPU optimizations.</news>
     </extension>
 </addon>

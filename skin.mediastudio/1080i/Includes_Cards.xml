@@ -32,6 +32,7 @@
             </itemlayout>
             <focusedlayout width="420" height="284">
                 <control type="group">
+                    <include>MS_MotionCardFocus</include>
                     <control type="image">
                         <left>0</left><top>0</top><width>420</width><height>247</height>
                         <texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture>
@@ -74,45 +75,11 @@
         </definition>
     </include>
 
-    <!-- Card Poster Verticale 2:3 — Griglia Libreria 7 colonne (7 x 244 = 1708px, poster 220x330 = 2:3 esatto, 2 righe = 836px!) -->
+    <!-- Card Poster Verticale 2:3 — Griglia Libreria 7 colonne (7 x 244 = 1708px, poster 220x330 = 2:3 esatto, 2 righe = 836px! MS-13.5k: zero ghost card on empty/parent items!) -->
     <include name="MS_CardPoster">
         <itemlayout width="244" height="418">
-            <control type="image"><left>12</left><top>12</top><width>220</width><height>330</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
-            <control type="image">
-                <left>12</left><top>12</top><width>220</width><height>330</height>
-                <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
-                <aspectratio scalediffuse="false">scale</aspectratio>
-            </control>
-            <control type="image">
-                <left>98</left><top>153</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
-                <texture colordiffuse="ms_text_muted">icons/phosphor_lg/movies.png</texture>
-                <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
-            </control>
             <control type="group">
-                <visible>ListItem.IsCollection | Container.Content(sets)</visible>
-                <left>20</left><top>20</top><width>32</width><height>32</height>
-                <control type="image"><width>32</width><height>32</height><texture>ui/badge_circle.png</texture></control>
-                <control type="image"><left>6</left><top>6</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
-            </control>
-            <include content="MS_WatchIndicator"><param name="x" value="190"/><param name="y" value="20"/></include>
-            <control type="label">
-                <left>12</left><top>350</top><width>220</width><height>30</height>
-                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-                <label>$INFO[ListItem.Title]</label>
-            </control>
-            <control type="label">
-                <left>12</left><top>380</top><width>220</width><height>24</height>
-                <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
-                <label>$VAR[PosterSublineVar]</label>
-            </control>
-        </itemlayout>
-        <focusedlayout width="244" height="418">
-            <control type="group">
-                <control type="image">
-                    <left>0</left><top>0</top><width>244</width><height>354</height>
-                    <texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture>
-                    <visible>Control.HasFocus(50) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible>
-                </control>
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
                 <control type="image"><left>12</left><top>12</top><width>220</width><height>330</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
                 <control type="image">
                     <left>12</left><top>12</top><width>220</width><height>330</height>
@@ -121,7 +88,7 @@
                 </control>
                 <control type="image">
                     <left>98</left><top>153</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
-                    <texture colordiffuse="ms_focus">icons/phosphor_lg/movies.png</texture>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/movies.png</texture>
                     <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
                 </control>
                 <control type="group">
@@ -131,26 +98,67 @@
                     <control type="image"><left>6</left><top>6</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
                 </control>
                 <include content="MS_WatchIndicator"><param name="x" value="190"/><param name="y" value="20"/></include>
-                <control type="image">
-                    <left>9</left><top>9</top><width>226</width><height>336</height>
-                    <texture border="20">ui/ring_poster_sep.png</texture>
-                    <visible>Control.HasFocus(50)</visible>
+                <control type="label">
+                    <left>12</left><top>350</top><width>220</width><height>30</height>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <label>$INFO[ListItem.Title]</label>
                 </control>
-                <control type="image">
-                    <left>9</left><top>9</top><width>226</width><height>336</height>
-                    <texture border="20" colordiffuse="ms_focus">ui/ring_poster.png</texture>
-                    <visible>Control.HasFocus(50)</visible>
+                <control type="label">
+                    <left>12</left><top>380</top><width>220</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <label>$VAR[PosterSublineVar]</label>
                 </control>
             </control>
-            <control type="label">
-                <left>12</left><top>350</top><width>220</width><height>30</height>
-                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-                <label>$INFO[ListItem.Title]</label>
-            </control>
-            <control type="label">
-                <left>12</left><top>380</top><width>220</width><height>24</height>
-                <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
-                <label>$VAR[PosterSublineVar]</label>
+        </itemlayout>
+        <focusedlayout width="244" height="418">
+            <control type="group">
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                <control type="group">
+                    <include>MS_MotionCardFocus</include>
+                    <control type="image">
+                        <left>0</left><top>0</top><width>244</width><height>354</height>
+                        <texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture>
+                        <visible>Control.HasFocus(50) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible>
+                    </control>
+                    <control type="image"><left>12</left><top>12</top><width>220</width><height>330</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
+                    <control type="image">
+                        <left>12</left><top>12</top><width>220</width><height>330</height>
+                        <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                    </control>
+                    <control type="image">
+                        <left>98</left><top>153</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_focus">icons/phosphor_lg/movies.png</texture>
+                        <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+                    </control>
+                    <control type="group">
+                        <visible>ListItem.IsCollection | Container.Content(sets)</visible>
+                        <left>20</left><top>20</top><width>32</width><height>32</height>
+                        <control type="image"><width>32</width><height>32</height><texture>ui/badge_circle.png</texture></control>
+                        <control type="image"><left>6</left><top>6</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
+                    </control>
+                    <include content="MS_WatchIndicator"><param name="x" value="190"/><param name="y" value="20"/></include>
+                    <control type="image">
+                        <left>9</left><top>9</top><width>226</width><height>336</height>
+                        <texture border="20">ui/ring_poster_sep.png</texture>
+                        <visible>Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="image">
+                        <left>9</left><top>9</top><width>226</width><height>336</height>
+                        <texture border="20" colordiffuse="ms_focus">ui/ring_poster.png</texture>
+                        <visible>Control.HasFocus(50)</visible>
+                    </control>
+                </control>
+                <control type="label">
+                    <left>12</left><top>350</top><width>220</width><height>30</height>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <label>$INFO[ListItem.Title]</label>
+                </control>
+                <control type="label">
+                    <left>12</left><top>380</top><width>220</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <label>$VAR[PosterSublineVar]</label>
+                </control>
             </control>
         </focusedlayout>
     </include>
@@ -181,6 +189,7 @@
             </itemlayout>
             <focusedlayout width="240" height="388">
                 <control type="group">
+                    <include>MS_MotionCardFocus</include>
                     <control type="image">
                         <left>0</left><top>0</top><width>240</width><height>351</height>
                         <texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture>
@@ -219,40 +228,11 @@
         </definition>
     </include>
 
-    <!-- Card Poster Ottimizzata per Vista Cinematica (51) — 7 x 240 = 1680px, poster 218x327 = 2:3 esatto, zero barre ridondanti! -->
+    <!-- Card Poster Ottimizzata per Vista Cinematica (51) — 7 x 240 = 1680px, poster 218x327 = 2:3 esatto, zero ghost card on empty/parent items! -->
     <include name="MS_CardPosterCinematic">
         <itemlayout width="240" height="422">
-            <control type="image"><left>11</left><top>14</top><width>218</width><height>327</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
-            <control type="image">
-                <left>11</left><top>14</top><width>218</width><height>327</height>
-                <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
-                <aspectratio scalediffuse="false">scale</aspectratio>
-            </control>
             <control type="group">
-                <visible>ListItem.IsCollection | Container.Content(sets)</visible>
-                <left>19</left><top>22</top><width>32</width><height>32</height>
-                <control type="image"><width>32</width><height>32</height><texture>ui/badge_circle.png</texture></control>
-                <control type="image"><left>6</left><top>6</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
-            </control>
-            <include content="MS_WatchIndicator"><param name="x" value="187"/><param name="y" value="22"/></include>
-            <control type="label">
-                <left>11</left><top>351</top><width>218</width><height>30</height>
-                <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor>
-                <label>$INFO[ListItem.Title]</label>
-            </control>
-            <control type="label">
-                <left>11</left><top>381</top><width>218</width><height>24</height>
-                <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
-                <label>$VAR[PosterSublineVar]</label>
-            </control>
-        </itemlayout>
-        <focusedlayout width="240" height="422">
-            <control type="group">
-                <control type="image">
-                    <left>0</left><top>2</top><width>240</width><height>351</height>
-                    <texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture>
-                    <visible>Control.HasFocus(51) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible>
-                </control>
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
                 <control type="image"><left>11</left><top>14</top><width>218</width><height>327</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
                 <control type="image">
                     <left>11</left><top>14</top><width>218</width><height>327</height>
@@ -266,26 +246,62 @@
                     <control type="image"><left>6</left><top>6</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
                 </control>
                 <include content="MS_WatchIndicator"><param name="x" value="187"/><param name="y" value="22"/></include>
-                <control type="image">
-                    <left>8</left><top>11</top><width>224</width><height>333</height>
-                    <texture border="20">ui/ring_poster_sep.png</texture>
-                    <visible>Control.HasFocus(51)</visible>
+                <control type="label">
+                    <left>11</left><top>351</top><width>218</width><height>30</height>
+                    <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor>
+                    <label>$INFO[ListItem.Title]</label>
                 </control>
-                <control type="image">
-                    <left>8</left><top>11</top><width>224</width><height>333</height>
-                    <texture border="20" colordiffuse="ms_focus">ui/ring_poster.png</texture>
-                    <visible>Control.HasFocus(51)</visible>
+                <control type="label">
+                    <left>11</left><top>381</top><width>218</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <label>$VAR[PosterSublineVar]</label>
                 </control>
             </control>
-            <control type="label">
-                <left>11</left><top>351</top><width>218</width><height>30</height>
-                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-                <label>$INFO[ListItem.Title]</label>
-            </control>
-            <control type="label">
-                <left>11</left><top>381</top><width>218</width><height>24</height>
-                <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
-                <label>$VAR[PosterSublineVar]</label>
+        </itemlayout>
+        <focusedlayout width="240" height="422">
+            <control type="group">
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                <control type="group">
+                    <include>MS_MotionCardFocus</include>
+                    <control type="image">
+                        <left>0</left><top>2</top><width>240</width><height>351</height>
+                        <texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture>
+                        <visible>Control.HasFocus(51) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible>
+                    </control>
+                    <control type="image"><left>11</left><top>14</top><width>218</width><height>327</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
+                    <control type="image">
+                        <left>11</left><top>14</top><width>218</width><height>327</height>
+                        <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                    </control>
+                    <control type="group">
+                        <visible>ListItem.IsCollection | Container.Content(sets)</visible>
+                        <left>19</left><top>22</top><width>32</width><height>32</height>
+                        <control type="image"><width>32</width><height>32</height><texture>ui/badge_circle.png</texture></control>
+                        <control type="image"><left>6</left><top>6</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
+                    </control>
+                    <include content="MS_WatchIndicator"><param name="x" value="187"/><param name="y" value="22"/></include>
+                    <control type="image">
+                        <left>8</left><top>11</top><width>224</width><height>333</height>
+                        <texture border="20">ui/ring_poster_sep.png</texture>
+                        <visible>Control.HasFocus(51)</visible>
+                    </control>
+                    <control type="image">
+                        <left>8</left><top>11</top><width>224</width><height>333</height>
+                        <texture border="20" colordiffuse="ms_focus">ui/ring_poster.png</texture>
+                        <visible>Control.HasFocus(51)</visible>
+                    </control>
+                </control>
+                <control type="label">
+                    <left>11</left><top>351</top><width>218</width><height>30</height>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <label>$INFO[ListItem.Title]</label>
+                </control>
+                <control type="label">
+                    <left>11</left><top>381</top><width>218</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <label>$VAR[PosterSublineVar]</label>
+                </control>
             </control>
         </focusedlayout>
     </include>

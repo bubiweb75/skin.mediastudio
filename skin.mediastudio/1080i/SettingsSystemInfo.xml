@@ -18,8 +18,7 @@
             </control>
             <control type="image"><left>58</left><top>50</top><width>28</width><height>28</height><texture colordiffuse="ms_text_primary">icons/phosphor/arrow_left.png</texture></control>
             <control type="label"><left>116</left><top>38</top><width>900</width><height>48</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[130]</label></control>
-            <control type="label"><left>1520</left><top>44</top><width>260</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>[B]MEDIA[/B] [COLOR ffd6dce8]Studio[/COLOR]</label></control>
-            <control type="label"><left>1780</left><top>44</top><width>96</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
+            <control type="label"><left>1768</left><top>44</top><width>104</width><height>36</height><align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
 
             <!-- Pannello SX: Sezioni SystemInfo (IDs 95, 94, 96, 97, 98, 99, 100, 101) -->
             <control type="image"><left>48</left><top>116</top><width>396</width><height>916</height><texture border="16">ui/glass_modal.png</texture></control>

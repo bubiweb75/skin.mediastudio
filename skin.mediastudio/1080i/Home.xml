@@ -3,6 +3,7 @@
     <!-- MS-10.3: Real Vertical Scrolling Home (8 Configurable Library Rows) + Apple TV Cinematic Hero + Zero-Clipping Glass Sidebar + Kodi 22 Weather Header -->
     <defaultcontrol always="true">9011</defaultcontrol>
     <onload condition="!String.IsEmpty(Weather.Plugin) + !Weather.IsFetched">Weather.Refresh</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(ms_monitor_alive))">RunScript(special://skin/scripts/ms_monitor.py)</onload>
     <controls>
         <!-- Canvas Pure Black OLED -->
         <control type="image">
@@ -10,27 +11,58 @@
             <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
         </control>
 
-        <!-- Dynamic Full-Bleed Fanart Backdrop with Cinematic Crossfade -->
+        <!-- Dynamic Full-Bleed Fanart Backdrop (MS-13.5e §9: Calibrated Crossfade — Standard 250ms / Cinematic 650ms x Speed, Off/Light 1ms zero-flash!) -->
         <control type="image">
-            <left>104</left><top>0</top><width>1816</width><height>820</height>
+            <left>0</left><top>0</top><width>1920</width><height>820</height>
             <texture background="true">$VAR[HeroBackdropVar]</texture>
-            <aspectratio align="right" aligny="top">scale</aspectratio>
-            <fadetime>360</fadetime>
-            <visible>!Skin.HasSetting(ms_perf_light)</visible>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>650</fadetime>
+            <visible>$EXP[MS_MotionCinematic] + $EXP[MS_SpeedNormal]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <texture background="true">$VAR[HeroBackdropVar]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>455</fadetime>
+            <visible>$EXP[MS_MotionCinematic] + $EXP[MS_SpeedFast]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <texture background="true">$VAR[HeroBackdropVar]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>880</fadetime>
+            <visible>$EXP[MS_MotionCinematic] + $EXP[MS_SpeedSlow]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <texture background="true">$VAR[HeroBackdropVar]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>250</fadetime>
+            <visible>$EXP[MS_MotionStandard]</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <texture background="true">$VAR[HeroBackdropVar]</texture>
+            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <fadetime>1</fadetime>
+            <visible>$EXP[MS_MotionOff]</visible>
         </control>
 
-        <!-- Ambient Glow 2.0 -->
-        <include>MS_AmbientGlow</include>
+        <!-- MS-13.5c: Airy Cinematic Scrim (transparent Cinematic sidebar + vivid right fanart) + localized feathered Hero text readability scrim! -->
+        <control type="image"><left>0</left><top>0</top><width>1320</width><height>820</height><texture colordiffuse="84ffffff">colors/scrim_hero_left.png</texture><visible>$EXP[MS_SidebarIsCinematic]</visible></control>
+        <control type="image"><left>96</left><top>0</top><width>1488</width><height>820</height><texture>colors/scrim_hero_left.png</texture><visible>!$EXP[MS_SidebarIsCinematic]</visible></control>
+        <control type="image"><left>96</left><top>0</top><width>1188</width><height>820</height><texture colordiffuse="88000000">colors/scrim_hero_left.png</texture><visible>!$EXP[MS_SidebarIsCinematic]</visible></control>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>820</height><texture>colors/scrim_hero_bottom.png</texture></control>
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>160</height><texture>colors/scrim_top.png</texture></control>
+        <!-- MS-13.5d §6: Wide seamless readability feather behind Hero title/metadata/plot (zero dark floating spot, preserves transparent Cinematic sidebar & vivid right fanart!) -->
+        <control type="image"><left>72</left><top>56</top><width>1260</width><height>516</height><texture>ui/scrim_hero_text.png</texture><visible>!Control.HasFocus(502) + !Control.HasFocus(512) + !Control.HasFocus(503) + !Control.HasFocus(513) + !Control.HasFocus(504) + !Control.HasFocus(514) + !Control.HasFocus(505) + !Control.HasFocus(515) + !Control.HasFocus(506) + !Control.HasFocus(516) + !Control.HasFocus(507) + !Control.HasFocus(517) + !Control.HasFocus(508) + !Control.HasFocus(518)</visible></control>
 
-        <!-- Multi-stop Cinematic Scrims (guaranteed readability even on snow/bright sky fanarts!) -->
-        <control type="image"><left>104</left><top>0</top><width>1480</width><height>820</height><texture>colors/scrim_hero_left.png</texture></control>
-        <control type="image"><left>104</left><top>0</top><width>1180</width><height>820</height><texture colordiffuse="88000000">colors/scrim_hero_left.png</texture></control>
-        <control type="image"><left>104</left><top>0</top><width>1816</width><height>820</height><texture>colors/scrim_hero_bottom.png</texture></control>
-        <control type="image"><left>104</left><top>0</top><width>1816</width><height>160</height><texture>colors/scrim_top.png</texture></control>
+        <!-- Ambient Glow 2.0 + Dual-Slot Dynamic Bias Light (placed AFTER fanart scrims so OLED ambient wash glows visibly across the dark canvas!) -->
+        <include>MS_AmbientGlow</include>
 
         <!-- Scroll-reactive Backdrop Dimming when browsing rows 2..8 -->
         <control type="image">
-            <left>104</left><top>0</top><width>1816</width><height>1080</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture colordiffuse="bb000000">colors/white.png</texture>
             <visible>Control.HasFocus(502) | Control.HasFocus(512) | Control.HasFocus(503) | Control.HasFocus(513) | Control.HasFocus(504) | Control.HasFocus(514) | Control.HasFocus(505) | Control.HasFocus(515) | Control.HasFocus(506) | Control.HasFocus(516) | Control.HasFocus(507) | Control.HasFocus(517) | Control.HasFocus(508) | Control.HasFocus(518)</visible>
             <animation effect="fade" start="0" end="100" time="260" condition="!Skin.HasSetting(ms_fx_no_transitions) + !Skin.HasSetting(ms_perf_light)">Visible</animation>
@@ -46,24 +78,30 @@
             <itemgap>10</itemgap>
             <scrolltime tween="cubic" easing="out">280</scrolltime>
             <pagecontrol>5099</pagecontrol>
-            <onleft>9001</onleft>
+            <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
 
             <!-- CHILD 0: APPLE TV / MASTERWORK CINEMATIC HERO STAGE (height=526, aligned at x=144 collapsed / 312 expanded) -->
             <control type="group" id="5001">
                 <left>20</left><width>1680</width><height>526</height>
+                <include>MS_MotionHomeHeroEnter</include>
 
-                <!-- P1.5: Configurable ClearLogo (auto / text / both) + Crisp Shadow over Fanart -->
+                <!-- P1.5 + MS-13.5b Logo Verdict: Soft halo behind dark ClearLogos + Configurable ClearLogo (auto / text / both) -->
+                <control type="image">
+                    <left>-20</left><top>94</top><width>560</width><height>112</height>
+                    <texture>ui/logo_halo.png</texture>
+                    <visible>String.IsEqual(Window(Home).Property(ms_logo_halo),1) + !String.IsEqual(Skin.String(ms_clearlogo_mode),text) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
+                </control>
                 <control type="image">
                     <left>0</left><top>104</top><width>520</width><height>92</height>
                     <aspectratio align="left" aligny="bottom">keep</aspectratio>
                     <texture background="true">$VAR[HeroClearlogoVar]</texture>
-                    <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
+                    <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEqual(Window(Home).Property(ms_logo_fallback),1) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
                 </control>
                 <control type="label">
                     <left>0</left><top>128</top><width>1100</width><height>72</height>
-                    <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>99000000</shadowcolor>
+                    <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>bb000000</shadowcolor>
                     <label>$VAR[HeroTitleVar]</label>
-                    <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),text) | [String.IsEmpty(Container(502).ListItem.Art(clearlogo)) + String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
+                    <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),text) | String.IsEqual(Window(Home).Property(ms_logo_fallback),1) | [String.IsEmpty(Container(502).ListItem.Art(clearlogo)) + String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
                 </control>
                 <control type="label">
                     <left>2</left><top>198</top><width>1100</width><height>26</height>
@@ -130,30 +168,29 @@
                     </control>
                 </control>
 
-                <!-- MS-10.4 E: Exact 4-line plot box (4 x 37.52px = 150.1px -> height=152px, ZERO clipped bottom line before autoscroll!) -->
+                <!-- MS-10.4 E + MS-13.5d §6: Exact 4-line plot box with crisp shadow for bright fanart readability -->
                 <control type="textbox">
                     <left>2</left><top>300</top><width>980</width><height>152</height>
-                    <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>88000000</shadowcolor>
+                    <font>ms_body_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
                     <autoscroll delay="4500" time="2200" repeat="6000">true</autoscroll>
                     <label>$VAR[HeroPlotVar]</label>
                 </control>
 
-                <!-- MS-09.2 P1: Refined Apple TV / MasterWork Primary CTA (46px, Medium 500) + Matching OLED Glass Icon Buttons -->
+                <!-- MS-13.5a: Adaptive Compact Apple TV Primary CTA (164px = 18px pad + 18px icon + 10px gap + 100px text + 18px pad, zero dead space!) -->
                 <control type="group">
                     <left>0</left><top>462</top><width>480</width><height>60</height>
 
                     <control type="group">
                         <control type="image">
-                            <left>-20</left><top>-14</top><width>232</width><height>82</height>
+                            <left>-20</left><top>-14</top><width>204</width><height>82</height>
                             <texture border="28">ui/cta_shadow.png</texture>
                             <visible>Control.HasFocus(9011)</visible>
                         </control>
                         <control type="button" id="9011">
-                            <left>0</left><top>4</top><width>192</width>
-                            <include>MS_BtnPrimaryStyle</include>
-                            <align>left</align><textoffsetx>50</textoffsetx><scroll>false</scroll>
-                            <label>$VAR[HeroPlayLabelVar]</label>
-                            <onleft>9001</onleft><onright>9012</onright>
+                            <left>0</left><top>4</top><width>164</width>
+                            <include>MS_BtnPrimarySurfaceStyle</include>
+                            <label/>
+                            <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include><onright>9012</onright>
                             <ondown condition="Control.IsVisible(501)">501</ondown>
                             <ondown condition="Control.IsVisible(511)">511</ondown>
                             <ondown condition="Control.IsVisible(502)">502</ondown>
@@ -173,18 +210,24 @@
                             <onclick>PlayMedia($VAR[HeroPlayPathVar],resume)</onclick>
                         </control>
                         <control type="image">
-                            <left>22</left><top>18</top><width>18</width><height>18</height><aspectratio>keep</aspectratio>
+                            <left>18</left><top>18</top><width>18</width><height>18</height><aspectratio>keep</aspectratio>
                             <texture colordiffuse="ms_cta_fg">icons/phosphor/play.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>46</left><top>4</top><width>102</width><height>46</height>
+                            <align>left</align><aligny>center</aligny><font>ms_btn_lg</font><scroll>false</scroll>
+                            <textcolor>ms_cta_fg</textcolor>
+                            <label>$VAR[HeroPlayLabelVar]</label>
                         </control>
                     </control>
 
-                    <!-- Secondary Glass Icon Button: Dettagli -->
+                    <!-- Secondary Square Glass Icon Button: Dettagli -->
                     <control type="group">
-                        <left>206</left>
+                        <left>176</left>
                         <control type="button" id="9012">
                             <left>0</left><top>4</top>
                             <include>MS_BtnIconGlassStyle</include>
-                            <onleft>9011</onleft><onright>9013</onright>
+                            <onleft>9011</onleft><onright>9013</onright><include>MS_HomeOnBack</include>
                             <ondown condition="Control.IsVisible(501)">501</ondown>
                             <ondown condition="Control.IsVisible(511)">511</ondown>
                             <ondown condition="Control.IsVisible(502)">502</ondown>
@@ -201,29 +244,37 @@
                             <onclick condition="!Control.IsVisible(501) + !Control.IsVisible(511) + !Control.IsVisible(502) + Control.IsVisible(512)">SetFocus(512)</onclick>
                             <onclick>Action(Info)</onclick>
                         </control>
-                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ffffffff">icons/phosphor/info.png</texture></control>
+                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/info.png</texture><visible>Control.HasFocus(9012)</visible></control>
+                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ffffffff">icons/phosphor/info.png</texture><visible>!Control.HasFocus(9012)</visible></control>
                     </control>
 
-                    <!-- Secondary Glass Icon Button: Personalizza Home -->
+                    <!-- Secondary Square Glass Icon Button: Personalizza Home -->
                     <control type="group">
-                        <left>264</left>
+                        <left>234</left>
                         <control type="button" id="9013">
                             <left>0</left><top>4</top>
                             <include>MS_BtnIconGlassStyle</include>
-                            <onleft>9012</onleft>
+                            <onleft>9012</onleft><include>MS_HomeOnBack</include>
                             <ondown condition="Control.IsVisible(501)">501</ondown>
                             <ondown condition="Control.IsVisible(511)">511</ondown>
                             <ondown condition="Control.IsVisible(502)">502</ondown>
                             <ondown condition="Control.IsVisible(512)">512</ondown>
                             <ondown condition="Control.IsVisible(503)">503</ondown>
+                            <ondown condition="Control.IsVisible(513)">513</ondown>
                             <ondown condition="Control.IsVisible(504)">504</ondown>
+                            <ondown condition="Control.IsVisible(514)">514</ondown>
                             <ondown condition="Control.IsVisible(505)">505</ondown>
+                            <ondown condition="Control.IsVisible(515)">515</ondown>
                             <ondown condition="Control.IsVisible(506)">506</ondown>
+                            <ondown condition="Control.IsVisible(516)">516</ondown>
                             <ondown condition="Control.IsVisible(507)">507</ondown>
+                            <ondown condition="Control.IsVisible(517)">517</ondown>
+                            <ondown condition="Control.IsVisible(508)">508</ondown>
                             <ondown>508</ondown>
                             <onclick>ActivateWindow(1117)</onclick>
                         </control>
-                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ffffffff">icons/phosphor/sliders.png</texture></control>
+                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/sliders.png</texture><visible>Control.HasFocus(9013)</visible></control>
+                        <control type="image"><left>13</left><top>17</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ffffffff">icons/phosphor/sliders.png</texture><visible>!Control.HasFocus(9013)</visible></control>
                     </control>
                 </control>
             </control>
@@ -239,6 +290,7 @@
             </control>
             <control type="group" id="5801">
                 <width>1748</width><height>288</height>
+                <include>MS_MotionHomeRowsEnter</include>
                 <visible>!Skin.HasSetting(ms_h1_hide) + !Skin.HasSetting(ms_hide_continue) + !String.IsEqual(Skin.String(ms_h1_layout),poster) + [Integer.IsGreater(Container(501).NumItems,0) | Container(501).IsUpdating]</visible>
                 <control type="panel" id="501">
                     <left>8</left><width>1680</width><height>288</height>
@@ -259,7 +311,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath1]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="501"/></include>
                 </control>
@@ -287,7 +339,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath1]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="511"/></include>
                 </control>
@@ -323,7 +375,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath2]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="502"/></include>
                 </control>
@@ -351,7 +403,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath2]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="512"/></include>
                 </control>
@@ -387,7 +439,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath3]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="503"/></include>
                 </control>
@@ -415,7 +467,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath3]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="513"/></include>
                 </control>
@@ -451,7 +503,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath4]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="504"/></include>
                 </control>
@@ -479,7 +531,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath4]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="514"/></include>
                 </control>
@@ -515,7 +567,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath5]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="505"/></include>
                 </control>
@@ -543,7 +595,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath5]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="515"/></include>
                 </control>
@@ -579,7 +631,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath6]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="506"/></include>
                 </control>
@@ -607,7 +659,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath6]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="516"/></include>
                 </control>
@@ -643,7 +695,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath7]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="507"/></include>
                 </control>
@@ -671,7 +723,7 @@
                     <ondown condition="Control.IsVisible(518)">518</ondown>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath7]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="517"/></include>
                 </control>
@@ -707,7 +759,7 @@
                     <onup>9011</onup>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath8]</content>
                     <include content="MS_CardLandscape"><param name="focus_id" value="508"/></include>
                 </control>
@@ -735,7 +787,7 @@
                     <onup>9011</onup>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">220</scrolltime>
-                    <onleft>9001</onleft>
+                    <include>MS_OnLeftSidebar</include><include>MS_HomeOnBack</include>
                     <content target="videos" limit="15">$VAR[HomeSlotPath8]</content>
                     <include content="MS_CardPosterHome"><param name="focus_id" value="518"/></include>
                 </control>
@@ -758,10 +810,10 @@
 
         <!-- Empty Library State -->
         <control type="group">
-            <left>152</left><top>580</top><width>900</width><height>180</height>
+            <left>152</left><top>580</top><width>1420</width><height>180</height>
             <visible>!Library.HasContent(movies) + !Library.HasContent(tvshows)</visible>
-            <control type="label"><width>860</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31030]</label></control>
-            <control type="label"><top>52</top><width>860</width><height>36</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31032]</label></control>
+            <control type="label"><width>1420</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><scroll>false</scroll><label>$LOCALIZE[31030]</label></control>
+            <control type="label"><top>52</top><width>1420</width><height>40</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><scroll>false</scroll><label>$LOCALIZE[31032]</label></control>
         </control>
 
         <!-- Subtle top gradient behind fixed branding & clock when scrolled -->
@@ -771,17 +823,11 @@
             <visible>!Control.HasFocus(9011) + !Control.HasFocus(9012) + !Control.HasFocus(9013) + !Control.HasFocus(501) + !Control.HasFocus(511)</visible>
         </control>
 
-        <!-- Fixed Top-Right Weather (when configured in Kodi), Branding & 24h Clock (NEVER scrolls away!) -->
+        <!-- Fixed Top-Right Weather (when configured in Kodi) & 24h Clock (MS-13.5e §3: clean header, zero redundant MEDIA Studio text!) -->
         <include>MS_HeaderWeather</include>
         <control type="label">
-            <left>1580</left><top>38</top><width>180</width><height>36</height>
-            <align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-            <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
-            <visible>!ControlGroup(9000).HasFocus</visible>
-        </control>
-        <control type="label">
             <left>1768</left><top>38</top><width>104</width><height>36</height>
-            <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+            <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
             <label>$INFO[System.Time(HH:mm)]</label>
         </control>
 

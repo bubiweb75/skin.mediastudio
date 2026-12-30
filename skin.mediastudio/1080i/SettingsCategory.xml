@@ -30,11 +30,6 @@
             <control type="label" id="2"><visible>false</visible></control>
 
             <control type="label">
-                <left>1520</left><top>42</top><width>240</width><height>36</height>
-                <align>right</align><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor>
-                <label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label>
-            </control>
-            <control type="label">
                 <left>1768</left><top>42</top><width>104</width><height>36</height>
                 <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
                 <label>$INFO[System.Time(HH:mm)]</label>
