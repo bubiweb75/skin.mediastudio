@@ -91,7 +91,10 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) and [KNOWN-ISSUES.md](KNOWN-ISSUES.md) 
 
 ---
 
-## Feedback & Beta Testing
+## Community & Support
+Join the discussion, share screenshots, or follow beta progress on the official Kodi Community Forum:
+- **Official Kodi Forum Thread (WIP / Public Beta):** [MEDIA Studio — A Cinematic OLED Skin for Kodi 22](https://forum.kodi.tv/showthread.php?tid=390544)
+
 Found a bug, tested MEDIA Studio on a new device, or have a suggestion? Please open an issue using our structured templates:
 - [Report a Bug](https://github.com/bubiweb75/skin.mediastudio/issues/new?template=bug_report.md)
 - [Submit a Compatibility Report](https://github.com/bubiweb75/skin.mediastudio/issues/new?template=compatibility_report.md)
