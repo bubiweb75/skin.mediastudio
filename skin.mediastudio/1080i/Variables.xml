@@ -202,14 +202,134 @@
     <!-- ====================================================================== -->
     <!-- HOME CUSTOMIZER: 8 SLOT DINAMICI CONFIGURABILI (Titolo / Path / Target)-->
     <!-- ====================================================================== -->
-    <variable name="HomeSlotTitle1"><value condition="!String.IsEmpty(Skin.String(ms_h1_title))">$INFO[Skin.String(ms_h1_title)]</value><value>Continua a guardare</value></variable>
-    <variable name="HomeSlotTitle2"><value condition="!String.IsEmpty(Skin.String(ms_h2_title))">$INFO[Skin.String(ms_h2_title)]</value><value>Ultimi film aggiunti</value></variable>
-    <variable name="HomeSlotTitle3"><value condition="!String.IsEmpty(Skin.String(ms_h3_title))">$INFO[Skin.String(ms_h3_title)]</value><value>Prossimi episodi</value></variable>
-    <variable name="HomeSlotTitle4"><value condition="!String.IsEmpty(Skin.String(ms_h4_title))">$INFO[Skin.String(ms_h4_title)]</value><value>Ultime serie TV</value></variable>
-    <variable name="HomeSlotTitle5"><value condition="!String.IsEmpty(Skin.String(ms_h5_title))">$INFO[Skin.String(ms_h5_title)]</value><value>Più apprezzati</value></variable>
-    <variable name="HomeSlotTitle6"><value condition="!String.IsEmpty(Skin.String(ms_h6_title))">$INFO[Skin.String(ms_h6_title)]</value><value>Film da vedere</value></variable>
-    <variable name="HomeSlotTitle7"><value condition="!String.IsEmpty(Skin.String(ms_h7_title))">$INFO[Skin.String(ms_h7_title)]</value><value>Suggeriti dalla libreria</value></variable>
-    <variable name="HomeSlotTitle8"><value condition="!String.IsEmpty(Skin.String(ms_h8_title))">$INFO[Skin.String(ms_h8_title)]</value><value>I miei Preferiti</value></variable>
+    <variable name="HomeSlotTitle1">
+        <value condition="!String.IsEmpty(Skin.String(ms_h1_title))">$INFO[Skin.String(ms_h1_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h1_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31005]</value>
+    </variable>
+    <variable name="HomeSlotTitle2">
+        <value condition="!String.IsEmpty(Skin.String(ms_h2_title))">$INFO[Skin.String(ms_h2_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h2_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31402]</value>
+    </variable>
+    <variable name="HomeSlotTitle3">
+        <value condition="!String.IsEmpty(Skin.String(ms_h3_title))">$INFO[Skin.String(ms_h3_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h3_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31403]</value>
+    </variable>
+    <variable name="HomeSlotTitle4">
+        <value condition="!String.IsEmpty(Skin.String(ms_h4_title))">$INFO[Skin.String(ms_h4_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h4_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31404]</value>
+    </variable>
+    <variable name="HomeSlotTitle5">
+        <value condition="!String.IsEmpty(Skin.String(ms_h5_title))">$INFO[Skin.String(ms_h5_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h5_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31405]</value>
+    </variable>
+    <variable name="HomeSlotTitle6">
+        <value condition="!String.IsEmpty(Skin.String(ms_h6_title))">$INFO[Skin.String(ms_h6_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h6_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31406]</value>
+    </variable>
+    <variable name="HomeSlotTitle7">
+        <value condition="!String.IsEmpty(Skin.String(ms_h7_title))">$INFO[Skin.String(ms_h7_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h7_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31407]</value>
+    </variable>
+    <variable name="HomeSlotTitle8">
+        <value condition="!String.IsEmpty(Skin.String(ms_h8_title))">$INFO[Skin.String(ms_h8_title)]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),continue)">$LOCALIZE[31005]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),recent_movies)">$LOCALIZE[31402]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),next_episodes)">$LOCALIZE[31403]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),recent_tv)">$LOCALIZE[31404]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),top_rated)">$LOCALIZE[31405]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),unwatched)">$LOCALIZE[31406]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),suggested)">$LOCALIZE[31407]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),recent_episodes)">$LOCALIZE[31409]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),sets)">$LOCALIZE[31140]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),favourites)">$LOCALIZE[31408]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),genres)">$LOCALIZE[31410]</value>
+        <value condition="String.IsEqual(Skin.String(ms_h8_src),addons)">$LOCALIZE[31411]</value>
+        <value>$LOCALIZE[31408]</value>
+    </variable>
 
     <variable name="HomeSlotPath1"><value condition="!String.IsEmpty(Skin.String(ms_h1_path))">$INFO[Skin.String(ms_h1_path)]</value><value>special://skin/playlists/continue_watching.xsp</value></variable>
     <variable name="HomeSlotPath2"><value condition="!String.IsEmpty(Skin.String(ms_h2_path))">$INFO[Skin.String(ms_h2_path)]</value><value>special://skin/playlists/recent_movies.xsp</value></variable>
@@ -285,25 +405,25 @@
 
     <!-- Metadati Serie TV puliti senza abbreviazioni -->
     <variable name="TVSeasonsWordVar">
-        <value condition="Integer.IsEqual(ListItem.Property(TotalSeasons),1)">1 stagione</value>
-        <value condition="!String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons),, stagioni]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(TotalSeasons),1)">$LOCALIZE[31412]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons)] $LOCALIZE[31413]</value>
         <value/>
     </variable>
 
     <variable name="TVShowProgressFullVar">
-        <value condition="!String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.Property(WatchedEpisodes)] di $INFO[ListItem.Property(TotalEpisodes)] episodi visti</value>
+        <value condition="!String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31415]</value>
         <value/>
     </variable>
 
     <variable name="TVShowMetaSummaryVar">
-        <value condition="Integer.IsEqual(ListItem.Property(TotalSeasons),1) + !String.IsEmpty(ListItem.Property(TotalEpisodes))">1 stagione · $INFO[ListItem.Property(WatchedEpisodes)] di $INFO[ListItem.Property(TotalEpisodes)] episodi visti</value>
-        <value condition="!String.IsEmpty(ListItem.Property(TotalSeasons)) + !String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.Property(TotalSeasons),, stagioni] · $INFO[ListItem.Property(WatchedEpisodes)] di $INFO[ListItem.Property(TotalEpisodes)] episodi visti</value>
+        <value condition="Integer.IsEqual(ListItem.Property(TotalSeasons),1) + !String.IsEmpty(ListItem.Property(TotalEpisodes))">$LOCALIZE[31412] · $INFO[ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31415]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(TotalSeasons)) + !String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.Property(TotalSeasons)] $LOCALIZE[31413] · $INFO[ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31415]</value>
         <value>$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]</value>
     </variable>
 
     <variable name="PosterSublineVar">
-        <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(TotalSeasons),1)">1 stagione · $INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] visti</value>
-        <value condition="Container.Content(tvshows) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons),, stagioni] · $INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] visti</value>
+        <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(TotalSeasons),1)">$LOCALIZE[31412] · $INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31416]</value>
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons)] $LOCALIZE[31413] · $INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31416]</value>
         <value condition="!String.IsEmpty(ListItem.Year) + !String.IsEmpty(ListItem.Genre)">$INFO[ListItem.Year] · $INFO[ListItem.Genre]</value>
         <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
         <value>$INFO[ListItem.Genre]</value>
@@ -335,52 +455,52 @@
     </variable>
 
     <variable name="PlotSpoilerSafeVar">
-        <value condition="Skin.HasSetting(ms_spoiler_guard) + String.IsEqual(ListItem.DBType,episode) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable">Trama nascosta per evitare spoiler (episodio non ancora visto).</value>
+        <value condition="Skin.HasSetting(ms_spoiler_guard) + String.IsEqual(ListItem.DBType,episode) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable">$LOCALIZE[31417]</value>
         <value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
-        <value>Nessuna trama disponibile nella libreria locale.</value>
+        <value>$LOCALIZE[31418]</value>
     </variable>
 
     <variable name="CleanSeasonTabVar">
-        <value condition="String.StartsWith(ListItem.Label,*)">Tutti</value>
+        <value condition="String.StartsWith(ListItem.Label,*)">$LOCALIZE[31419]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
 
     <variable name="EpisodeTitleFormattedVar">
-        <value condition="String.IsEqual(ListItem.Season,0)">Speciale $INFO[ListItem.Episode] · $INFO[ListItem.Title]</value>
+        <value condition="String.IsEqual(ListItem.Season,0)">$LOCALIZE[31557] $INFO[ListItem.Episode] · $INFO[ListItem.Title]</value>
         <value condition="!String.IsEmpty(ListItem.Season)">$INFO[ListItem.Season]×$INFO[ListItem.Episode] · $INFO[ListItem.Title]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
 
     <variable name="EpisodeStatusLineVar">
-        <value condition="ListItem.IsResumable">$INFO[ListItem.Duration(mins),, min · ]In corso ($INFO[ListItem.PercentPlayed,,%])</value>
-        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">$INFO[ListItem.Duration(mins),, min · ]Visto</value>
-        <value condition="Skin.HasSetting(ms_spoiler_guard) + Integer.IsEqual(ListItem.PlayCount,0)">$INFO[ListItem.Duration(mins),, min · ]Anteprima nascosta</value>
-        <value>$INFO[ListItem.Duration(mins),, min · ]Non visto</value>
+        <value condition="ListItem.IsResumable">$INFO[ListItem.Duration(mins),, min · ]$LOCALIZE[31420] ($INFO[ListItem.PercentPlayed,,%])</value>
+        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">$INFO[ListItem.Duration(mins),, min · ]$LOCALIZE[31421]</value>
+        <value condition="Skin.HasSetting(ms_spoiler_guard) + Integer.IsEqual(ListItem.PlayCount,0)">$INFO[ListItem.Duration(mins),, min · ]$LOCALIZE[31423]</value>
+        <value>$INFO[ListItem.Duration(mins),, min · ]$LOCALIZE[31422]</value>
     </variable>
 
     <variable name="EpisodeBadgeStatusVar">
-        <value condition="ListItem.IsResumable">In corso · $INFO[ListItem.PercentPlayed,,%]</value>
-        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">Visto</value>
-        <value>Non visto</value>
+        <value condition="ListItem.IsResumable">$LOCALIZE[31420] · $INFO[ListItem.PercentPlayed,,%]</value>
+        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">$LOCALIZE[31421]</value>
+        <value>$LOCALIZE[31422]</value>
     </variable>
 
     <variable name="VideoInfoWatchStatusVar">
-        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),watched)">Visto</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),unwatched)">Non visto</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)">Completata ($INFO[ListItem.Property(TotalEpisodes)] episodi)</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Property(WatchedEpisodes)] di $INFO[ListItem.Property(TotalEpisodes)] episodi visti</value>
-        <value condition="ListItem.IsResumable">In corso ($INFO[ListItem.PercentPlayed,,%])</value>
-        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">Visto</value>
-        <value>Non visto</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),watched)">$LOCALIZE[31421]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),unwatched)">$LOCALIZE[31422]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)">$LOCALIZE[31301] ($INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31302])</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31415]</value>
+        <value condition="ListItem.IsResumable">$LOCALIZE[31420] ($INFO[ListItem.PercentPlayed,,%])</value>
+        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">$LOCALIZE[31421]</value>
+        <value>$LOCALIZE[31422]</value>
     </variable>
 
     <variable name="ToggleWatchedLabelVar">
-        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),watched)">Segna come non visto</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),unwatched)">Segna come visto</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)">Segna serie non vista</value>
-        <value condition="String.IsEqual(ListItem.DBType,tvshow)">Segna serie vista</value>
-        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">Segna come non visto</value>
-        <value>Segna come visto</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),watched)">$LOCALIZE[31424]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_info_watch_state),unwatched)">$LOCALIZE[31425]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)">$LOCALIZE[31426]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31427]</value>
+        <value condition="Integer.IsGreater(ListItem.PlayCount,0) | String.IsEqual(ListItem.Overlay,OverlayWatched.png)">$LOCALIZE[31424]</value>
+        <value>$LOCALIZE[31425]</value>
     </variable>
 
     <variable name="CardRemainingVar">
@@ -424,65 +544,65 @@
     </variable>
 
     <variable name="LibraryHeaderTitleVar">
-        <value condition="String.Contains(Container.FolderPath,continue_watching)">Continua a guardare</value>
+        <value condition="String.Contains(Container.FolderPath,continue_watching)">$LOCALIZE[31005]</value>
         <value condition="Container.Content(episodes) + Control.IsVisible(57) + !String.IsEmpty(Container(57).ListItem.TVShowTitle)">$INFO[Container(57).ListItem.TVShowTitle]</value>
         <value condition="Container.Content(episodes) + Control.IsVisible(58) + !String.IsEmpty(Container(58).ListItem.TVShowTitle)">$INFO[Container(58).ListItem.TVShowTitle]</value>
         <value condition="Container.Content(episodes) + Control.IsVisible(56) + !String.IsEmpty(Container(56).ListItem.TVShowTitle)">$INFO[Container(56).ListItem.TVShowTitle]</value>
         <value condition="Container.Content(episodes) + !String.IsEmpty(Container(53).ListItem.TVShowTitle)">$INFO[Container(53).ListItem.TVShowTitle]</value>
-        <value condition="Container.Content(episodes)">Episodi</value>
+        <value condition="Container.Content(episodes)">$LOCALIZE[31428]</value>
         <value condition="Container.Content(seasons) + !String.IsEmpty(ListItem.TVShowTitle)">$INFO[ListItem.TVShowTitle]</value>
-        <value condition="Container.Content(seasons)">Stagioni</value>
+        <value condition="Container.Content(seasons)">$LOCALIZE[31285]</value>
         <value condition="Container.Content(sets)">$LOCALIZE[31140]</value>
-        <value condition="Container.Content(tvshows)">Serie TV</value>
-        <value condition="Container.Content(movies)">Film</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31004]</value>
+        <value condition="Container.Content(movies)">$LOCALIZE[31003]</value>
         <value>$INFO[Container.FolderName]</value>
     </variable>
 
     <variable name="LibraryHeaderSubtitleVar">
         <value condition="Container.Content(sets) + Integer.IsEqual(Container.NumItems,1)">1 $LOCALIZE[31142]</value>
         <value condition="Container.Content(sets)">$INFO[Container.NumItems] $LOCALIZE[31143]</value>
-        <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsGreater(Container(5501).NumItems,0) + Integer.IsEqual(Container(5501).NumItems,1)">$INFO[Container.NumItems,, film] · 1 episodio in corso</value>
-        <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsGreater(Container(5501).NumItems,1)">$INFO[Container.NumItems,, film] · $INFO[Container(5501).NumItems,, episodi in corso]</value>
-        <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsEqual(Container.NumItems,1)">1 contenuto in corso</value>
+        <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsGreater(Container(5501).NumItems,0) + Integer.IsEqual(Container(5501).NumItems,1)">$INFO[Container.NumItems] $LOCALIZE[31429] · $LOCALIZE[31430]</value>
+        <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsGreater(Container(5501).NumItems,1)">$INFO[Container.NumItems] $LOCALIZE[31429] · $INFO[Container(5501).NumItems] $LOCALIZE[31531]</value>
+        <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsEqual(Container.NumItems,1)">$LOCALIZE[31431]</value>
         <value condition="String.Contains(Container.FolderPath,continue_watching)">$INFO[Container.NumItems,, contenuti in corso]</value>
-        <value condition="Container.Content(movies) + Integer.IsEqual(Container.NumItems,1) + Integer.IsGreater(Container.TotalUnWatched,0)">1 film · $INFO[Container.TotalUnWatched,, da vedere]</value>
-        <value condition="Container.Content(movies) + Integer.IsGreater(Container.TotalUnWatched,0)">$INFO[Container.NumItems,, film] · $INFO[Container.TotalUnWatched,, da vedere]</value>
-        <value condition="Container.Content(movies)">$INFO[Container.NumItems,, film] · Tutti visti</value>
-        <value condition="Container.Content(tvshows) + Integer.IsEqual(Container.NumItems,1) + !String.IsEmpty(Window(Home).Property(Episodes.Count))">1 serie · $INFO[Window(Home).Property(Episodes.Count),, episodi]</value>
-        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(Home).Property(Episodes.Count))">$INFO[Container.NumItems,, serie] · $INFO[Window(Home).Property(Episodes.Count),, episodi]</value>
+        <value condition="Container.Content(movies) + Integer.IsEqual(Container.NumItems,1) + Integer.IsGreater(Container.TotalUnWatched,0)">$LOCALIZE[31432] · $INFO[Container.TotalUnWatched] $LOCALIZE[31433]</value>
+        <value condition="Container.Content(movies) + Integer.IsGreater(Container.TotalUnWatched,0)">$INFO[Container.NumItems] $LOCALIZE[31429] · $INFO[Container.TotalUnWatched] $LOCALIZE[31433]</value>
+        <value condition="Container.Content(movies)">$INFO[Container.NumItems] $LOCALIZE[31429] · $LOCALIZE[31434]</value>
+        <value condition="Container.Content(tvshows) + Integer.IsEqual(Container.NumItems,1) + !String.IsEmpty(Window(Home).Property(Episodes.Count))">$LOCALIZE[31435] · $INFO[Window(Home).Property(Episodes.Count)] $LOCALIZE[31302]</value>
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(Home).Property(Episodes.Count))">$INFO[Container.NumItems] $LOCALIZE[31532] · $INFO[Window(Home).Property(Episodes.Count)] $LOCALIZE[31302]</value>
         <value condition="Container.Content(tvshows)">$INFO[Container.NumItems,, serie]</value>
-        <value condition="Container.Content(seasons) + !String.IsEmpty(Container(54).ListItem.Property(TotalEpisodes))">$INFO[Container(54).ListItem.Property(WatchedEpisodes)] di $INFO[Container(54).ListItem.Property(TotalEpisodes)] episodi visti</value>
-        <value condition="Container.Content(seasons)">Seleziona una stagione</value>
-        <value condition="Container.Content(episodes) + String.Contains(Container.FolderPath,/-1/)">Tutti gli episodi · $INFO[Container.TotalWatched] di $INFO[Container.NumItems] visti</value>
-        <value condition="Container.Content(episodes)">$INFO[Container.FolderName] · $INFO[Container.TotalWatched] di $INFO[Container.NumItems] episodi visti</value>
+        <value condition="Container.Content(seasons) + !String.IsEmpty(Container(54).ListItem.Property(TotalEpisodes))">$INFO[Container(54).ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[Container(54).ListItem.Property(TotalEpisodes)] $LOCALIZE[31415]</value>
+        <value condition="Container.Content(seasons)">$LOCALIZE[31436]</value>
+        <value condition="Container.Content(episodes) + String.Contains(Container.FolderPath,/-1/)">$LOCALIZE[31437] · $INFO[Container.TotalWatched] $LOCALIZE[31414] $INFO[Container.NumItems] $LOCALIZE[31416]</value>
+        <value condition="Container.Content(episodes)">$INFO[Container.FolderName] · $INFO[Container.TotalWatched] $LOCALIZE[31414] $INFO[Container.NumItems] $LOCALIZE[31415]</value>
         <value>$INFO[Container.NumItems,, contenuti]</value>
     </variable>
 
     <variable name="ListRowMidColVar">
-        <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(TotalSeasons),1)">1 stagione · $INFO[ListItem.Property(TotalEpisodes),, episodi]</value>
-        <value condition="Container.Content(tvshows) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons),, stagioni] · $INFO[ListItem.Property(TotalEpisodes),, episodi]</value>
+        <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(TotalSeasons),1)">$LOCALIZE[31412] · $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31302]</value>
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons)] $LOCALIZE[31413] · $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31302]</value>
         <value>$INFO[ListItem.Genre]</value>
     </variable>
 
     <variable name="ListRowRightColVar">
-        <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),1)">1 episodio da vedere</value>
-        <value condition="Container.Content(tvshows) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),1)">$INFO[ListItem.Property(UnWatchedEpisodes),, da vedere]</value>
-        <value condition="Container.Content(tvshows)">Completata</value>
+        <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),1)">$LOCALIZE[31438]</value>
+        <value condition="Container.Content(tvshows) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),1)">$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31433]</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31301]</value>
         <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Year] · $VAR[ItemDurationHumanVar]</value>
         <value>$INFO[ListItem.Year]</value>
     </variable>
 
     <variable name="TimelineNodeLabelVar">
-        <value condition="String.IsEqual(ListItem.Season,0)">Speciale $INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(ListItem.Season,0)">$LOCALIZE[31557] $INFO[ListItem.Episode]</value>
         <value condition="!String.IsEmpty(ListItem.Season)">S$INFO[ListItem.Season] · E$INFO[ListItem.Episode]</value>
         <value>$INFO[ListItem.Label]</value>
     </variable>
 
     <variable name="GridContextFooterVar">
-        <value condition="Container.Content(sets) + !String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.Title] · $INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] film visti</value>
+        <value condition="Container.Content(sets) + !String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.Title] · $INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31303]</value>
         <value condition="Container.Content(sets)">$INFO[ListItem.Title]$INFO[ListItem.Year, · ]</value>
         <value condition="Container.Content(tvshows)">$INFO[ListItem.Title] · $VAR[TVShowMetaSummaryVar]</value>
-        <value condition="ListItem.IsResumable + Integer.IsGreater(ListItem.PercentPlayed,0)">$INFO[ListItem.Title]$INFO[ListItem.Year, · ]$INFO[ListItem.Genre, · ] · $VAR[ItemDurationHumanVar] · In corso ($INFO[ListItem.PercentPlayed,,%])</value>
+        <value condition="ListItem.IsResumable + Integer.IsGreater(ListItem.PercentPlayed,0)">$INFO[ListItem.Title]$INFO[ListItem.Year, · ]$INFO[ListItem.Genre, · ] · $VAR[ItemDurationHumanVar] · $LOCALIZE[31420] ($INFO[ListItem.PercentPlayed,,%])</value>
         <value>$INFO[ListItem.Title]$INFO[ListItem.Year, · ]$INFO[ListItem.Genre, · ]$INFO[ListItem.Duration(mins), · , min]</value>
     </variable>
 
@@ -710,9 +830,9 @@
     </variable>
 
     <variable name="PlayResumeLabelVar">
-        <value condition="String.IsEqual(ListItem.DBType,tvshow)">Sfoglia episodi</value>
-        <value condition="ListItem.IsResumable">Riprendi</value>
-        <value>Riproduci</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31282]</value>
+        <value condition="ListItem.IsResumable">$LOCALIZE[31439]</value>
+        <value>$LOCALIZE[31440]</value>
     </variable>
 
     <variable name="HeroPlayLabelVar">
@@ -731,28 +851,28 @@
     </variable>
 
     <variable name="HomeHeroIconHintVar">
-        <value condition="Control.HasFocus(9012)">Dettagli</value>
-        <value condition="Control.HasFocus(9013)">Personalizza Home</value>
+        <value condition="Control.HasFocus(9012)">$LOCALIZE[31441]</value>
+        <value condition="Control.HasFocus(9013)">$LOCALIZE[31250]</value>
         <value/>
     </variable>
 
     <!-- Descrizioni contestuali SOLO per pulsanti icon-only non ovvi (P1.3: eliminate descrizioni ovvie!) -->
     <variable name="HeaderActionHintVar">
-        <value condition="Control.HasFocus(9598)">Indietro</value>
-        <value condition="Control.HasFocus(9594)">Cambia vista episodi</value>
-        <value condition="Control.HasFocus(9597) + Skin.HasSetting(ms_spoiler_guard)">Spoiler nascosti</value>
-        <value condition="Control.HasFocus(9597)">Protezione spoiler</value>
-        <value condition="Control.HasFocus(9599)">Opzioni</value>
+        <value condition="Control.HasFocus(9598)">$LOCALIZE[31442]</value>
+        <value condition="Control.HasFocus(9594)">$LOCALIZE[31443]</value>
+        <value condition="Control.HasFocus(9597) + Skin.HasSetting(ms_spoiler_guard)">$LOCALIZE[31444]</value>
+        <value condition="Control.HasFocus(9597)">$LOCALIZE[31321]</value>
+        <value condition="Control.HasFocus(9599)">$LOCALIZE[31313]</value>
         <value/>
     </variable>
 
     <variable name="VideoInfoActionHintVar">
-        <value condition="Control.HasFocus(8002)">Stagioni</value>
-        <value condition="Control.HasFocus(8010)">Mia valutazione</value>
-        <value condition="Control.HasFocus(8011)">Preferiti</value>
+        <value condition="Control.HasFocus(8002)">$LOCALIZE[31285]</value>
+        <value condition="Control.HasFocus(8010)">$LOCALIZE[31231]</value>
+        <value condition="Control.HasFocus(8011)">$LOCALIZE[31006]</value>
         <value condition="Control.HasFocus(8012)">$VAR[ToggleWatchedLabelVar]</value>
         <value condition="Control.HasFocus(11)">Trailer</value>
-        <value condition="Control.HasFocus(6)">Aggiorna metadati</value>
+        <value condition="Control.HasFocus(6)">$LOCALIZE[31445]</value>
         <value/>
     </variable>
 
@@ -763,22 +883,22 @@
     </variable>
 
     <variable name="ActiveGlowIntensityVar">
-        <value condition="Skin.HasSetting(ms_fx_no_ambient) | String.IsEqual(Skin.String(ms_glow_intensity),0)">Disattivo (0%)</value>
+        <value condition="Skin.HasSetting(ms_fx_no_ambient) | String.IsEqual(Skin.String(ms_glow_intensity),0)">$LOCALIZE[31446]</value>
         <value condition="!String.IsEmpty(Skin.String(ms_glow_intensity))">$INFO[Skin.String(ms_glow_intensity),,%]</value>
         <value>50%</value>
     </variable>
 
     <variable name="PerfProfileLabelVar">
         <value condition="Skin.HasSetting(ms_perf_light)">Light</value>
-        <value condition="Skin.HasSetting(ms_perf_premium)">Premium</value>
+        <value condition="Skin.HasSetting(ms_perf_premium)">$LOCALIZE[31447]</value>
         <value>Balanced</value>
     </variable>
 
     <variable name="ActiveEpViewNameVar">
-        <value condition="Control.IsVisible(57)">Griglia 16:9</value>
-        <value condition="Control.IsVisible(58)">Cinematica</value>
+        <value condition="Control.IsVisible(57)">$LOCALIZE[31448]</value>
+        <value condition="Control.IsVisible(58)">$LOCALIZE[31527]</value>
         <value condition="Control.IsVisible(56)">Timeline</value>
-        <value>Elenco Split</value>
+        <value>$LOCALIZE[31449]</value>
     </variable>
 
     <variable name="ActiveTVShowDBIDVar">
@@ -788,76 +908,76 @@
         <value>$INFO[Container(53).ListItem.TVShowDBID]</value>
     </variable>
 
-    <variable name="AddonStatusUpNext"><value condition="System.HasAddon(service.upnext)">[COLOR ms_watched_green]Installato · Configura[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusGlobalSearch"><value condition="System.HasAddon(script.globalsearch)">[COLOR ms_watched_green]Installato · Avvia[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusOpenSub"><value condition="System.HasAddon(service.subtitles.opensubtitles-com)">[COLOR ms_watched_green]Installato · Configura[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusTrakt"><value condition="System.HasAddon(script.trakt)">[COLOR ms_watched_green]Installato · Configura[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusTmdb"><value condition="System.HasAddon(plugin.video.themoviedb.helper)">[COLOR ms_watched_green]Installato · Configura[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusKeymap"><value condition="System.HasAddon(script.keymap)">[COLOR ms_watched_green]Installato · Avvia[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusAutoUpdate"><value condition="System.HasAddon(service.libraryautoupdate)">[COLOR ms_watched_green]Installato · Configura[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusYouTube"><value condition="System.HasAddon(plugin.video.youtube)">[COLOR ms_watched_green]Installato · Configura[/COLOR]</value><value>[COLOR ms_text_muted]Installa dal repo[/COLOR]</value></variable>
-    <variable name="AddonStatusArtworkDump"><value condition="System.HasAddon(script.artwork.dump)">[COLOR ms_watched_green]Installato · Configura[/COLOR]</value><value>[COLOR ms_text_muted]Repo 3P (rector.stuff)[/COLOR]</value></variable>
+    <variable name="AddonStatusUpNext"><value condition="System.HasAddon(service.upnext)">[COLOR ms_watched_green]$LOCALIZE[31450][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusGlobalSearch"><value condition="System.HasAddon(script.globalsearch)">[COLOR ms_watched_green]$LOCALIZE[31451][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusOpenSub"><value condition="System.HasAddon(service.subtitles.opensubtitles-com)">[COLOR ms_watched_green]$LOCALIZE[31450][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusTrakt"><value condition="System.HasAddon(script.trakt)">[COLOR ms_watched_green]$LOCALIZE[31450][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusTmdb"><value condition="System.HasAddon(plugin.video.themoviedb.helper)">[COLOR ms_watched_green]$LOCALIZE[31450][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusKeymap"><value condition="System.HasAddon(script.keymap)">[COLOR ms_watched_green]$LOCALIZE[31451][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusAutoUpdate"><value condition="System.HasAddon(service.libraryautoupdate)">[COLOR ms_watched_green]$LOCALIZE[31450][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusYouTube"><value condition="System.HasAddon(plugin.video.youtube)">[COLOR ms_watched_green]$LOCALIZE[31450][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31452][/COLOR]</value></variable>
+    <variable name="AddonStatusArtworkDump"><value condition="System.HasAddon(script.artwork.dump)">[COLOR ms_watched_green]$LOCALIZE[31450][/COLOR]</value><value>[COLOR ms_text_muted]$LOCALIZE[31453][/COLOR]</value></variable>
 
     <variable name="SettingsCatTitleVar">
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),effects)">Effetti &amp; Prestazioni</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),home)">Home &amp; Widget</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),library)">Libreria &amp; Serie TV</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),playback)">Riproduzione &amp; OSD</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),addons)">Add-on &amp; Integrazioni</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),advanced)">Avanzate &amp; Ripristino</value>
-        <value>Aspetto &amp; Theme Engine</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),effects)">$LOCALIZE[31359]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),home)">$LOCALIZE[31360]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),library)">$LOCALIZE[31361]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),playback)">$LOCALIZE[31362]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),addons)">$LOCALIZE[31363]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),advanced)">$LOCALIZE[31454]</value>
+        <value>$LOCALIZE[31455]</value>
     </variable>
 
     <variable name="SettingsCatSubtitleVar">
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),effects)">Profili Light / Balanced / Premium e controllo individuale di Focus, Ambient Glow, Glass e Transizioni.</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),home)">Personalizza tutte le 8 righe della Home: ordine, sorgente, layout Poster/Landscape e titolo.</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),library)">Vista predefinita episodi, protezione spoiler e indicatori di visione Phosphor.</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),playback)">Riproduzione diretta con OK, ripresa immediata e stile Player OSD.</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),addons)">Stato live, configurazione e installazione degli add-on compatibili Kodi 22 supportati.</value>
-        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),advanced)">Ripristino configurazione MEDIA Studio e impostazioni di sistema Kodi.</value>
-        <value>8 palette curate, colore HEX personalizzato, Ambient Glow 2.0 e superficie OLED Pure Black.</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),effects)">$LOCALIZE[31456]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),home)">$LOCALIZE[31457]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),library)">$LOCALIZE[31458]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),playback)">$LOCALIZE[31459]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),addons)">$LOCALIZE[31460]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ms_set_cat),advanced)">$LOCALIZE[31461]</value>
+        <value>$LOCALIZE[31462]</value>
     </variable>
 
     <variable name="ClearLogoModeLabelVar">
-        <value condition="String.IsEqual(Skin.String(ms_clearlogo_mode),text)">Solo testo</value>
-        <value condition="String.IsEqual(Skin.String(ms_clearlogo_mode),both)">Logo e titolo</value>
-        <value>Automatico (Logo se disponibile)</value>
+        <value condition="String.IsEqual(Skin.String(ms_clearlogo_mode),text)">$LOCALIZE[31463]</value>
+        <value condition="String.IsEqual(Skin.String(ms_clearlogo_mode),both)">$LOCALIZE[31464]</value>
+        <value>$LOCALIZE[31465]</value>
     </variable>
 
     <variable name="SettingsFocusedDescVar">
-        <value condition="Control.HasFocus(7001)">Apre il selettore visivo del Theme Engine con 8 palette curate, colore HEX personalizzato e intensità Ambient Glow 2.0. Impatto prestazionale: trascurabile (usa color theme nativi Kodi 22).</value>
-        <value condition="Control.HasFocus(7005)">Controlla la visualizzazione dei ClearLogo su Home, vista Cinematica, Dettagli e OSD: Automatico (mostra il logo se presente negli artwork), Solo testo, oppure Logo e titolo insieme. Impatto: nullo.</value>
-        <value condition="Control.HasFocus(7004)">Permette di inserire un codice colore #RRGGBB personalizzato generando automaticamente una palette OLED leggibile e persistente. Impatto: nullo.</value>
-        <value condition="Control.HasFocus(701)">Sostituisce il nero puro OLED #000000 con uno sfondo grafite scuro #0A0C12. Disattivarlo massimizza il contrasto infinito sugli schermi OLED.</value>
-        <value condition="Control.HasFocus(702)">Adatta automaticamente il colore d'accento ai toni della locandina del contenuto selezionato, salvando il risultato in memoria per evitare rallentamenti.</value>
-        <value condition="Control.HasFocus(7021)">Mostra temperatura e condizioni meteo nell'intestazione della Home quando un servizio meteo è configurato in Impostazioni Kodi → Servizi → Meteo.</value>
-        <value condition="Control.HasFocus(730)">Profilo Light: disattiva animazioni, glow perimetrale e superfici traslucide per la massima reattività su hardware datati o preferenza Reduced Motion.</value>
-        <value condition="Control.HasFocus(731)">Profilo Balanced (raccomandato per TV OLED / Android TV): attiva superfici OLED Glass, Ambient Glow al 50% e transizioni fluide con consumo RAM inferiore a Estuary.</value>
-        <value condition="Control.HasFocus(732)">Profilo Premium: attiva doppio Ambient Glow al 75%, superfici OLED Glass complete e tutte le transizioni cinematografiche. Impatto GPU moderato.</value>
-        <value condition="Control.HasFocus(7311)">Mostra il bordo bianco nitido e il bagliore perimetrale esterno sul contenuto selezionato, mantenendo dimensioni e testo pixel-locked senza blur da zoom.</value>
-        <value condition="Control.HasFocus(7312)">Attiva o disattiva l'illuminazione ambientale superiore (Ambient Glow 2.0) coerente con la palette attiva. Impatto GPU minimo.</value>
-        <value condition="Control.HasFocus(7313)">Usa pannelli traslucidi OLED Glass per Sidebar, Opzioni, Notifiche e Dialoghi. Se disattivo, applica superfici opache #0B0D14 ad alto contrasto.</value>
-        <value condition="Control.HasFocus(7314)">Abilita crossfade fanart e scorrimento sincronizzato della Sidebar e dei pannelli. Disattivarlo rende ogni cambio di finestra istantaneo.</value>
-        <value condition="Control.HasFocus(7315)">Controlla i micro-feedback visivi sui pulsanti e sull'elevazione della CTA primaria bianca Apple TV.</value>
-        <value condition="Control.HasFocus(7031)">Personalizza le sezioni della barra laterale: mostra, nascondi e riordina le voci attive. Impostazioni ed Esci restano sempre ancorati in basso. Impatto prestazionale: nullo.</value>
-        <value condition="Control.HasFocus(7030)">Configura tutte le 8 righe scorrevoli della Home: ordine, sorgente (incluso widget Collezioni), layout Poster 2:3 o Landscape 16:9 e titolo personalizzato.</value>
-        <value condition="Control.HasFocus(708)">Nasconde automaticamente trame e miniature degli episodi non ancora visti in tutte le viste Serie TV/Episodi. Nessuna dipendenza esterna.</value>
-        <value condition="Control.HasFocus(713)">Imposta Episode Timeline come vista predefinita all'apertura degli episodi di una serie TV.</value>
-        <value condition="Control.HasFocus(720)">Premendo OK su un film o episodio avvia o riprende subito la riproduzione; la scheda Dettagli resta accessibile dal menu contestuale.</value>
-        <value condition="Control.HasFocus(721)">Modalità classica Kodi: premendo OK su un film o episodio apre prima la scheda Dettagli con trama, cast e informazioni tecniche.</value>
-        <value condition="Control.HasFocus(709)">Riduce l'ingombro del Player OSD nascondendo titolo esteso e sottotitolo durante la riproduzione.</value>
-        <value condition="Control.HasFocus(7091)">Mostra numero e titolo del capitolo corrente nel Player OSD quando il file video contiene capitoli reali. Impatto prestazionale: nullo.</value>
-        <value condition="Control.HasFocus(740)">Apre il gestore nativo degli add-on Kodi 22 per sfogliare gli add-on installati, i repository, gli aggiornamenti e l'installazione manuale da file ZIP.</value>
-        <value condition="Control.HasFocus(741)">Mostra l'avviso prossimo episodio a fine puntata con skin override OLED nativo. Prerequisito: add-on ufficiale service.upnext (nessun account richiesto).</value>
-        <value condition="Control.HasFocus(742)">Ricerca locale unificata per Film, Serie, Episodi e Cast. Prerequisito: script.globalsearch (se assente, MEDIA Studio usa il filtro nativo).</value>
-        <value condition="Control.HasFocus(743)">Download sottotitoli dal Player OSD. Prerequisito: service.subtitles.opensubtitles-com + account gratuito OpenSubtitles.com.</value>
-        <value condition="Control.HasFocus(744)">Sincronizza visioni e valutazioni con Trakt.tv. Prerequisito: script.trakt + account Trakt (evitare scrobbling doppio con TMDb Helper).</value>
-        <value condition="Control.HasFocus(745)">Metadati estesi, collezioni complete e film mancanti opzionali. Prerequisito: plugin.video.themoviedb.helper. Impatto RAM medio-alto.</value>
-        <value condition="Control.HasFocus(746)">Personalizza i tasti rapidi del telecomando senza modificare file XML a mano. Prerequisito: script.keymap (impatto a riposo: nullo).</value>
-        <value condition="Control.HasFocus(747)">Aggiorna automaticamente la libreria NAS a intervalli programmati senza svegliare continuamente i dischi (preferibile a Watchdog su NAS). Prerequisito: service.libraryautoupdate.</value>
-        <value condition="Control.HasFocus(748)">Abilita la riproduzione dei trailer ufficiali direttamente dalla scheda Dettagli. Prerequisito: plugin.video.youtube + API key YouTube Data v3.</value>
-        <value condition="Control.HasFocus(749)">Salva clearlogo e artwork HD/4K in locale sul NAS. Prerequisito: repository di terze parti repository.rector.stuff (non nel repo ufficiale Kodi).</value>
-        <value>Usa le frecce per esplorare le opzioni: qui vengono mostrati descrizione, stato corrente, impatto prestazionale ed eventuali prerequisiti.</value>
+        <value condition="Control.HasFocus(7001)">$LOCALIZE[31466]</value>
+        <value condition="Control.HasFocus(7005)">$LOCALIZE[31467]</value>
+        <value condition="Control.HasFocus(7004)">$LOCALIZE[31468]</value>
+        <value condition="Control.HasFocus(701)">$LOCALIZE[31558]</value>
+        <value condition="Control.HasFocus(702)">$LOCALIZE[31469]</value>
+        <value condition="Control.HasFocus(7021)">$LOCALIZE[31470]</value>
+        <value condition="Control.HasFocus(730)">$LOCALIZE[31471]</value>
+        <value condition="Control.HasFocus(731)">$LOCALIZE[31472]</value>
+        <value condition="Control.HasFocus(732)">$LOCALIZE[31473]</value>
+        <value condition="Control.HasFocus(7311)">$LOCALIZE[31474]</value>
+        <value condition="Control.HasFocus(7312)">$LOCALIZE[31475]</value>
+        <value condition="Control.HasFocus(7313)">$LOCALIZE[31476]</value>
+        <value condition="Control.HasFocus(7314)">$LOCALIZE[31559]</value>
+        <value condition="Control.HasFocus(7315)">$LOCALIZE[31560]</value>
+        <value condition="Control.HasFocus(7031)">$LOCALIZE[31477]</value>
+        <value condition="Control.HasFocus(7030)">$LOCALIZE[31478]</value>
+        <value condition="Control.HasFocus(708)">$LOCALIZE[31479]</value>
+        <value condition="Control.HasFocus(713)">$LOCALIZE[31480]</value>
+        <value condition="Control.HasFocus(720)">$LOCALIZE[31481]</value>
+        <value condition="Control.HasFocus(721)">$LOCALIZE[31482]</value>
+        <value condition="Control.HasFocus(709)">$LOCALIZE[31483]</value>
+        <value condition="Control.HasFocus(7091)">$LOCALIZE[31484]</value>
+        <value condition="Control.HasFocus(740)">$LOCALIZE[31485]</value>
+        <value condition="Control.HasFocus(741)">$LOCALIZE[31486]</value>
+        <value condition="Control.HasFocus(742)">$LOCALIZE[31487]</value>
+        <value condition="Control.HasFocus(743)">$LOCALIZE[31488]</value>
+        <value condition="Control.HasFocus(744)">$LOCALIZE[31561]</value>
+        <value condition="Control.HasFocus(745)">$LOCALIZE[31489]</value>
+        <value condition="Control.HasFocus(746)">$LOCALIZE[31490]</value>
+        <value condition="Control.HasFocus(747)">$LOCALIZE[31491]</value>
+        <value condition="Control.HasFocus(748)">$LOCALIZE[31492]</value>
+        <value condition="Control.HasFocus(749)">$LOCALIZE[31493]</value>
+        <value>$LOCALIZE[31494]</value>
     </variable>
 
     <!-- ====================================================================== -->
@@ -1196,7 +1316,7 @@
 
     <!-- MS-13.5g §4: Dynamic Jump Bar Header Button Label (Anno when sorted by Year, else A-Z) -->
     <variable name="JumpBarHeaderLabelVar">
-        <value condition="Container.SortMethod(16)">Anno</value>
+        <value condition="Container.SortMethod(16)">$LOCALIZE[31296]</value>
         <value>A–Z</value>
     </variable>
 </includes>

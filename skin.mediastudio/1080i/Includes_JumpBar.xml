@@ -85,7 +85,7 @@
                     <textcolor>ms_text_primary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                     <texturefocus border="8" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
                     <texturenofocus border="8">ui/btn_glass.png</texturenofocus>
-                    <label>Anno</label>
+                    <label>$LOCALIZE[31296]</label>
                     <onleft condition="Control.IsVisible(52)">52</onleft>
                     <onleft condition="Control.IsVisible(51)">51</onleft>
                     <onleft>50</onleft>
@@ -134,21 +134,21 @@
                     <left>8</left><top>37</top><width>80</width><height>24</height>
                     <align>center</align><font>ms_badge_bold</font><scroll>false</scroll>
                     <textcolor>ms_focus</textcolor>
-                    <label>Anno</label>
+                    <label>$LOCALIZE[31296]</label>
                     <visible>String.IsEqual(Window(Home).Property(ms_jump_mode),ANNO)</visible>
                 </control>
                 <control type="label">
                     <left>8</left><top>37</top><width>80</width><height>24</height>
                     <align>center</align><font>ms_badge_bold</font><scroll>false</scroll>
                     <textcolor>ms_focus</textcolor>
-                    <label>Decenni</label>
+                    <label>$LOCALIZE[31297]</label>
                     <visible>String.IsEqual(Window(Home).Property(ms_jump_mode),DECENNI)</visible>
                 </control>
                 <control type="label">
                     <left>8</left><top>37</top><width>80</width><height>24</height>
                     <align>center</align><font>ms_badge_bold</font><scroll>false</scroll>
                     <textcolor>ms_text_muted</textcolor>
-                    <label>Anno</label>
+                    <label>$LOCALIZE[31296]</label>
                     <visible>!String.IsEqual(Window(Home).Property(ms_jump_mode),CHOICE) + !String.IsEqual(Window(Home).Property(ms_jump_mode),ANNO) + !String.IsEqual(Window(Home).Property(ms_jump_mode),DECENNI)</visible>
                 </control>
                 <control type="image"><visible>!String.IsEqual(Window(Home).Property(ms_jump_mode),CHOICE)</visible><left>14</left><top>72</top><width>68</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>

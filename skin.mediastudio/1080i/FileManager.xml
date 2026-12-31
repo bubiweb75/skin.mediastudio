@@ -4,7 +4,6 @@
     <controls>
         <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture></control>
         <control type="group">
-            <include>MS_AmbientGlow</include>
             <control type="button" id="9598">
                 <left>48</left><top>40</top><width>48</width><height>48</height><label/>
                 <texturefocus border="10">ui/btn_icon_focus.png</texturefocus><texturenofocus/>

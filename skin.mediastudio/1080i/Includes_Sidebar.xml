@@ -90,6 +90,11 @@
             <texture border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texture>
             <visible>ControlGroup(9000).HasFocus + [[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
         </control>
+        <!-- MS-13.5L §5: Crisp 2px silhouette shadow behind 34x34 Phosphor icons -->
+        <control type="image">
+            <left>17</left><top>13</top><width>34</width><height>34</height><aspectratio>keep</aspectratio>
+            <texture colordiffuse="aa000000">$INFO[ListItem.Property(icon_idle)]</texture>
+        </control>
         <!-- Crisp 34x34 Phosphor Bold/Fill Icon (from 64x64 phosphor_lg, <2x downscale) -->
         <control type="image">
             <left>15</left><top>11</top><width>34</width><height>34</height><aspectratio>keep</aspectratio>
@@ -101,18 +106,18 @@
             <texture colordiffuse="ddffffff">$INFO[ListItem.Property(icon_idle)]</texture>
             <visible>![[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
         </control>
-        <!-- Crisp 22px Medium Label (Zero truncation across IT/EN inside 184px pure text lane + soft shadow over Cinematic fanart) -->
+        <!-- Crisp 22px Medium Label (Zero truncation across IT/EN inside 184px pure text lane + Clock-grade shadow over Cinematic fanart) -->
         <control type="label">
             <left>60</left><top>0</top><width>184</width><height>56</height>
             <align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll>
-            <textcolor>ms_focus</textcolor><shadowcolor>bb000000</shadowcolor>
+            <textcolor>ms_focus</textcolor><shadowcolor>cc000000</shadowcolor>
             <label>$INFO[ListItem.Label]</label>
             <visible>ControlGroup(9000).HasFocus + [[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
         </control>
         <control type="label">
             <left>60</left><top>0</top><width>184</width><height>56</height>
             <align>left</align><aligny>center</aligny><font>ms_nav_md</font><scroll>false</scroll>
-            <textcolor>ms_text_secondary</textcolor><shadowcolor>bb000000</shadowcolor>
+            <textcolor>ms_text_secondary</textcolor><shadowcolor>cc000000</shadowcolor>
             <label>$INFO[ListItem.Label]</label>
             <visible>ControlGroup(9000).HasFocus + ![[String.IsEqual(ListItem.Property(sid),home) + Window.IsActive(home)] | [String.IsEqual(ListItem.Property(sid),movies) + Window.IsActive(videos) + Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching) + !String.Contains(Container.FolderPath,movies/sets)] | [String.IsEqual(ListItem.Property(sid),tvshows) + Window.IsActive(videos) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)]] | [String.IsEqual(ListItem.Property(sid),sets) + Window.IsActive(videos) + [Container.Content(sets) | String.Contains(Container.FolderPath,movies/sets)]] | [String.IsEqual(ListItem.Property(sid),continue) + Window.IsActive(videos) + String.Contains(Container.FolderPath,continue_watching)] | [String.IsEqual(ListItem.Property(sid),favourites) + Window.IsActive(10060)] | [String.IsEqual(ListItem.Property(sid),addons) + Window.IsActive(addonbrowser)]]</visible>
         </control>
@@ -240,7 +245,12 @@
                 <animation effect="slide" start="-192,0" end="0,0" time="180" tween="cubic" easing="out" condition="$EXP[MS_MotionStandard] + !Skin.HasSetting(ms_reduce_motion)">Visible</animation>
             </control>
 
-            <!-- MS-13.5a: Prominent Tight-Cropped 64x39 Flat MS Monogram + 28px MEDIA Studio on same line -->
+            <!-- MS-13.5a + MS-13.5L §5: Prominent Tight-Cropped 64x39 Flat MS Monogram + 28px MEDIA Studio with Clock-grade silhouette shadow -->
+            <control type="image">
+                <left>18</left><top>36</top><width>64</width><height>39</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="aa000000">brand/sidebar_logo.png</texture>
+            </control>
             <control type="image">
                 <left>16</left><top>34</top><width>64</width><height>39</height>
                 <aspectratio>keep</aspectratio>
@@ -248,7 +258,7 @@
             </control>
             <control type="label">
                 <left>88</left><top>35</top><width>192</width><height>38</height>
-                <align>left</align><aligny>center</aligny><font>ms_brand_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>bb000000</shadowcolor><scroll>false</scroll>
+                <align>left</align><aligny>center</aligny><font>ms_brand_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor><scroll>false</scroll>
                 <label>[B]MEDIA[/B] [COLOR ms_text_secondary]Studio[/COLOR]</label>
                 <visible>ControlGroup(9000).HasFocus</visible>
             </control>

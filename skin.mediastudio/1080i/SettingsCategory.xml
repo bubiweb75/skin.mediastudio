@@ -9,7 +9,6 @@
         </control>
 
         <control type="group">
-            <include>MS_AmbientGlow</include>
 
             <!-- Header -->
             <control type="button" id="9598">

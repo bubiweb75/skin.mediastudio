@@ -11,7 +11,6 @@
 
         <control type="group">
             <include>MS_SidebarSlideContent</include>
-            <include>MS_AmbientGlow</include>
 
             <!-- Header -->
             <control type="group">

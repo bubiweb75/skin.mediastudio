@@ -11,51 +11,49 @@
             <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
         </control>
 
-        <!-- Dynamic Full-Bleed Fanart Backdrop (MS-13.5e §9: Calibrated Crossfade — Standard 250ms / Cinematic 650ms x Speed, Off/Light 1ms zero-flash!) -->
+        <!-- MS-13.5L §3: Fullscreen 1920x1080 Fanart Backdrop (zero horizontal cut, smooth gradual bottom transition!) -->
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture background="true">$VAR[HeroBackdropVar]</texture>
-            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <aspectratio align="center" aligny="center">scale</aspectratio>
             <fadetime>650</fadetime>
             <visible>$EXP[MS_MotionCinematic] + $EXP[MS_SpeedNormal]</visible>
         </control>
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture background="true">$VAR[HeroBackdropVar]</texture>
-            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <aspectratio align="center" aligny="center">scale</aspectratio>
             <fadetime>455</fadetime>
             <visible>$EXP[MS_MotionCinematic] + $EXP[MS_SpeedFast]</visible>
         </control>
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture background="true">$VAR[HeroBackdropVar]</texture>
-            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <aspectratio align="center" aligny="center">scale</aspectratio>
             <fadetime>880</fadetime>
             <visible>$EXP[MS_MotionCinematic] + $EXP[MS_SpeedSlow]</visible>
         </control>
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture background="true">$VAR[HeroBackdropVar]</texture>
-            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <aspectratio align="center" aligny="center">scale</aspectratio>
             <fadetime>250</fadetime>
             <visible>$EXP[MS_MotionStandard]</visible>
         </control>
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture background="true">$VAR[HeroBackdropVar]</texture>
-            <aspectratio align="center" aligny="top">scale</aspectratio>
+            <aspectratio align="center" aligny="center">scale</aspectratio>
             <fadetime>1</fadetime>
             <visible>$EXP[MS_MotionOff]</visible>
         </control>
 
-        <!-- MS-13.5c: Airy Cinematic Scrim (transparent Cinematic sidebar + vivid right fanart) + localized feathered Hero text readability scrim! -->
-        <control type="image"><left>0</left><top>0</top><width>1320</width><height>820</height><texture colordiffuse="84ffffff">colors/scrim_hero_left.png</texture><visible>$EXP[MS_SidebarIsCinematic]</visible></control>
-        <control type="image"><left>96</left><top>0</top><width>1488</width><height>820</height><texture>colors/scrim_hero_left.png</texture><visible>!$EXP[MS_SidebarIsCinematic]</visible></control>
-        <control type="image"><left>96</left><top>0</top><width>1188</width><height>820</height><texture colordiffuse="88000000">colors/scrim_hero_left.png</texture><visible>!$EXP[MS_SidebarIsCinematic]</visible></control>
-        <control type="image"><left>0</left><top>0</top><width>1920</width><height>820</height><texture>colors/scrim_hero_bottom.png</texture></control>
+        <!-- MS-13.5L §3 & §5: Clean Fullscreen Scrims (removed localized ui/scrim_hero_text.png blob -> crisp Cinematic Shadow System!) -->
+        <control type="image"><left>0</left><top>0</top><width>1320</width><height>1080</height><texture colordiffuse="78ffffff">colors/scrim_hero_left.png</texture><visible>$EXP[MS_SidebarIsCinematic]</visible></control>
+        <control type="image"><left>96</left><top>0</top><width>1488</width><height>1080</height><texture>colors/scrim_hero_left.png</texture><visible>!$EXP[MS_SidebarIsCinematic]</visible></control>
+        <control type="image"><left>96</left><top>0</top><width>1188</width><height>1080</height><texture colordiffuse="88000000">colors/scrim_hero_left.png</texture><visible>!$EXP[MS_SidebarIsCinematic]</visible></control>
+        <control type="image"><left>0</left><top>280</top><width>1920</width><height>800</height><texture>colors/scrim_hero_bottom.png</texture></control>
         <control type="image"><left>0</left><top>0</top><width>1920</width><height>160</height><texture>colors/scrim_top.png</texture></control>
-        <!-- MS-13.5d §6: Wide seamless readability feather behind Hero title/metadata/plot (zero dark floating spot, preserves transparent Cinematic sidebar & vivid right fanart!) -->
-        <control type="image"><left>72</left><top>56</top><width>1260</width><height>516</height><texture>ui/scrim_hero_text.png</texture><visible>!Control.HasFocus(502) + !Control.HasFocus(512) + !Control.HasFocus(503) + !Control.HasFocus(513) + !Control.HasFocus(504) + !Control.HasFocus(514) + !Control.HasFocus(505) + !Control.HasFocus(515) + !Control.HasFocus(506) + !Control.HasFocus(516) + !Control.HasFocus(507) + !Control.HasFocus(517) + !Control.HasFocus(508) + !Control.HasFocus(518)</visible></control>
 
         <!-- Ambient Glow 2.0 + Dual-Slot Dynamic Bias Light (placed AFTER fanart scrims so OLED ambient wash glows visibly across the dark canvas!) -->
         <include>MS_AmbientGlow</include>
@@ -85,27 +83,28 @@
                 <left>20</left><width>1680</width><height>526</height>
                 <include>MS_MotionHomeHeroEnter</include>
 
-                <!-- P1.5 + MS-13.5b Logo Verdict: Soft halo behind dark ClearLogos + Configurable ClearLogo (auto / text / both) -->
+                <!-- MS-13.5L §4 & §5: Enlarged ClearLogo (+35% -> 680x124) with crisp 2px silhouette drop-shadow + Clock-grade Cinematic Shadow System -->
                 <control type="image">
-                    <left>-20</left><top>94</top><width>560</width><height>112</height>
-                    <texture>ui/logo_halo.png</texture>
-                    <visible>String.IsEqual(Window(Home).Property(ms_logo_halo),1) + !String.IsEqual(Skin.String(ms_clearlogo_mode),text) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
+                    <left>2</left><top>76</top><width>680</width><height>124</height>
+                    <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                    <texture background="true" colordiffuse="aa000000">$VAR[HeroClearlogoVar]</texture>
+                    <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEqual(Window(Home).Property(ms_logo_fallback),1) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
                 </control>
                 <control type="image">
-                    <left>0</left><top>104</top><width>520</width><height>92</height>
+                    <left>0</left><top>74</top><width>680</width><height>124</height>
                     <aspectratio align="left" aligny="bottom">keep</aspectratio>
                     <texture background="true">$VAR[HeroClearlogoVar]</texture>
                     <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEqual(Window(Home).Property(ms_logo_fallback),1) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
                 </control>
                 <control type="label">
                     <left>0</left><top>128</top><width>1100</width><height>72</height>
-                    <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>bb000000</shadowcolor>
+                    <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[HeroTitleVar]</label>
                     <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),text) | String.IsEqual(Window(Home).Property(ms_logo_fallback),1) | [String.IsEmpty(Container(502).ListItem.Art(clearlogo)) + String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
                 </control>
                 <control type="label">
-                    <left>2</left><top>198</top><width>1100</width><height>26</height>
-                    <font>ms_label_lg</font><textcolor>ms_text_secondary</textcolor><shadowcolor>99000000</shadowcolor>
+                    <left>2</left><top>200</top><width>1100</width><height>26</height>
+                    <font>ms_label_lg</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[HeroTitleVar]</label>
                     <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),both) + [!String.IsEmpty(Container(502).ListItem.Art(clearlogo)) | !String.IsEmpty(Container(501).ListItem.Art(clearlogo))]</visible>
                 </control>
@@ -116,14 +115,14 @@
                     <orientation>horizontal</orientation><itemgap>14</itemgap>
                     <control type="label">
                         <width>auto</width><height>30</height>
-                        <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>88000000</shadowcolor>
+                        <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                         <label>$VAR[HeroMetaEditorialVar]</label>
                     </control>
                     <control type="group">
                         <visible>!String.IsEmpty(Container(502).ListItem.Rating) | !String.IsEmpty(Container(501).ListItem.Rating)</visible>
                         <width>82</width><height>30</height>
                         <control type="image"><left>0</left><top>5</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/star_fill.png</texture></control>
-                        <control type="label"><left>26</left><width>54</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><shadowcolor>88000000</shadowcolor><label>$VAR[HeroRatingVar]</label></control>
+                        <control type="label"><left>26</left><width>54</width><height>30</height><font>ms_title_md</font><textcolor>ms_focus</textcolor><shadowcolor>ff000000</shadowcolor><label>$VAR[HeroRatingVar]</label></control>
                     </control>
                 </control>
 
@@ -171,7 +170,7 @@
                 <!-- MS-10.4 E + MS-13.5d §6: Exact 4-line plot box with crisp shadow for bright fanart readability -->
                 <control type="textbox">
                     <left>2</left><top>300</top><width>980</width><height>152</height>
-                    <font>ms_body_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
+                    <font>ms_body_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <autoscroll delay="4500" time="2200" repeat="6000">true</autoscroll>
                     <label>$VAR[HeroPlotVar]</label>
                 </control>
@@ -827,7 +826,7 @@
         <include>MS_HeaderWeather</include>
         <control type="label">
             <left>1768</left><top>38</top><width>104</width><height>36</height>
-            <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
+            <align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
             <label>$INFO[System.Time(HH:mm)]</label>
         </control>
 

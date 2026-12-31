@@ -38,7 +38,7 @@
             <control type="label">
                 <left>24</left><top>18</top><width>232</width><height>34</height>
                 <align>center</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-                <label>Caricamento... $INFO[Player.CacheLevel,,%]</label>
+                <label>$LOCALIZE[31495] $INFO[Player.CacheLevel,,%]</label>
             </control>
             <control type="progress">
                 <left>28</left><top>68</top><width>224</width><height>6</height>

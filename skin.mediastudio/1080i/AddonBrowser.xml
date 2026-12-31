@@ -7,7 +7,6 @@
         <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture></control>
         <control type="group">
             <include>MS_SidebarSlideContent</include>
-            <include>MS_AmbientGlow</include>
 
             <!-- Header Add-on Hub -->
             <control type="group">
@@ -81,7 +80,7 @@
             <visible>ControlGroup(9500).HasFocus</visible>
             <control type="image"><left>0</left><top>16</top><width>416</width><height>1048</height><texture border="12">ui/glass_drawer.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
             <control type="image"><left>0</left><top>16</top><width>416</width><height>1048</height><texture border="12" colordiffuse="ff0c0c0e">ui/glass_drawer.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
-            <control type="label"><left>28</left><top>44</top><width>360</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Opzioni Add-on</label></control>
+            <control type="label"><left>28</left><top>44</top><width>360</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31230]</label></control>
             <control type="image"><left>28</left><top>96</top><width>360</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
             <control type="grouplist" id="9500">
                 <left>24</left><top>116</top><width>368</width><height>900</height>

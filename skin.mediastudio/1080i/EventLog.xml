@@ -5,14 +5,13 @@
     <controls>
         <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture></control>
         <control type="group">
-            <include>MS_AmbientGlow</include>
             <control type="button" id="9598">
                 <left>48</left><top>40</top><width>48</width><height>48</height><label/>
                 <texturefocus border="10">ui/btn_icon_focus.png</texturefocus><texturenofocus/>
                 <onright>9000</onright><ondown>9000</ondown><onclick>Action(Back)</onclick>
             </control>
             <control type="image"><left>58</left><top>50</top><width>28</width><height>28</height><texture colordiffuse="ms_text_primary">icons/phosphor/arrow_left.png</texture></control>
-            <control type="label"><left>116</left><top>38</top><width>900</width><height>48</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Registro eventi</label></control>
+            <control type="label"><left>116</left><top>38</top><width>900</width><height>48</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31295]</label></control>
             <control type="label"><left>1780</left><top>44</top><width>96</width><height>36</height><align>right</align><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
 
             <!-- Pannello SX: Filtri (4, 21, 22, 20) -->

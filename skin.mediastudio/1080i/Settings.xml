@@ -10,10 +10,9 @@
         </control>
         <control type="group">
             <include>MS_SidebarSlideContent</include>
-            <include>MS_AmbientGlow</include>
 
             <include content="MS_SettingsHeader">
-                <param name="title" value="Impostazioni"/>
+                <param name="title" value="$LOCALIZE[31007]"/>
             </include>
 
             <!-- Active category pill when focus moves to right column (exact parity with SkinSettings.xml!) -->
@@ -27,19 +26,19 @@
                 <include>MS_OnLeftSidebar</include><onright>9600</onright><onup>9500</onup><ondown>9500</ondown>
 
                 <control type="label" id="9581"><width>380</width><height>28</height><textoffsetx>14</textoffsetx><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>MEDIA STUDIO</label></control>
-                <control type="button" id="9501"><include>MS_SettingsNavBtnStyle</include><label>Personalizzazione Skin</label><onfocus>SetProperty(ms_hub_cat,skin,home)</onfocus><onclick>ActivateWindow(SkinSettings)</onclick></control>
-                <control type="button" id="9502"><include>MS_SettingsNavBtnStyle</include><label>Add-on &amp; Repository</label><onfocus>SetProperty(ms_hub_cat,addons,home)</onfocus><onclick>ActivateWindow(AddonBrowser)</onclick></control>
+                <control type="button" id="9501"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31533]</label><onfocus>SetProperty(ms_hub_cat,skin,home)</onfocus><onclick>ActivateWindow(SkinSettings)</onclick></control>
+                <control type="button" id="9502"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31534]</label><onfocus>SetProperty(ms_hub_cat,addons,home)</onfocus><onclick>ActivateWindow(AddonBrowser)</onclick></control>
 
-                <control type="label" id="9582"><width>380</width><height>38</height><textoffsetx>14</textoffsetx><textoffsety>10</textoffsety><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>SISTEMA KODI</label></control>
-                <control type="button" id="9503"><include>MS_SettingsNavBtnStyle</include><label>Interfaccia</label><onfocus>SetProperty(ms_hub_cat,interface,home)</onfocus><onclick>ActivateWindow(InterfaceSettings)</onclick></control>
+                <control type="label" id="9582"><width>380</width><height>38</height><textoffsetx>14</textoffsetx><textoffsety>10</textoffsety><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31325]</label></control>
+                <control type="button" id="9503"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31535]</label><onfocus>SetProperty(ms_hub_cat,interface,home)</onfocus><onclick>ActivateWindow(InterfaceSettings)</onclick></control>
                 <control type="button" id="9504"><include>MS_SettingsNavBtnStyle</include><label>Player</label><onfocus>SetProperty(ms_hub_cat,player,home)</onfocus><onclick>ActivateWindow(PlayerSettings)</onclick></control>
-                <control type="button" id="9505"><include>MS_SettingsNavBtnStyle</include><label>Media &amp; Libreria</label><onfocus>SetProperty(ms_hub_cat,media,home)</onfocus><onclick>ActivateWindow(MediaSettings)</onclick></control>
-                <control type="button" id="9506"><include>MS_SettingsNavBtnStyle</include><label>Sistema (Display &amp; Audio)</label><onfocus>SetProperty(ms_hub_cat,system,home)</onfocus><onclick>ActivateWindow(SystemSettings)</onclick></control>
-                <control type="button" id="9507"><include>MS_SettingsNavBtnStyle</include><label>Servizi &amp; Rete</label><onfocus>SetProperty(ms_hub_cat,services,home)</onfocus><onclick>ActivateWindow(ServiceSettings)</onclick></control>
-                <control type="button" id="9508"><include>MS_SettingsNavBtnStyle</include><label>Profili</label><onfocus>SetProperty(ms_hub_cat,profiles,home)</onfocus><onclick>ActivateWindow(Profiles)</onclick></control>
-                <control type="button" id="9509"><include>MS_SettingsNavBtnStyle</include><label>File manager</label><onfocus>SetProperty(ms_hub_cat,filemanager,home)</onfocus><onclick>ActivateWindow(FileManager)</onclick></control>
-                <control type="button" id="9510"><include>MS_SettingsNavBtnStyle</include><label>Informazioni sistema</label><onfocus>SetProperty(ms_hub_cat,sysinfo,home)</onfocus><onclick>ActivateWindow(SystemInfo)</onclick></control>
-                <control type="button" id="9511"><include>MS_SettingsNavBtnStyle</include><label>Registro eventi</label><onfocus>SetProperty(ms_hub_cat,eventlog,home)</onfocus><onclick>ActivateWindow(EventLog)</onclick></control>
+                <control type="button" id="9505"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31326]</label><onfocus>SetProperty(ms_hub_cat,media,home)</onfocus><onclick>ActivateWindow(MediaSettings)</onclick></control>
+                <control type="button" id="9506"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31327]</label><onfocus>SetProperty(ms_hub_cat,system,home)</onfocus><onclick>ActivateWindow(SystemSettings)</onclick></control>
+                <control type="button" id="9507"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31328]</label><onfocus>SetProperty(ms_hub_cat,services,home)</onfocus><onclick>ActivateWindow(ServiceSettings)</onclick></control>
+                <control type="button" id="9508"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31329]</label><onfocus>SetProperty(ms_hub_cat,profiles,home)</onfocus><onclick>ActivateWindow(Profiles)</onclick></control>
+                <control type="button" id="9509"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31330]</label><onfocus>SetProperty(ms_hub_cat,filemanager,home)</onfocus><onclick>ActivateWindow(FileManager)</onclick></control>
+                <control type="button" id="9510"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31331]</label><onfocus>SetProperty(ms_hub_cat,sysinfo,home)</onfocus><onclick>ActivateWindow(SystemInfo)</onclick></control>
+                <control type="button" id="9511"><include>MS_SettingsNavBtnStyle</include><label>$LOCALIZE[31295]</label><onfocus>SetProperty(ms_hub_cat,eventlog,home)</onfocus><onclick>ActivateWindow(EventLog)</onclick></control>
             </control>
 
             <!-- Unified 24x24 Phosphor Icons (x=168, centered in 54px rows: y=row+15, theme-adaptive on focus/active!) -->
@@ -82,68 +81,68 @@
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),skin) | String.IsEmpty(Window(Home).Property(ms_hub_cat))</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Personalizzazione MEDIA Studio</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Theme Engine con 8 palette e colore HEX, Ambient Glow 2.0, Effetti Premium, Sidebar e Home personalizzabili, protezione spoiler e integrazioni add-on Kodi 22.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31332]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31333]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),addons)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Add-on &amp; Repository</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Gestisci gli add-on installati, verifica gli aggiornamenti, installa pacchetti dal repository ufficiale Kodi 22 o da file ZIP.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31534]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31334]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),interface)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Interfaccia Kodi</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Cambio skin, tema colori nativo, lingua italiana, formato 24 ore, salvaschermo OLED e avvio rapido.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31536]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31335]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),player)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Player Video &amp; Sottotitoli</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Accelerazione hardware, frequenza di aggiornamento 4K HDR, lingue audio/sottotitoli preferite e stile sottotitoli.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31336]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31337]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),media)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Media &amp; Libreria</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Sorgenti NAS (SMB/NFS), scansione Film e Serie TV, azione predefinita OK, pulizia database e collezioni.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31326]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31338]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),system)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Sistema, Display &amp; Audio</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Risoluzione GUI, whitelist 4K/24p, passthrough audio HDMI Dolby/DTS, telecomando CEC e log di debug.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31339]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31340]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),services)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Servizi &amp; Rete</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Controllo remoto LAN (JSON-RPC / HTTP), UPnP/DLNA, AirPlay e client SMB per NAS di rete locale.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31328]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31341]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),profiles)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Profili Utente</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Gestisci profili familiari separati, schermata di accesso e blocco PIN.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31342]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31343]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),filemanager)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>File Manager</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Esplora cartelle locali, condivisioni di rete e sorgenti per copiare ZIP, sottotitoli o configurazioni.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31330]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31344]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),sysinfo)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Informazioni di Sistema</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Hardware, memoria RAM, spazio libero su archiviazione, indirizzo IP LAN e versione Kodi.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31345]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31346]</label></control>
             </control>
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(ms_hub_cat),eventlog)</visible>
                 <left>596</left><top>144</top><width>1276</width><height>180</height>
-                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Registro Eventi</label></control>
-                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>Cronologia degli eventi recenti di sistema, scansioni libreria e aggiornamenti add-on.</label></control>
+                <control type="label"><width>1100</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31295]</label></control>
+                <control type="textbox"><top>52</top><width>1200</width><height>90</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31347]</label></control>
             </control>
 
             <control type="image"><left>596</left><top>330</top><width>1276</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
@@ -153,21 +152,21 @@
                 <left>596</left><top>356</top><width>1276</width><height>112</height>
                 <control type="group">
                     <width>396</width><height>104</height>
-                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>TEMA &amp; PROFILO</label></control>
+                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31348]</label></control>
                     <control type="label"><top>30</top><width>380</width><height>34</height><font>ms_title_lg</font><textcolor>ms_focus</textcolor><label>$VAR[ActiveThemeNameVar] · $VAR[PerfProfileLabelVar]</label></control>
                     <control type="label"><top>68</top><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>Ambient Glow $VAR[ActiveGlowIntensityVar] · GUI $INFO[System.ScreenResolution]</label></control>
                 </control>
                 <control type="image"><left>414</left><top>4</top><width>1</width><height>88</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
                 <control type="group">
                     <left>444</left><width>396</width><height>104</height>
-                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>MEMORIA DI SISTEMA</label></control>
-                    <control type="label"><top>30</top><width>380</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Memory(used.percent)] in uso</label></control>
+                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31349]</label></control>
+                    <control type="label"><top>30</top><width>380</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Memory(used.percent)] $LOCALIZE[31537]</label></control>
                     <control type="label"><top>68</top><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$INFO[System.Memory(used)] / $INFO[System.Memory(total)]</label></control>
                 </control>
                 <control type="image"><left>858</left><top>4</top><width>1</width><height>88</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
                 <control type="group">
                     <left>888</left><width>388</width><height>104</height>
-                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>RETE &amp; VERSIONE</label></control>
+                    <control type="label"><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31350]</label></control>
                     <control type="label"><top>30</top><width>380</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>Kodi $INFO[System.BuildVersionShort]</label></control>
                     <control type="label"><top>68</top><width>380</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>IP LAN: $INFO[Network.IPAddress]</label></control>
                 </control>
@@ -176,17 +175,17 @@
             <control type="image"><left>596</left><top>486</top><width>1276</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
             <!-- Azioni Rapide Dirette (uniformate a ms_btn_md & height=56 come SkinSettings.xml!) -->
-            <control type="label"><left>596</left><top>512</top><width>500</width><height>26</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>ACCESSO RAPIDO</label></control>
+            <control type="label"><left>596</left><top>512</top><width>500</width><height>26</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[31538]</label></control>
             <control type="grouplist" id="9600">
                 <left>596</left><top>548</top><width>1276</width><height>420</height>
                 <orientation>vertical</orientation><itemgap>6</itemgap>
                 <onleft>9500</onleft>
-                <control type="button" id="9601"><include>MS_SettingsPrimaryActionStyle</include><label>Apri Theme Engine (8 palette, colore HEX, Ambient Glow 2.0)</label><onclick>ActivateWindow(1116)</onclick></control>
+                <control type="button" id="9601"><include>MS_SettingsPrimaryActionStyle</include><label>$LOCALIZE[31351]</label><onclick>ActivateWindow(1116)</onclick></control>
                 <control type="button" id="9606"><include>MS_SettingsActionBtnStyle</include><label>$LOCALIZE[31190]</label><onclick>ActivateWindow(1118)</onclick></control>
-                <control type="button" id="9602"><include>MS_SettingsActionBtnStyle</include><label>Personalizza le 8 righe della Home (ordine, sorgenti, layout)</label><onclick>ActivateWindow(1117)</onclick></control>
-                <control type="button" id="9603"><include>MS_SettingsActionBtnStyle</include><label>Configura MEDIA Studio (Effetti, Libreria, Riproduzione, Add-on)</label><onclick>ActivateWindow(SkinSettings)</onclick></control>
-                <control type="button" id="9604"><include>MS_SettingsActionBtnStyle</include><label>Gestisci Add-on installati, aggiornamenti e installazione da ZIP</label><onclick>ActivateWindow(AddonBrowser)</onclick></control>
-                <control type="button" id="9605"><include>MS_SettingsActionBtnStyle</include><label>Aggiorna la libreria video dal NAS adesso</label><onclick>UpdateLibrary(video)</onclick></control>
+                <control type="button" id="9602"><include>MS_SettingsActionBtnStyle</include><label>$LOCALIZE[31352]</label><onclick>ActivateWindow(1117)</onclick></control>
+                <control type="button" id="9603"><include>MS_SettingsActionBtnStyle</include><label>$LOCALIZE[31353]</label><onclick>ActivateWindow(SkinSettings)</onclick></control>
+                <control type="button" id="9604"><include>MS_SettingsActionBtnStyle</include><label>$LOCALIZE[31354]</label><onclick>ActivateWindow(AddonBrowser)</onclick></control>
+                <control type="button" id="9605"><include>MS_SettingsActionBtnStyle</include><label>$LOCALIZE[31355]</label><onclick>UpdateLibrary(video)</onclick></control>
             </control>
         </control>
         <include>MS_Sidebar</include>

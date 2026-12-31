@@ -10,7 +10,7 @@
             <control type="image"><width>1400</width><height>660</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
             <control type="image"><width>1400</width><height>660</height><texture border="10" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
 
-            <control type="label"><left>44</left><top>34</top><width>760</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Segnalibri e capitoli</label></control>
+            <control type="label"><left>44</left><top>34</top><width>760</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31496]</label></control>
             <control type="image"><left>44</left><top>92</top><width>1312</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
             <control type="panel" id="11">

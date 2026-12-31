@@ -11,13 +11,12 @@
 
         <control type="group">
             <include>MS_SidebarSlideContent</include>
-            <include>MS_AmbientGlow</include>
 
             <!-- Header pulito (P1.4: ZERO "elem.") -->
             <control type="group">
                 <include>MS_SafeAreaHeaderAlign</include><top>34</top><width>960</width><height>72</height>
-                <control type="label"><width>900</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Preferiti</label></control>
-                <control type="label"><visible>Integer.IsEqual(Container.NumItems,1)</visible><top>44</top><width>900</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_secondary</textcolor><label>1 contenuto salvato</label></control>
+                <control type="label"><width>900</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31006]</label></control>
+                <control type="label"><visible>Integer.IsEqual(Container.NumItems,1)</visible><top>44</top><width>900</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31556]</label></control>
                 <control type="label"><visible>!Integer.IsEqual(Container.NumItems,1)</visible><top>44</top><width>900</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[Container.NumItems,, contenuti salvati]</label></control>
             </control>
             <control type="label">
@@ -31,13 +30,13 @@
                 <visible>Integer.IsEqual(Container.NumItems,0)</visible>
                 <left>560</left><top>340</top><width>800</width><height>320</height>
                 <control type="image"><left>364</left><top>16</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/fav_fill.png</texture></control>
-                <control type="label"><left>0</left><top>112</top><width>800</width><height>44</height><align>center</align><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>La tua lista Preferiti è vuota</label></control>
-                <control type="label"><left>80</left><top>162</top><width>640</width><height>56</height><align>center</align><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>Apri un film o una serie TV e premi Preferiti (o usa il menu contestuale) per salvarli qui.</label></control>
+                <control type="label"><left>0</left><top>112</top><width>800</width><height>44</height><align>center</align><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31298]</label></control>
+                <control type="label"><left>80</left><top>162</top><width>640</width><height>56</height><align>center</align><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$LOCALIZE[31299]</label></control>
                 <control type="button" id="5090">
                     <left>290</left><top>240</top><width>220</width><height>46</height>
                     <include>MS_BtnGlassStyle</include>
                     <align>center</align>
-                    <label>Esplora Film</label>
+                    <label>$LOCALIZE[31300]</label>
                     <include>MS_OnLeftSidebar</include>
                     <onback>SetFocus(9050)</onback>
                     <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>

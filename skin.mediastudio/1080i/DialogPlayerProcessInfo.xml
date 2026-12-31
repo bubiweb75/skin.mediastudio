@@ -17,7 +17,7 @@
 
             <!-- Header -->
             <control type="image"><left>44</left><top>38</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/chart.png</texture></control>
-            <control type="label"><left>92</left><top>32</top><width>1180</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Informazioni tecniche di riproduzione</label></control>
+            <control type="label"><left>92</left><top>32</top><width>1180</width><height>44</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31264]</label></control>
             <control type="label"><left>92</left><top>76</top><width>1320</width><height>28</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[VideoPlayer.Title]$INFO[VideoPlayer.Container, · Contenitore: ]</label></control>
 
             <control type="button" id="900">
@@ -32,14 +32,14 @@
             <!-- STAGE 1: SORGENTE VIDEO (VideoPlayer.*) -->
             <control type="group">
                 <left>44</left><top>148</top><width>768</width><height>310</height>
-                <control type="label"><top>0</top><width>768</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>1 · SORGENTE VIDEO</label></control>
-                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>Risoluzione:   $INFO[VideoPlayer.VideoResolution,,p]$INFO[VideoPlayer.VideoAspect,  (Aspect: ,)]</label></control>
-                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>Codec Video:   $INFO[VideoPlayer.VideoCodec]</label></control>
-                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>Gamma Dinamica: $INFO[VideoPlayer.HdrType]$INFO[VideoPlayer.HdrDetail, · ]</label><visible>!String.IsEmpty(VideoPlayer.HdrType)</visible></control>
-                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Gamma Dinamica: SDR</label><visible>String.IsEmpty(VideoPlayer.HdrType)</visible></control>
-                <control type="label"><top>162</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Bitrate Video:  $INFO[VideoPlayer.VideoBitrate]</label><visible>!String.IsEmpty(VideoPlayer.VideoBitrate)</visible></control>
-                <control type="label"><top>202</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>FPS / Scansione: $INFO[Player.Process(videofps)]$INFO[Player.Process(videoscantype), · ]</label></control>
-                <control type="label"><top>242</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Dimensione / DAR: $INFO[Player.Process(videowidth)]×$INFO[Player.Process(videoheight)]$INFO[Player.Process(videodar), · DAR ]</label></control>
+                <control type="label"><top>0</top><width>768</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[31265]</label></control>
+                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31266]   $INFO[VideoPlayer.VideoResolution,,p]$INFO[VideoPlayer.VideoAspect,  (Aspect: ,)]</label></control>
+                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31267]   $INFO[VideoPlayer.VideoCodec]</label></control>
+                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31268] $INFO[VideoPlayer.HdrType]$INFO[VideoPlayer.HdrDetail, · ]</label><visible>!String.IsEmpty(VideoPlayer.HdrType)</visible></control>
+                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31268] SDR</label><visible>String.IsEmpty(VideoPlayer.HdrType)</visible></control>
+                <control type="label"><top>162</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31269]  $INFO[VideoPlayer.VideoBitrate]</label><visible>!String.IsEmpty(VideoPlayer.VideoBitrate)</visible></control>
+                <control type="label"><top>202</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31547] $INFO[Player.Process(videofps)]$INFO[Player.Process(videoscantype), · ]</label></control>
+                <control type="label"><top>242</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31548] $INFO[Player.Process(videowidth)]×$INFO[Player.Process(videoheight)]$INFO[Player.Process(videodar), · DAR ]</label></control>
             </control>
 
             <!-- STAGE 2: DECODER & RENDERING (Player.Process(*)) -->
@@ -47,12 +47,12 @@
             <control type="group">
                 <left>868</left><top>148</top><width>768</width><height>310</height>
                 <control type="label"><top>0</top><width>768</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>2 · DECODER &amp; RENDERING</label></control>
-                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>Decoder Video:  $INFO[Player.Process(videodecoder)]</label></control>
-                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_watched_green</textcolor><label>Accelerazione:  Hardware ($INFO[Player.Process(videohwdecoder)])</label><visible>Player.Process(videohwdecoder)</visible></control>
-                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Accelerazione:  Software / CPU</label><visible>!Player.Process(videohwdecoder)</visible></control>
+                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31270]  $INFO[Player.Process(videodecoder)]</label></control>
+                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_watched_green</textcolor><label>$LOCALIZE[31549]  Hardware ($INFO[Player.Process(videohwdecoder)])</label><visible>Player.Process(videohwdecoder)</visible></control>
+                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31549]  Software / CPU</label><visible>!Player.Process(videohwdecoder)</visible></control>
                 <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Pixel Format:   $INFO[Player.Process(pixformat)]</label></control>
                 <control type="label"><top>162</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Deinterlace:    $INFO[Player.Process(deintmethod)]</label></control>
-                <control type="label"><top>202</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>Frame Persi:    $INFO[Player.DropFrames]</label></control>
+                <control type="label"><top>202</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31550]    $INFO[Player.DropFrames]</label></control>
                 <control type="label"><top>242</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Buffer Cache:   $INFO[Player.CacheLevel,,%]</label></control>
             </control>
 
@@ -61,26 +61,26 @@
             <!-- STAGE 3: AUDIO & SOTTOTITOLI -->
             <control type="group">
                 <left>44</left><top>504</top><width>768</width><height>320</height>
-                <control type="label"><top>0</top><width>768</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>3 · AUDIO &amp; SOTTOTITOLI</label></control>
-                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>Audio Sorgente: $INFO[VideoPlayer.AudioCodec]$INFO[VideoPlayer.AudioChannels, · , ch]$INFO[VideoPlayer.AudioLanguage, · ]</label></control>
-                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Bitrate Audio:  $INFO[VideoPlayer.AudioBitrate]</label><visible>!String.IsEmpty(VideoPlayer.AudioBitrate)</visible></control>
-                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Decoder Audio:  $INFO[Player.Process(audiodecoder)]</label></control>
-                <control type="label"><top>162</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Frequenza/Bit:  $INFO[Player.Process(audiosamplerate)]$INFO[Player.Process(audiobitspersample), · , bit]</label></control>
-                <control type="label"><top>202</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Canali Uscita:  $INFO[Player.Process(audiochannels)]</label></control>
-                <control type="label"><top>242</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Sottotitoli:    $INFO[VideoPlayer.SubtitlesLanguage]$INFO[VideoPlayer.SubtitleCodec, · ]$INFO[Player.Process(subtitledecoder), · ]</label><visible>!String.IsEmpty(VideoPlayer.SubtitlesLanguage) | !String.IsEmpty(VideoPlayer.SubtitleCodec)</visible></control>
-                <control type="label"><top>242</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_muted</textcolor><label>Sottotitoli:    Disattivati</label><visible>String.IsEmpty(VideoPlayer.SubtitlesLanguage) + String.IsEmpty(VideoPlayer.SubtitleCodec)</visible></control>
+                <control type="label"><top>0</top><width>768</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[31271]</label></control>
+                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31272] $INFO[VideoPlayer.AudioCodec]$INFO[VideoPlayer.AudioChannels, · , ch]$INFO[VideoPlayer.AudioLanguage, · ]</label></control>
+                <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31273]  $INFO[VideoPlayer.AudioBitrate]</label><visible>!String.IsEmpty(VideoPlayer.AudioBitrate)</visible></control>
+                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31274]  $INFO[Player.Process(audiodecoder)]</label></control>
+                <control type="label"><top>162</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31551]  $INFO[Player.Process(audiosamplerate)]$INFO[Player.Process(audiobitspersample), · , bit]</label></control>
+                <control type="label"><top>202</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31275]  $INFO[Player.Process(audiochannels)]</label></control>
+                <control type="label"><top>242</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31276]    $INFO[VideoPlayer.SubtitlesLanguage]$INFO[VideoPlayer.SubtitleCodec, · ]$INFO[Player.Process(subtitledecoder), · ]</label><visible>!String.IsEmpty(VideoPlayer.SubtitlesLanguage) | !String.IsEmpty(VideoPlayer.SubtitleCodec)</visible></control>
+                <control type="label"><top>242</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31276]    $LOCALIZE[31277]</label><visible>String.IsEmpty(VideoPlayer.SubtitlesLanguage) + String.IsEmpty(VideoPlayer.SubtitleCodec)</visible></control>
             </control>
 
             <!-- STAGE 4: USCITA DISPLAY & SISTEMA (System.*) -->
             <control type="image"><left>838</left><top>508</top><width>1</width><height>290</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
             <control type="group">
                 <left>868</left><top>504</top><width>768</width><height>320</height>
-                <control type="label"><top>0</top><width>768</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>4 · USCITA DISPLAY &amp; SISTEMA</label></control>
-                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>Schermo / Refresh: $INFO[System.ScreenResolution]</label></control>
+                <control type="label"><top>0</top><width>768</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[31278]</label></control>
+                <control type="label"><top>42</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31552] $INFO[System.ScreenResolution]</label></control>
                 <control type="label"><top>82</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>GUI FPS Live:   $INFO[System.FPS]</label></control>
-                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Carico CPU:     $INFO[System.CpuUsage]</label></control>
-                <control type="label"><top>162</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>Memoria RAM:    $INFO[System.Memory(used.percent)]</label></control>
-                <control type="label"><top>222</top><width>768</width><height>56</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><wrapmultiline>true</wrapmultiline><label>Tutti i valori sono letti direttamente da Kodi 22 in tempo reale (nessun valore simulato).</label></control>
+                <control type="label"><top>122</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31553]     $INFO[System.CpuUsage]</label></control>
+                <control type="label"><top>162</top><width>768</width><height>32</height><font>ms_mono_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31279]    $INFO[System.Memory(used.percent)]</label></control>
+                <control type="label"><top>222</top><width>768</width><height>56</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><wrapmultiline>true</wrapmultiline><label>$LOCALIZE[31280]</label></control>
             </control>
         </control>
     </controls>

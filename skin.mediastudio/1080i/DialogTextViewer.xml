@@ -20,7 +20,7 @@
             <control type="label">
                 <left>44</left><top>822</top><width>1472</width><height>28</height>
                 <align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor>
-                <label>Pagina $INFO[Container(5).CurrentPage]/$INFO[Container(5).NumPages]</label>
+                <label>$LOCALIZE[31554] $INFO[Container(5).CurrentPage]/$INFO[Container(5).NumPages]</label>
                 <visible>Integer.IsGreater(Container(5).NumPages,1)</visible>
             </control>
         </control>

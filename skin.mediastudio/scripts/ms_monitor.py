@@ -27,8 +27,16 @@ import urllib.parse
 import zlib
 from collections import OrderedDict
 import xbmc
+import xbmcaddon
 import xbmcgui
 import xbmcvfs
+
+_ADDON = xbmcaddon.Addon("skin.mediastudio")
+
+
+def _loc(sid, fallback=""):
+    val = _ADDON.getLocalizedString(sid) or xbmc.getLocalizedString(sid)
+    return val if val else fallback
 
 try:
     from PIL import Image
@@ -43,7 +51,7 @@ PROP_PCT = "ms_lib_pos_pct"
 SKIN_ID = "skin.mediastudio"
 THUMBS_ROOT = "special://thumbnails/"
 BIAS_CACHE_DIR = "special://profile/addon_data/skin.mediastudio/"
-BIAS_CACHE_FILE = BIAS_CACHE_DIR + "bias_cache_v2.json"
+BIAS_CACHE_FILE = BIAS_CACHE_DIR + "bias_cache_v3.json"
 LOGO_CACHE_FILE = BIAS_CACHE_DIR + "logo_verdict_cache.json"
 CACHE_MAX = 500
 
@@ -154,6 +162,29 @@ def _update_weather_normalized(win) -> None:
             win.setProperty(f"ms_weather_day{i}", _normalize_weather_it(raw_d))
         else:
             win.clearProperty(f"ms_weather_day{i}")
+
+
+def _migrate_legacy_home_titles() -> None:
+    """Clear legacy persisted Italian default widget titles so HomeSlotTitle1..8 localize live in IT/EN."""
+    legacy = {
+        "Continua a guardare", "Ultimi film aggiunti", "Prossimi episodi", "Ultime serie TV",
+        "Più apprezzati", "Film da vedere", "Suggeriti dalla libreria", "Episodi recenti",
+        "Collezioni", "I miei Preferiti", "Esplora per genere", "Add-on video",
+    }
+    for i in range(1, 9):
+        src = (xbmc.getInfoLabel(f"Skin.String(ms_h{i}_src)") or "").strip()
+        title = (xbmc.getInfoLabel(f"Skin.String(ms_h{i}_title)") or "").strip()
+        if src != "custom" and title in legacy:
+            xbmc.executebuiltin(f"Skin.Reset(ms_h{i}_title)")
+
+
+def _clear_bias(win) -> None:
+    """Immediately clear all Bias Light properties so zero stale colors bleed across screens."""
+    win.clearProperty("ms_bias_a1")
+    win.clearProperty("ms_bias_a2")
+    win.clearProperty("ms_bias_b1")
+    win.clearProperty("ms_bias_b2")
+    win.clearProperty("ms_bias_valid")
 
 
 def _clear_pos(win) -> None:
@@ -543,7 +574,9 @@ def _decode_png_rgb(data: bytes):
 
 
 def _extract_hues_from_rgb(samples):
-    """36-bin circular HSV weighted (S*V) primary + secondary (>=40 deg) hue degrees."""
+    """MS-13.5L §6: Area-dominant 36-bin circular HSV hue extraction.
+    Prevents small bright warm highlights (lamps/explosions/logos) from hijacking predominantly cool/cyan/teal cinematic fanarts.
+    """
     count = len(samples)
     if not count:
         return None
@@ -551,16 +584,17 @@ def _extract_hues_from_rgb(samples):
     total_w = 0.0
     for r, g, b in samples:
         h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
-        if s < 0.16 or v < 0.12 or v > 0.97:
+        if s < 0.10 or v < 0.08 or v > 0.98:
             continue
-        w = (s ** 1.15) * v
+        # Area-dominant weighting: moderately saturated moody blues/cyans keep strong weight vs tiny neon highlights
+        w = (0.35 + 0.65 * s) * (0.40 + 0.60 * v)
         ang = h * 2.0 * math.pi
         bkt = bins[int(h * 36.0) % 36]
         bkt[0] += w
         bkt[1] += w * math.cos(ang)
         bkt[2] += w * math.sin(ang)
         total_w += w
-    if total_w / count < 0.012:
+    if total_w / count < 0.015:
         return None
 
     def mean_hue(idxs):
@@ -570,14 +604,14 @@ def _extract_hues_from_rgb(samples):
 
     top = max(range(36), key=lambda i: bins[i][0])
     h1 = mean_hue([(top + d) % 36 for d in (-1, 0, 1)])
-    # MS-13.5g §5: Harmonious analogous companion hue (25..95 deg) so continuous horizontal wash flows naturally with zero clashing blobs!
-    h2 = (h1 + 26.0) % 360.0
+    # Harmonious narrow analogous companion hue (15..42 deg) so cyan/blue fanarts NEVER drift toward yellow/green!
+    h2 = (h1 + 18.0) % 360.0
     analogous = []
     for i in range(36):
-        if bins[i][0] >= bins[top][0] * 0.16:
+        if bins[i][0] >= bins[top][0] * 0.25:
             hi = mean_hue([i])
             dist = min(abs(hi - h1) % 360.0, 360.0 - (abs(hi - h1) % 360.0))
-            if 25.0 <= dist <= 95.0:
+            if 15.0 <= dist <= 42.0:
                 analogous.append(i)
     if analogous:
         h2 = mean_hue([max(analogous, key=lambda i: bins[i][0])])
@@ -636,35 +670,31 @@ def _hues_to_argb_pair(hues, intensity: str):
 
 
 def _resolve_active_artwork(in_home: bool) -> str:
-    """Resolve currently focused item artwork directly via native Kodi InfoLabels (1:1 with HeroBackdropVar!)."""
+    """MS-13.5L §6: Resolve strictly the active media FANART (never poster/thumb fallback!) 1:1 with displayed backdrop."""
     if in_home:
         for cid in ("501", "511", "502", "512", "503", "513", "504", "514", "505", "515", "506", "516", "507", "517", "508", "518"):
             if xbmc.getCondVisibility(f"Control.HasFocus({cid})"):
                 art = (
                     xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(fanart)")
                     or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(tvshow.fanart)")
-                    or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(poster)")
-                    or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(thumb)")
                 )
-                if art:
-                    return art
-        # Hero CTA / Sidebar focused -> match HeroBackdropVar default order (502/512 first, then 501/511!)
+                return art.strip() if art else ""
+        # Hero CTA / Sidebar focused -> match HeroBackdropVar default order (502/512 first, then 501/511)
         for cid in ("502", "512", "501", "511", "503", "513"):
             art = (
                 xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(fanart)")
                 or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(tvshow.fanart)")
-                or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(poster)")
-                or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(thumb)")
             )
-            if art:
-                return art
+            if art and art.strip():
+                return art.strip()
         return ""
-    return (
+    if xbmc.getCondVisibility("ListItem.IsParentFolder"):
+        return ""
+    art = (
         xbmc.getInfoLabel("ListItem.Art(fanart)")
         or xbmc.getInfoLabel("ListItem.Art(tvshow.fanart)")
-        or xbmc.getInfoLabel("ListItem.Art(poster)")
-        or xbmc.getInfoLabel("ListItem.Art(thumb)")
     )
+    return art.strip() if art else ""
 
 
 def _resolve_active_clearlogo(in_home: bool) -> str:
@@ -793,18 +823,20 @@ def _rpc(method: str, params=None):
 
 def _load_local_catalog():
     items = []
+    movie_lbl = _loc(31003, "Movies")
+    tv_lbl = _loc(31004, "TV Shows")
     movies = _rpc("VideoLibrary.GetMovies", {"properties": ["year", "file"]}).get("result", {}).get("movies", [])
     for m in movies:
         t = (m.get("label") or "").strip()
         if t:
             yr = str(m.get("year") or "")
-            items.append((t, t.lower(), f"Film{(' · ' + yr) if yr else ''}", "movie", str(m.get("movieid", "")), m.get("file", "")))
+            items.append((t, t.lower(), f"{movie_lbl}{(' · ' + yr) if yr else ''}", "movie", str(m.get("movieid", "")), m.get("file", "")))
     shows = _rpc("VideoLibrary.GetTVShows", {"properties": ["year"]}).get("result", {}).get("tvshows", [])
     for s in shows:
         t = (s.get("label") or "").strip()
         if t:
             yr = str(s.get("year") or "")
-            items.append((t, t.lower(), f"Serie TV{(' · ' + yr) if yr else ''}", "tvshow", str(s.get("tvshowid", "")), ""))
+            items.append((t, t.lower(), f"{tv_lbl}{(' · ' + yr) if yr else ''}", "tvshow", str(s.get("tvshowid", "")), ""))
     items.sort(key=lambda x: x[1])
     return items
 
@@ -920,6 +952,7 @@ class MSMonitor(xbmc.Monitor):
 
 def main() -> None:
     _init_sidebar_style_default()
+    _migrate_legacy_home_titles()
     home_win = xbmcgui.Window(10000)
     prev = home_win.getProperty(PROP_ALIVE)
     if prev:
@@ -993,6 +1026,10 @@ def main() -> None:
                 if last_key is not None:
                     _clear_pos(home_win)
                     last_key = None
+                if applied_key is not None or home_win.getProperty("ms_bias_valid"):
+                    applied_key = None
+                    pending_art = ""
+                    _clear_bias(home_win)
                 if monitor.waitForAbort(2.5):
                     break
                 continue
@@ -1016,18 +1053,18 @@ def main() -> None:
                         rec_raw = xbmc.getInfoLabel("Skin.String(ms_recent_searches)") or ""
                         recs = [r for r in rec_raw.split("|") if r]
                         if recs:
-                            home_win.setProperty("ms_kb_header", xbmc.getLocalizedString(31212) or "Ricerche recenti")
+                            home_win.setProperty("ms_kb_header", _loc(31212, "Recent searches"))
                             for r in recs[:10]:
                                 hit = next((c for c in kb_catalog if c[1] == r.lower()), None)
                                 if hit:
                                     matches.append(hit)
                                 else:
-                                    matches.append((r, r.lower(), "Recente", "recent", "", ""))
+                                    matches.append((r, r.lower(), _loc(31520, "Recent"), "recent", "", ""))
                         else:
-                            home_win.setProperty("ms_kb_header", xbmc.getLocalizedString(31206) or "Suggerimenti dalla libreria locale")
+                            home_win.setProperty("ms_kb_header", _loc(31206, "Suggestions from local library"))
                             matches = kb_catalog[:10]
                     else:
-                        home_win.setProperty("ms_kb_header", f"{xbmc.getLocalizedString(31206) or 'Suggerimenti'}: \"{q}\"")
+                        home_win.setProperty("ms_kb_header", f"{_loc(31206, 'Suggestions')}: \"{q}\"")
                         starts = [c for c in kb_catalog if c[1].startswith(ql)]
                         contains = [c for c in kb_catalog if (ql in c[1] and not c[1].startswith(ql))]
                         matches = (starts + contains)[:10]
@@ -1048,8 +1085,10 @@ def main() -> None:
             elif kb_last_q is not None:
                 kb_last_q = None
 
-            in_lib = xbmc.getCondVisibility("Window.IsActive(videos) | Window.IsActive(10060)")
+            in_lib = xbmc.getCondVisibility("Window.IsActive(videos)")
             in_home = xbmc.getCondVisibility("Window.IsActive(home)")
+            in_info = xbmc.getCondVisibility("Window.IsActive(movieinformation)")
+            in_media = in_home or in_lib or in_info
 
             # 1. Library position tracking
             if in_lib:
@@ -1079,8 +1118,8 @@ def main() -> None:
                 _clear_pos(home_win)
                 last_key = None
 
-            # 2. Dual-Slot A/B Dynamic Bias Light & Logo Verdict (only on Home / Videos, not Light profile)
-            if (in_home or in_lib) and not xbmc.getCondVisibility("Skin.HasSetting(ms_perf_light)"):
+            # 2. Dual-Slot A/B Dynamic Bias Light & Logo Verdict (strictly media windows with valid fanart!)
+            if in_media and not xbmc.getCondVisibility("Skin.HasSetting(ms_perf_light)"):
                 # MS-13.5d §26: Full Logo Verdict (ok / halo / text fallback, persisted JSON cache!)
                 logo_raw = _resolve_active_clearlogo(in_home)
                 if logo_raw != last_logo:
@@ -1108,44 +1147,56 @@ def main() -> None:
                             home_win.clearProperty("ms_logo_halo")
                             home_win.clearProperty("ms_logo_fallback")
 
-                # Dynamic Bias Light (debounced 0.20s, works with or without PIL, local thumbnail cache!)
+                # Dynamic Bias Light (debounced 0.20s, strictly fanart, immediate clear on empty/missing fanart!)
                 if xbmc.getCondVisibility("Skin.HasSetting(ms_dynamic_artwork_accent)"):
-                    art_raw = _resolve_active_artwork(in_home)
+                    empty_lib = in_lib and not in_info and xbmc.getCondVisibility("Integer.IsEqual(Container.NumItems,0) + !Integer.IsGreater(Container(5501).NumItems,0)")
+                    art_raw = "" if empty_lib else _resolve_active_artwork(in_home)
                     glow_lvl = (xbmc.getInfoLabel("Skin.String(ms_glow_intensity)") or "50").strip() or "50"
-                    if art_raw != pending_art:
-                        pending_art = art_raw
-                        pending_art_ts = now
-                        last_change = now
-                    cur_key = (art_raw, glow_lvl)
-                    if art_raw and cur_key != applied_key and (now - pending_art_ts) >= 0.20:
-                        applied_key = cur_key
-                        if art_raw in hue_cache:
-                            hues = hue_cache[art_raw]
-                            hue_cache.move_to_end(art_raw)
-                        else:
-                            data = _read_artwork_bytes(art_raw)
-                            hues = _extract_bias_hues_from_bytes(data)
-                            xbmc.log(f"[MS-BIAS] pil={HAS_PIL} bytes={len(data)} hues={hues} art={art_raw[:80]}", xbmc.LOGINFO)
-                            if data:
-                                hue_cache[art_raw] = hues
-                                if len(hue_cache) > CACHE_MAX:
-                                    hue_cache.popitem(last=False)
-                                cache_dirty = True
-                        c1, c2 = _hues_to_argb_pair(hues, glow_lvl)
-                        if c1:
-                            nxt_slot = "B" if bias_slot == "A" else "A"
-                            pref = "ms_bias_b" if nxt_slot == "B" else "ms_bias_a"
-                            home_win.setProperty(pref + "1", c1)
-                            home_win.setProperty(pref + "2", c2 or c1)
-                            home_win.setProperty("ms_bias_slot", nxt_slot)
-                            bias_slot = nxt_slot
-                        else:
-                            home_win.clearProperty("ms_bias_a1")
-                            home_win.clearProperty("ms_bias_b1")
-                elif applied_key is not None:
+                    if not art_raw:
+                        if applied_key is not None or pending_art or home_win.getProperty("ms_bias_valid"):
+                            applied_key = None
+                            pending_art = ""
+                            _clear_bias(home_win)
+                    else:
+                        if art_raw != pending_art:
+                            pending_art = art_raw
+                            pending_art_ts = now
+                            last_change = now
+                        cur_key = (art_raw, glow_lvl)
+                        if cur_key != applied_key and (now - pending_art_ts) >= 0.20:
+                            applied_key = cur_key
+                            if art_raw in hue_cache:
+                                hues = hue_cache[art_raw]
+                                hue_cache.move_to_end(art_raw)
+                            else:
+                                data = _read_artwork_bytes(art_raw)
+                                hues = _extract_bias_hues_from_bytes(data)
+                                xbmc.log(f"[MS-BIAS] pil={HAS_PIL} bytes={len(data)} hues={hues} art={art_raw[:80]}", xbmc.LOGINFO)
+                                if data:
+                                    hue_cache[art_raw] = hues
+                                    if len(hue_cache) > CACHE_MAX:
+                                        hue_cache.popitem(last=False)
+                                    cache_dirty = True
+                            c1, c2 = _hues_to_argb_pair(hues, glow_lvl)
+                            if c1:
+                                nxt_slot = "B" if bias_slot == "A" else "A"
+                                pref = "ms_bias_b" if nxt_slot == "B" else "ms_bias_a"
+                                home_win.setProperty(pref + "1", c1)
+                                home_win.setProperty(pref + "2", c2 or c1)
+                                home_win.setProperty("ms_bias_slot", nxt_slot)
+                                home_win.setProperty("ms_bias_valid", "1")
+                                bias_slot = nxt_slot
+                            else:
+                                _clear_bias(home_win)
+                elif applied_key is not None or home_win.getProperty("ms_bias_valid"):
                     applied_key = None
-                    home_win.clearProperty("ms_bias_a1")
-                    home_win.clearProperty("ms_bias_b1")
+                    pending_art = ""
+                    _clear_bias(home_win)
+            else:
+                if applied_key is not None or pending_art or home_win.getProperty("ms_bias_valid"):
+                    applied_key = None
+                    pending_art = ""
+                    _clear_bias(home_win)
 
             if (cache_dirty or logo_dirty) and (now - last_cache_save) >= 120.0:
                 try:

@@ -13,9 +13,9 @@
             <control type="image"><width>560</width><height>304</height><texture border="16" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
 
             <control type="image"><left>36</left><top>34</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_error">icons/phosphor/power.png</texture></control>
-            <control type="label"><left>78</left><top>28</top><width>446</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Chiudi Kodi</label></control>
+            <control type="label"><left>78</left><top>28</top><width>446</width><height>40</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31259]</label></control>
             <control type="image"><left>36</left><top>82</top><width>488</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
-            <control type="label"><left>36</left><top>104</top><width>488</width><height>64</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>Vuoi uscire da Kodi e tornare alla schermata Home di Android TV?</label></control>
+            <control type="label"><left>36</left><top>104</top><width>488</width><height>64</height><font>ms_body_lg</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$LOCALIZE[31260]</label></control>
 
             <control type="grouplist" id="9000">
                 <visible>!System.CanPowerDown + !System.CanSuspend + !System.CanHibernate + !System.CanReboot</visible>
@@ -34,7 +34,7 @@
             <control type="image"><width>600</width><height>640</height><texture border="16" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
 
             <control type="image"><left>36</left><top>32</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/power.png</texture></control>
-            <control type="label" id="2"><left>78</left><top>26</top><width>486</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>Alimentazione</label></control>
+            <control type="label" id="2"><left>78</left><top>26</top><width>486</width><height>42</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31261]</label></control>
             <control type="image"><left>36</left><top>82</top><width>528</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
             <control type="panel" id="9001">

@@ -4,7 +4,6 @@
     <controls>
         <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture></control>
         <control type="group">
-            <include>MS_AmbientGlow</include>
             <control type="button" id="9598">
                 <left>48</left><top>40</top><width>48</width><height>48</height><label/>
                 <texturefocus border="10">ui/btn_icon_focus.png</texturefocus><texturenofocus/>
@@ -43,11 +42,11 @@
                     <onleft>9000</onleft>
                     <control type="radiobutton" id="4">
                         <width>1320</width><height>62</height><radioposx>1240</radioposx>
-                        <label>Abilita schermata di accesso all'avvio</label>
+                        <label>$LOCALIZE[31539]</label>
                     </control>
                     <control type="button" id="5">
                         <width>1320</width><height>62</height><align>left</align><textoffsetx>22</textoffsetx>
-                        <font>ms_title_md</font><label>Accesso automatico profilo</label><label2>$INFO[System.ProfileAutoLogin]</label2>
+                        <font>ms_title_md</font><label>$LOCALIZE[31356]</label><label2>$INFO[System.ProfileAutoLogin]</label2>
                         <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                         <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus border="10">ui/badge_bg.png</texturenofocus>
                         <enable>!Window.IsVisible(ProfileSettings) + !System.HasLoginScreen</enable>

@@ -19,7 +19,7 @@
             <control type="label">
                 <width>200</width><height>32</height><align>center</align>
                 <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
-                <label>Libreria personale</label>
+                <label>$LOCALIZE[31262]</label>
             </control>
         </control>
         <control type="label">
@@ -513,7 +513,7 @@
                 </control>
                 <control type="button" id="32">
                     <width>240</width><height>54</height><font>ms_btn_md</font><align>center</align>
-                    <label>Spazio</label>
+                    <label>$LOCALIZE[31263]</label>
                     <texturefocus border="10" colordiffuse="ms_active_bg">ui/sidebar_active_pill.png</texturefocus><texturenofocus border="10">ui/btn_glass.png</texturenofocus>
                     <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                     <onup>165</onup><ondown>300</ondown>

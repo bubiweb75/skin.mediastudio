@@ -57,7 +57,7 @@
                 <left>1376</left><top>580</top><width>304</width><height>140</height>
                 <orientation>vertical</orientation><itemgap>10</itemgap>
                 <control type="image"><width>304</width><height>40</height><aspectratio align="center">keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/subtitles.png</texture></control>
-                <control type="label"><width>304</width><height>56</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>Installa OpenSubtitles.com da Add-on</label></control>
+                <control type="label"><width>304</width><height>56</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><wrapmultiline>true</wrapmultiline><label>$LOCALIZE[31281]</label></control>
             </control>
         </control>
     </controls>

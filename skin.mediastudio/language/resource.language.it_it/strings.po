@@ -528,3 +528,1343 @@ msgstr "Normale"
 msgctxt "#31227"
 msgid "Slow"
 msgstr "Lenta"
+
+msgctxt "#31230"
+msgid "Add-on Options"
+msgstr "Opzioni Add-on"
+
+msgctxt "#31231"
+msgid "My Rating"
+msgstr "Mia valutazione"
+
+msgctxt "#31232"
+msgid "Use Left / Right to choose a rating and press OK to save immediately."
+msgstr "Usa Sinistra / Destra per scegliere il voto e premi OK per salvare subito."
+
+msgctxt "#31233"
+msgid "Save"
+msgstr "Salva"
+
+msgctxt "#31234"
+msgid "Remove Rating"
+msgstr "Rimuovi voto"
+
+msgctxt "#31235"
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "#31236"
+msgid "Compare palettes in the preview below, then press Apply or Cancel."
+msgstr "Confronta le palette nell'anteprima qui sotto, poi premi Applica o Annulla."
+
+msgctxt "#31237"
+msgid "Preview"
+msgstr "Anteprima"
+
+msgctxt "#31238"
+msgid "CURATED PALETTES"
+msgstr "PALETTE CURATE"
+
+msgctxt "#31239"
+msgid "CUSTOM COLOUR"
+msgstr "COLORE PERSONALIZZATO"
+
+msgctxt "#31240"
+msgid "Enter HEX…"
+msgstr "Inserisci HEX…"
+
+msgctxt "#31241"
+msgid "AMBIENT GLOW INTENSITY"
+msgstr "INTENSITÀ AMBIENT GLOW"
+
+msgctxt "#31242"
+msgid "Off (0%)"
+msgstr "Spento (0%)"
+
+msgctxt "#31243"
+msgid "Subtle (25%)"
+msgstr "Sottile (25%)"
+
+msgctxt "#31244"
+msgid "Balanced (50%)"
+msgstr "Bilanciato (50%)"
+
+msgctxt "#31245"
+msgid "Intense (100%)"
+msgstr "Intenso (100%)"
+
+msgctxt "#31246"
+msgid "Currently applied"
+msgstr "Applicato attualmente"
+
+msgctxt "#31247"
+msgid "Selected in preview (press Apply Theme to save)"
+msgstr "Selezionato in anteprima (premi Applica tema per salvare)"
+
+msgctxt "#31248"
+msgid "Apply Theme"
+msgstr "Applica tema"
+
+msgctxt "#31249"
+msgid "Reset to Royal Blue"
+msgstr "Ripristina Royal Blue"
+
+msgctxt "#31250"
+msgid "Customize Home"
+msgstr "Personalizza Home"
+
+msgctxt "#31251"
+msgid "Manage visibility, order, source, layout and title of all 8 Home rows."
+msgstr "Gestisci visibilità, ordine, sorgente, layout e titolo delle 8 righe della Home."
+
+msgctxt "#31252"
+msgid "ROW & VISIBILITY"
+msgstr "RIGA & VISIBILITÀ"
+
+msgctxt "#31253"
+msgid "ORDER"
+msgstr "ORDINE"
+
+msgctxt "#31254"
+msgid "CURRENT SOURCE (OK TO CHANGE)"
+msgstr "SORGENTE CORRENTE (OK CAMBIA)"
+
+msgctxt "#31255"
+msgid "TITLE"
+msgstr "TITOLO"
+
+msgctxt "#31256"
+msgid "Rename…"
+msgstr "Rinomina…"
+
+msgctxt "#31257"
+msgid "Reset Default Home"
+msgstr "Ripristina Home predefinita"
+
+msgctxt "#31258"
+msgid "Done"
+msgstr "Fatto"
+
+msgctxt "#31259"
+msgid "Exit Kodi"
+msgstr "Chiudi Kodi"
+
+msgctxt "#31260"
+msgid "Do you want to exit Kodi and return to the system home screen?"
+msgstr "Vuoi uscire da Kodi e tornare alla schermata Home di sistema?"
+
+msgctxt "#31261"
+msgid "Power"
+msgstr "Alimentazione"
+
+msgctxt "#31262"
+msgid "Personal Library"
+msgstr "Libreria personale"
+
+msgctxt "#31263"
+msgid "Space"
+msgstr "Spazio"
+
+msgctxt "#31264"
+msgid "Technical Playback Information"
+msgstr "Informazioni tecniche di riproduzione"
+
+msgctxt "#31265"
+msgid "1 · VIDEO SOURCE"
+msgstr "1 · SORGENTE VIDEO"
+
+msgctxt "#31266"
+msgid "Resolution:"
+msgstr "Risoluzione:"
+
+msgctxt "#31267"
+msgid "Video Codec:"
+msgstr "Codec Video:"
+
+msgctxt "#31268"
+msgid "Dynamic Range:"
+msgstr "Gamma Dinamica:"
+
+msgctxt "#31269"
+msgid "Video Bitrate:"
+msgstr "Bitrate Video:"
+
+msgctxt "#31270"
+msgid "Video Decoder:"
+msgstr "Decoder Video:"
+
+msgctxt "#31271"
+msgid "3 · AUDIO & SUBTITLES"
+msgstr "3 · AUDIO & SOTTOTITOLI"
+
+msgctxt "#31272"
+msgid "Source Audio:"
+msgstr "Audio Sorgente:"
+
+msgctxt "#31273"
+msgid "Audio Bitrate:"
+msgstr "Bitrate Audio:"
+
+msgctxt "#31274"
+msgid "Audio Decoder:"
+msgstr "Decoder Audio:"
+
+msgctxt "#31275"
+msgid "Output Channels:"
+msgstr "Canali Uscita:"
+
+msgctxt "#31276"
+msgid "Subtitles:"
+msgstr "Sottotitoli:"
+
+msgctxt "#31277"
+msgid "Disabled"
+msgstr "Disattivati"
+
+msgctxt "#31278"
+msgid "4 · DISPLAY OUTPUT & SYSTEM"
+msgstr "4 · USCITA DISPLAY & SISTEMA"
+
+msgctxt "#31279"
+msgid "RAM Memory:"
+msgstr "Memoria RAM:"
+
+msgctxt "#31280"
+msgid "All values are read directly from Kodi 22 in real time (no simulated values)."
+msgstr "Tutti i valori sono letti direttamente da Kodi 22 in tempo reale (nessun valore simulato)."
+
+msgctxt "#31281"
+msgid "Install OpenSubtitles.com from Add-ons"
+msgstr "Installa OpenSubtitles.com da Add-on"
+
+msgctxt "#31282"
+msgid "Browse Episodes"
+msgstr "Sfoglia episodi"
+
+msgctxt "#31283"
+msgid "Cast & Crew"
+msgstr "Cast e regia"
+
+msgctxt "#31284"
+msgid "Cast is not available in the local metadata for this item."
+msgstr "Cast non disponibile nei metadati locali di questo contenuto."
+
+msgctxt "#31285"
+msgid "Seasons"
+msgstr "Stagioni"
+
+msgctxt "#31286"
+msgid "VIDEO SOURCE"
+msgstr "VIDEO SORGENTE"
+
+msgctxt "#31287"
+msgid "SERIES STRUCTURE"
+msgstr "STRUTTURA SERIE"
+
+msgctxt "#31288"
+msgid "AUDIO SOURCE"
+msgstr "AUDIO SORGENTE"
+
+msgctxt "#31289"
+msgid "NETWORK / STUDIO"
+msgstr "RETE / PRODUZIONE"
+
+msgctxt "#31290"
+msgid "WATCH STATUS"
+msgstr "STATO VISIONE"
+
+msgctxt "#31291"
+msgid "No personal rating"
+msgstr "Nessuna valutazione personale"
+
+msgctxt "#31292"
+msgid "LOCAL LIBRARY"
+msgstr "LIBRERIA LOCALE"
+
+msgctxt "#31293"
+msgid "Direct LAN playback"
+msgstr "Riproduzione diretta LAN"
+
+msgctxt "#31294"
+msgid "Muted"
+msgstr "Muto"
+
+msgctxt "#31295"
+msgid "Event Log"
+msgstr "Registro eventi"
+
+msgctxt "#31296"
+msgid "Year"
+msgstr "Anno"
+
+msgctxt "#31297"
+msgid "Decades"
+msgstr "Decenni"
+
+msgctxt "#31298"
+msgid "Your Favourites list is empty"
+msgstr "La tua lista Preferiti è vuota"
+
+msgctxt "#31299"
+msgid "Open a movie or TV show and press Favourites (or use the context menu) to save it here."
+msgstr "Apri un film o una serie TV e premi Preferiti (o usa il menu contestuale) per salvarli qui."
+
+msgctxt "#31300"
+msgid "Browse Movies"
+msgstr "Esplora Film"
+
+msgctxt "#31301"
+msgid "Completed"
+msgstr "Completata"
+
+msgctxt "#31302"
+msgid "episodes"
+msgstr "episodi"
+
+msgctxt "#31303"
+msgid "movies watched"
+msgstr "film visti"
+
+msgctxt "#31304"
+msgid "Now Playing"
+msgstr "Riproduzione in corso"
+
+msgctxt "#31305"
+msgid "No content found"
+msgstr "Nessun contenuto trovato"
+
+msgctxt "#31306"
+msgid "Add media sources or clear any active filters from the Options panel."
+msgstr "Aggiungi sorgenti multimediali o rimuovi eventuali filtri attivi dal pannello Opzioni."
+
+msgctxt "#31307"
+msgid "Open Options"
+msgstr "Apri Opzioni"
+
+msgctxt "#31308"
+msgid "No playback in progress"
+msgstr "Nessuna riproduzione in sospeso"
+
+msgctxt "#31309"
+msgid "Partially watched movies and episodes will appear here automatically."
+msgstr "I film e gli episodi interrotti appariranno qui automaticamente."
+
+msgctxt "#31310"
+msgid "IN-PROGRESS MOVIES"
+msgstr "FILM IN CORSO"
+
+msgctxt "#31311"
+msgid "IN-PROGRESS EPISODES"
+msgstr "EPISODI IN CORSO"
+
+msgctxt "#31312"
+msgid "Preview hidden (spoiler guard active)"
+msgstr "Anteprima nascosta (protezione spoiler attiva)"
+
+msgctxt "#31313"
+msgid "Options"
+msgstr "Opzioni"
+
+msgctxt "#31314"
+msgid "Poster Grid"
+msgstr "Griglia Poster"
+
+msgctxt "#31315"
+msgid "Cinematic View"
+msgstr "Vista Cinematica"
+
+msgctxt "#31316"
+msgid "List View"
+msgstr "Vista Elenco"
+
+msgctxt "#31317"
+msgid "EPISODE VIEW"
+msgstr "VISUALIZZAZIONE EPISODI"
+
+msgctxt "#31318"
+msgid "Landscape 16:9 Grid"
+msgstr "Griglia Landscape 16:9"
+
+msgctxt "#31319"
+msgid "Cinematic Episodes"
+msgstr "Cinematica Episodi"
+
+msgctxt "#31320"
+msgid "Split List with Preview"
+msgstr "Elenco con Anteprima"
+
+msgctxt "#31321"
+msgid "Spoiler Guard"
+msgstr "Protezione spoiler"
+
+msgctxt "#31322"
+msgid "Watch Status"
+msgstr "Stato visione"
+
+msgctxt "#31323"
+msgid "EXPLORE"
+msgstr "ESPLORA"
+
+msgctxt "#31324"
+msgid "Update Library"
+msgstr "Aggiorna libreria"
+
+msgctxt "#31325"
+msgid "KODI SYSTEM"
+msgstr "SISTEMA KODI"
+
+msgctxt "#31326"
+msgid "Media & Library"
+msgstr "Media & Libreria"
+
+msgctxt "#31327"
+msgid "System (Display & Audio)"
+msgstr "Sistema (Display & Audio)"
+
+msgctxt "#31328"
+msgid "Services & Network"
+msgstr "Servizi & Rete"
+
+msgctxt "#31329"
+msgid "Profiles"
+msgstr "Profili"
+
+msgctxt "#31330"
+msgid "File Manager"
+msgstr "File Manager"
+
+msgctxt "#31331"
+msgid "System Information"
+msgstr "Informazioni sistema"
+
+msgctxt "#31332"
+msgid "MEDIA Studio Customization"
+msgstr "Personalizzazione MEDIA Studio"
+
+msgctxt "#31333"
+msgid "Theme Engine with 8 palettes and custom HEX colour, Ambient Glow 2.0, Cinematic effects, customizable Sidebar and Home, spoiler guard and Kodi 22 add-on integrations."
+msgstr "Theme Engine con 8 palette e colore HEX, Ambient Glow 2.0, effetti Cinematic, Sidebar e Home personalizzabili, protezione spoiler e integrazioni add-on Kodi 22."
+
+msgctxt "#31334"
+msgid "Manage installed add-ons, check for updates, install packages from the official Kodi 22 repository or from ZIP files."
+msgstr "Gestisci gli add-on installati, verifica gli aggiornamenti, installa pacchetti dal repository ufficiale Kodi 22 o da file ZIP."
+
+msgctxt "#31335"
+msgid "Switch skin, native colour theme, interface language, 24-hour clock format, OLED screensaver and startup window."
+msgstr "Cambio skin, tema colori nativo, lingua interfaccia, formato 24 ore, salvaschermo OLED e avvio rapido."
+
+msgctxt "#31336"
+msgid "Video Player & Subtitles"
+msgstr "Player Video & Sottotitoli"
+
+msgctxt "#31337"
+msgid "Hardware acceleration, 4K HDR refresh rate switching, preferred audio/subtitle languages and subtitle styling."
+msgstr "Accelerazione hardware, frequenza di aggiornamento 4K HDR, lingue audio/sottotitoli preferite e stile sottotitoli."
+
+msgctxt "#31338"
+msgid "Media sources (SMB/NFS), Movies & TV Shows scraping, default OK action, database cleaning and collections."
+msgstr "Sorgenti NAS (SMB/NFS), scansione Film e Serie TV, azione predefinita OK, pulizia database e collezioni."
+
+msgctxt "#31339"
+msgid "System, Display & Audio"
+msgstr "Sistema, Display & Audio"
+
+msgctxt "#31340"
+msgid "GUI resolution, 4K/24p whitelist, HDMI Dolby/DTS audio passthrough, CEC remote control and debug logging."
+msgstr "Risoluzione GUI, whitelist 4K/24p, passthrough audio HDMI Dolby/DTS, telecomando CEC e log di debug."
+
+msgctxt "#31341"
+msgid "LAN remote control (JSON-RPC / HTTP), UPnP/DLNA, AirPlay and SMB client for local network storage."
+msgstr "Controllo remoto LAN (JSON-RPC / HTTP), UPnP/DLNA, AirPlay e client SMB per NAS di rete locale."
+
+msgctxt "#31342"
+msgid "User Profiles"
+msgstr "Profili Utente"
+
+msgctxt "#31343"
+msgid "Manage separate family profiles, login screen and PIN lock."
+msgstr "Gestisci profili familiari separati, schermata di accesso e blocco PIN."
+
+msgctxt "#31344"
+msgid "Browse local folders, network shares and sources to copy ZIP files, subtitles or configurations."
+msgstr "Esplora cartelle locali, condivisioni di rete e sorgenti per copiare ZIP, sottotitoli o configurazioni."
+
+msgctxt "#31345"
+msgid "System Information"
+msgstr "Informazioni di Sistema"
+
+msgctxt "#31346"
+msgid "Hardware, RAM memory, free storage space, LAN IP address and Kodi version."
+msgstr "Hardware, memoria RAM, spazio libero su archiviazione, indirizzo IP LAN e versione Kodi."
+
+msgctxt "#31347"
+msgid "History of recent system events, library scans and add-on updates."
+msgstr "Cronologia degli eventi recenti di sistema, scansioni libreria e aggiornamenti add-on."
+
+msgctxt "#31348"
+msgid "THEME & PROFILE"
+msgstr "TEMA & PROFILO"
+
+msgctxt "#31349"
+msgid "SYSTEM MEMORY"
+msgstr "MEMORIA DI SISTEMA"
+
+msgctxt "#31350"
+msgid "NETWORK & VERSION"
+msgstr "RETE & VERSIONE"
+
+msgctxt "#31351"
+msgid "Open Theme Engine (8 palettes, HEX colour, Ambient Glow 2.0)"
+msgstr "Apri Theme Engine (8 palette, colore HEX, Ambient Glow 2.0)"
+
+msgctxt "#31352"
+msgid "Customize the 8 Home rows (order, sources, layout)"
+msgstr "Personalizza le 8 righe della Home (ordine, sorgenti, layout)"
+
+msgctxt "#31353"
+msgid "Configure MEDIA Studio (Effects, Library, Playback, Add-ons)"
+msgstr "Configura MEDIA Studio (Effetti, Libreria, Riproduzione, Add-on)"
+
+msgctxt "#31354"
+msgid "Manage installed add-ons, updates and ZIP installation"
+msgstr "Gestisci Add-on installati, aggiornamenti e installazione da ZIP"
+
+msgctxt "#31355"
+msgid "Update video library now"
+msgstr "Aggiorna la libreria video adesso"
+
+msgctxt "#31356"
+msgid "Auto-login profile"
+msgstr "Accesso automatico profilo"
+
+msgctxt "#31357"
+msgid "MEDIA Studio Settings"
+msgstr "Impostazioni MEDIA Studio"
+
+msgctxt "#31358"
+msgid "Appearance & Themes"
+msgstr "Aspetto & Temi"
+
+msgctxt "#31359"
+msgid "Effects & Performance"
+msgstr "Effetti & Prestazioni"
+
+msgctxt "#31360"
+msgid "Home & Widgets"
+msgstr "Home & Widget"
+
+msgctxt "#31361"
+msgid "Library & TV Shows"
+msgstr "Libreria & Serie TV"
+
+msgctxt "#31362"
+msgid "Playback & OSD"
+msgstr "Riproduzione & OSD"
+
+msgctxt "#31363"
+msgid "Add-ons & Integrations"
+msgstr "Add-on & Integrazioni"
+
+msgctxt "#31364"
+msgid "Advanced"
+msgstr "Avanzate"
+
+msgctxt "#31365"
+msgid "Kodi Settings"
+msgstr "Impostazioni Kodi"
+
+msgctxt "#31366"
+msgid "Open Theme Engine"
+msgstr "Apri Theme Engine"
+
+msgctxt "#31367"
+msgid "ClearLogo Mode"
+msgstr "Modalità ClearLogo"
+
+msgctxt "#31368"
+msgid "Custom HEX Colour (#RRGGBB)…"
+msgstr "Colore personalizzato HEX (#RRGGBB)…"
+
+msgctxt "#31369"
+msgid "Dynamic Artwork Bias Light"
+msgstr "Bias Light dinamico da fanart"
+
+msgctxt "#31370"
+msgid "Show Weather in Home header (if configured in Kodi)"
+msgstr "Mostra Meteo nell'intestazione Home (se configurato in Kodi)"
+
+msgctxt "#31371"
+msgid "PERFORMANCE PROFILES (PRESETS)"
+msgstr "PROFILI PRESTAZIONALI (PRESET)"
+
+msgctxt "#31372"
+msgid "Light — Reduced effects, maximum responsiveness (disables animations and glow)"
+msgstr "Light — Effetti ridotti, massima reattività (disattiva animazioni e glow)"
+
+msgctxt "#31373"
+msgid "Balanced (Default OLED TV) — Dynamic focus, Glass and 50% Glow"
+msgstr "Balanced (Predefinito TV OLED) — Focus dinamico, Glass e Glow 50%"
+
+msgctxt "#31374"
+msgid "Cinematic (Full Effects) — Dual 75% Ambient Glow and extended transitions"
+msgstr "Cinematic (Effetti Completi) — Doppio Ambient Glow 75% e transizioni estese"
+
+msgctxt "#31375"
+msgid "INDIVIDUAL EFFECT OVERRIDES"
+msgstr "CONTROLLO INDIVIDUALE EFFETTI (OVERRIDE)"
+
+msgctxt "#31376"
+msgid "Dynamic Focus (subtle elevation + outer perimeter glow)"
+msgstr "Focus Dinamico (ingrandimento morbido + glow perimetrale esterno)"
+
+msgctxt "#31377"
+msgid "Ambient Glow 2.0 (current intensity:"
+msgstr "Ambient Glow 2.0 (intensità attuale:"
+
+msgctxt "#31378"
+msgid "Translucent OLED Glass surfaces (Sidebar, Options drawer, dialogs)"
+msgstr "Superfici OLED Glass traslucide (Sidebar, pannello Opzioni, dialoghi)"
+
+msgctxt "#31379"
+msgid "Cinematic Transitions (fanart crossfade, panel slides, smooth scroll)"
+msgstr "Transizioni Cinematografiche (crossfade fanart, slide pannelli, scroll fluido)"
+
+msgctxt "#31380"
+msgid "Micro-interactions (CTA elevation, button and state visual feedback)"
+msgstr "Microinterazioni (elevazione CTA, feedback visivo pulsanti e stati)"
+
+msgctxt "#31381"
+msgid "Open Home Customizer (Reorder, sources, Poster/Landscape, 8 rows)"
+msgstr "Apri Personalizzazione Home (Riordina, sorgenti, Poster/Landscape, 8 righe)"
+
+msgctxt "#31382"
+msgid "Row"
+msgstr "Riga"
+
+msgctxt "#31383"
+msgid "Spoiler guard for unwatched episodes (plot and thumbnail)"
+msgstr "Protezione spoiler per episodi non ancora visti (trama e miniatura)"
+
+msgctxt "#31384"
+msgid "Use Episode Timeline as default episodes view"
+msgstr "Usa Episode Timeline come vista predefinita episodi"
+
+msgctxt "#31385"
+msgid "Direct Play on OK (Kodi global setting — resumes immediately)"
+msgstr "Riproduzione Diretta con OK (impostazione globale Kodi — riprende subito)"
+
+msgctxt "#31386"
+msgid "Classic Mode: OK opens Details first (Kodi global setting)"
+msgstr "Modalità classica: OK apre prima Dettagli (impostazione globale Kodi)"
+
+msgctxt "#31387"
+msgid "Compact video OSD (hides extended title during playback)"
+msgstr "OSD video compatto (nasconde titolo esteso durante la riproduzione)"
+
+msgctxt "#31388"
+msgid "Show chapter indicator in Player OSD (when video has chapters)"
+msgstr "Mostra indicatore capitoli nel Player OSD (quando il video contiene capitoli)"
+
+msgctxt "#31389"
+msgid "Open Add-on Browser (Installed, Repositories, Updates, Install from ZIP)"
+msgstr "Apri Browser Add-on (Installati, Repository, Aggiornamenti, Installa da ZIP)"
+
+msgctxt "#31390"
+msgid "Up Next (Netflix-style next episode prompt)"
+msgstr "Up Next (Prossimo episodio stile Netflix)"
+
+msgctxt "#31391"
+msgid "Global Search (Global search for Movies, Shows, Episodes, Cast)"
+msgstr "Global Search (Ricerca globale Film, Serie, Episodi, Cast)"
+
+msgctxt "#31392"
+msgid "OpenSubtitles.com (Subtitle downloads for Kodi 22)"
+msgstr "OpenSubtitles.com (Download sottotitoli Kodi 22)"
+
+msgctxt "#31393"
+msgid "Trakt (Scrobbling and watch status sync)"
+msgstr "Trakt (Scrobbling e sincronizzazione stato visione)"
+
+msgctxt "#31394"
+msgid "TMDb Helper (Extended metadata, collections and details)"
+msgstr "TMDb Helper (Metadati estesi, collezioni e dettagli)"
+
+msgctxt "#31395"
+msgid "Keymap Editor (Customize TV remote keys)"
+msgstr "Keymap Editor (Personalizzazione tasti telecomando TV)"
+
+msgctxt "#31396"
+msgid "Library Auto Update (Scheduled library updates)"
+msgstr "Library Auto Update (Aggiornamento programmato libreria)"
+
+msgctxt "#31397"
+msgid "YouTube (Official trailer playback from Details)"
+msgstr "YouTube (Riproduzione trailer ufficiali dalla scheda Dettagli)"
+
+msgctxt "#31398"
+msgid "Artwork Dump (Local HD/4K artwork caching)"
+msgstr "Artwork Dump (Download locale artwork cinematografici HD/4K)"
+
+msgctxt "#31399"
+msgid "Reset all MEDIA Studio settings to defaults"
+msgstr "Ripristina tutte le impostazioni MEDIA Studio ai valori predefiniti"
+
+msgctxt "#31400"
+msgid "Open Kodi System Settings (Interface, Video, Audio, Network, Add-ons)"
+msgstr "Apri Impostazioni di sistema Kodi (Interfaccia, Video, Audio, Rete, Add-on)"
+
+msgctxt "#31401"
+msgid "OPTION DETAILS & PERFORMANCE IMPACT"
+msgstr "DETTAGLIO OPZIONE & IMPATTO PRESTAZIONALE"
+
+msgctxt "#31402"
+msgid "Recently Added Movies"
+msgstr "Ultimi film aggiunti"
+
+msgctxt "#31403"
+msgid "Next Episodes"
+msgstr "Prossimi episodi"
+
+msgctxt "#31404"
+msgid "Recently Added TV Shows"
+msgstr "Ultime serie TV"
+
+msgctxt "#31405"
+msgid "Top Rated Movies"
+msgstr "Più apprezzati"
+
+msgctxt "#31406"
+msgid "Unwatched Movies"
+msgstr "Film da vedere"
+
+msgctxt "#31407"
+msgid "Suggested from Library"
+msgstr "Suggeriti dalla libreria"
+
+msgctxt "#31408"
+msgid "My Favourites"
+msgstr "I miei Preferiti"
+
+msgctxt "#31409"
+msgid "Recent Episodes"
+msgstr "Episodi recenti"
+
+msgctxt "#31410"
+msgid "Browse by Genre"
+msgstr "Esplora per genere"
+
+msgctxt "#31411"
+msgid "Video Add-ons"
+msgstr "Add-on video"
+
+msgctxt "#31412"
+msgid "1 season"
+msgstr "1 stagione"
+
+msgctxt "#31413"
+msgid "seasons"
+msgstr "stagioni"
+
+msgctxt "#31414"
+msgid "of"
+msgstr "di"
+
+msgctxt "#31415"
+msgid "episodes watched"
+msgstr "episodi visti"
+
+msgctxt "#31416"
+msgid "watched"
+msgstr "visti"
+
+msgctxt "#31417"
+msgid "Plot hidden to avoid spoilers (unwatched episode)."
+msgstr "Trama nascosta per evitare spoiler (episodio non ancora visto)."
+
+msgctxt "#31418"
+msgid "No plot available in local library."
+msgstr "Nessuna trama disponibile nella libreria locale."
+
+msgctxt "#31419"
+msgid "All"
+msgstr "Tutti"
+
+msgctxt "#31420"
+msgid "In progress"
+msgstr "In corso"
+
+msgctxt "#31421"
+msgid "Watched"
+msgstr "Visto"
+
+msgctxt "#31422"
+msgid "Unwatched"
+msgstr "Non visto"
+
+msgctxt "#31423"
+msgid "Preview hidden"
+msgstr "Anteprima nascosta"
+
+msgctxt "#31424"
+msgid "Mark as unwatched"
+msgstr "Segna come non visto"
+
+msgctxt "#31425"
+msgid "Mark as watched"
+msgstr "Segna come visto"
+
+msgctxt "#31426"
+msgid "Mark series unwatched"
+msgstr "Segna serie non vista"
+
+msgctxt "#31427"
+msgid "Mark series watched"
+msgstr "Segna serie vista"
+
+msgctxt "#31428"
+msgid "Episodes"
+msgstr "Episodi"
+
+msgctxt "#31429"
+msgid "movies"
+msgstr "film"
+
+msgctxt "#31430"
+msgid "1 episode in progress"
+msgstr "1 episodio in corso"
+
+msgctxt "#31431"
+msgid "1 item in progress"
+msgstr "1 contenuto in corso"
+
+msgctxt "#31432"
+msgid "1 movie"
+msgstr "1 film"
+
+msgctxt "#31433"
+msgid "unwatched"
+msgstr "da vedere"
+
+msgctxt "#31434"
+msgid "All watched"
+msgstr "Tutti visti"
+
+msgctxt "#31435"
+msgid "1 series"
+msgstr "1 serie"
+
+msgctxt "#31436"
+msgid "Select a season"
+msgstr "Seleziona una stagione"
+
+msgctxt "#31437"
+msgid "All episodes"
+msgstr "Tutti gli episodi"
+
+msgctxt "#31438"
+msgid "1 episode left"
+msgstr "1 episodio da vedere"
+
+msgctxt "#31439"
+msgid "Resume"
+msgstr "Riprendi"
+
+msgctxt "#31440"
+msgid "Play"
+msgstr "Riproduci"
+
+msgctxt "#31441"
+msgid "Details"
+msgstr "Dettagli"
+
+msgctxt "#31442"
+msgid "Back"
+msgstr "Indietro"
+
+msgctxt "#31443"
+msgid "Change episode view"
+msgstr "Cambia vista episodi"
+
+msgctxt "#31444"
+msgid "Spoilers hidden"
+msgstr "Spoiler nascosti"
+
+msgctxt "#31445"
+msgid "Refresh metadata"
+msgstr "Aggiorna metadati"
+
+msgctxt "#31446"
+msgid "Off (0%)"
+msgstr "Disattivo (0%)"
+
+msgctxt "#31447"
+msgid "Cinematic"
+msgstr "Cinematic"
+
+msgctxt "#31448"
+msgid "16:9 Grid"
+msgstr "Griglia 16:9"
+
+msgctxt "#31449"
+msgid "Split List"
+msgstr "Elenco Split"
+
+msgctxt "#31450"
+msgid "Installed · Configure"
+msgstr "Installato · Configura"
+
+msgctxt "#31451"
+msgid "Installed · Launch"
+msgstr "Installato · Avvia"
+
+msgctxt "#31452"
+msgid "Install from repo"
+msgstr "Installa dal repo"
+
+msgctxt "#31453"
+msgid "3rd-party repo (rector.stuff)"
+msgstr "Repo 3P (rector.stuff)"
+
+msgctxt "#31454"
+msgid "Advanced & Reset"
+msgstr "Avanzate & Ripristino"
+
+msgctxt "#31455"
+msgid "Appearance & Theme Engine"
+msgstr "Aspetto & Theme Engine"
+
+msgctxt "#31456"
+msgid "Light / Balanced / Cinematic profiles and individual controls for Focus, Ambient Glow, Glass and Transitions."
+msgstr "Profili Light / Balanced / Cinematic e controllo individuale di Focus, Ambient Glow, Glass e Transizioni."
+
+msgctxt "#31457"
+msgid "Customize all 8 Home rows: order, source, Poster/Landscape layout and title."
+msgstr "Personalizza tutte le 8 righe della Home: ordine, sorgente, layout Poster/Landscape e titolo."
+
+msgctxt "#31458"
+msgid "Default episodes view, spoiler guard and Phosphor watch status indicators."
+msgstr "Vista predefinita episodi, protezione spoiler e indicatori di visione Phosphor."
+
+msgctxt "#31459"
+msgid "Direct play on OK, instant resume and Player OSD style."
+msgstr "Riproduzione diretta con OK, ripresa immediata e stile Player OSD."
+
+msgctxt "#31460"
+msgid "Live status, configuration and installation of supported Kodi 22 add-ons."
+msgstr "Stato live, configurazione e installazione degli add-on compatibili Kodi 22 supportati."
+
+msgctxt "#31461"
+msgid "Reset MEDIA Studio configuration and access Kodi system settings."
+msgstr "Ripristino configurazione MEDIA Studio e impostazioni di sistema Kodi."
+
+msgctxt "#31462"
+msgid "8 curated palettes, custom HEX colour, Ambient Glow 2.0 and Pure Black OLED canvas."
+msgstr "8 palette curate, colore HEX personalizzato, Ambient Glow 2.0 e superficie OLED Pure Black."
+
+msgctxt "#31463"
+msgid "Text only"
+msgstr "Solo testo"
+
+msgctxt "#31464"
+msgid "Logo and title"
+msgstr "Logo e titolo"
+
+msgctxt "#31465"
+msgid "Automatic (Logo when available)"
+msgstr "Automatico (Logo se disponibile)"
+
+msgctxt "#31466"
+msgid "Opens the visual Theme Engine picker with 8 curated palettes, custom HEX colour and Ambient Glow 2.0 intensity. Performance impact: negligible (uses native Kodi 22 colour themes)."
+msgstr "Apre il selettore visivo del Theme Engine con 8 palette curate, colore HEX personalizzato e intensità Ambient Glow 2.0. Impatto prestazionale: trascurabile (usa color theme nativi Kodi 22)."
+
+msgctxt "#31467"
+msgid "Controls ClearLogo display on Home, Cinematic view, Details and OSD: Automatic (shows logo if artwork exists), Text only, or Logo and title together. Impact: none."
+msgstr "Controlla la visualizzazione dei ClearLogo su Home, vista Cinematica, Dettagli e OSD: Automatico (mostra il logo se presente negli artwork), Solo testo, oppure Logo e titolo insieme. Impatto: nullo."
+
+msgctxt "#31468"
+msgid "Enter a custom #RRGGBB hex colour code to automatically generate a readable, persistent OLED palette. Impact: none."
+msgstr "Permette di inserire un codice colore #RRGGBB personalizzato generando automaticamente una palette OLED leggibile e persistente. Impatto: nullo."
+
+msgctxt "#31469"
+msgid "Automatically adapts the ambient Bias Light to the dominant tones of the active media fanart, caching results locally for smooth navigation."
+msgstr "Adatta automaticamente il Bias Light ambientale ai toni dominanti della fanart del contenuto selezionato, salvando il risultato in cache locale per evitare rallentamenti."
+
+msgctxt "#31470"
+msgid "Displays temperature and weather conditions in the Home header when a weather provider is configured in Kodi Settings → Services → Weather."
+msgstr "Mostra temperatura e condizioni meteo nell'intestazione della Home quando un servizio meteo è configurato in Impostazioni Kodi → Servizi → Meteo."
+
+msgctxt "#31471"
+msgid "Light profile: disables animations, perimeter glow and translucent surfaces for maximum responsiveness on older hardware or Reduced Motion preference."
+msgstr "Profilo Light: disattiva animazioni, glow perimetrale e superfici traslucide per la massima reattività su hardware datati o preferenza Reduced Motion."
+
+msgctxt "#31472"
+msgid "Balanced profile (recommended for OLED TV / Android TV): enables OLED Glass surfaces, 50% Ambient Glow and smooth transitions with low RAM footprint."
+msgstr "Profilo Balanced (raccomandato per TV OLED / Android TV): attiva superfici OLED Glass, Ambient Glow al 50% e transizioni fluide con consumo RAM inferiore a Estuary."
+
+msgctxt "#31473"
+msgid "Cinematic profile (Full Effects): enables dual 75% Ambient Glow, full OLED Glass surfaces and extended cinematic transitions. Moderate GPU impact."
+msgstr "Profilo Cinematic (Effetti Completi): attiva doppio Ambient Glow al 75%, superfici OLED Glass complete e tutte le transizioni cinematografiche. Impatto GPU moderato."
+
+msgctxt "#31474"
+msgid "Shows the crisp white border and outer perimeter glow on the focused item, keeping text pixel-locked without zoom blur."
+msgstr "Mostra il bordo bianco nitido e il bagliore perimetrale esterno sul contenuto selezionato, mantenendo dimensioni e testo pixel-locked senza blur da zoom."
+
+msgctxt "#31475"
+msgid "Enables or disables the ambient background illumination (Ambient Glow 2.0) matching the active theme or media fanart. Minimal GPU impact."
+msgstr "Attiva o disattiva l'illuminazione ambientale (Ambient Glow 2.0) coerente con la palette attiva o la fanart multimediale. Impatto GPU minimo."
+
+msgctxt "#31476"
+msgid "Uses translucent OLED Glass panels for Sidebar, Options drawer, Notifications and Dialogs. When off, uses high-contrast opaque #0B0D14 surfaces."
+msgstr "Usa pannelli traslucidi OLED Glass per Sidebar, Opzioni, Notifiche e Dialoghi. Se disattivo, applica superfici opache #0B0D14 ad alto contrasto."
+
+msgctxt "#31477"
+msgid "Customize Sidebar sections: show, hide and reorder active items. Settings and Power remain pinned at the bottom. Impact: none."
+msgstr "Personalizza le sezioni della barra laterale: mostra, nascondi e riordina le voci attive. Impostazioni ed Esci restano sempre ancorati in basso. Impatto prestazionale: nullo."
+
+msgctxt "#31478"
+msgid "Configure all 8 scrollable Home rows: order, source (including Collections and custom plugin:// widgets), Poster 2:3 or Landscape 16:9 layout and custom title."
+msgstr "Configura tutte le 8 righe scorrevoli della Home: ordine, sorgente (inclusi widget Collezioni e plugin:// personalizzati), layout Poster 2:3 o Landscape 16:9 e titolo personalizzato."
+
+msgctxt "#31479"
+msgid "Automatically hides plots and thumbnails of unwatched episodes across all TV Show/Episode views. Zero external dependencies."
+msgstr "Nasconde automaticamente trame e miniature degli episodi non ancora visti in tutte le viste Serie TV/Episodi. Nessuna dipendenza esterna."
+
+msgctxt "#31480"
+msgid "Sets Episode Timeline as the default view when opening episodes of a TV show."
+msgstr "Imposta Episode Timeline come vista predefinita all'apertura degli episodi di una serie TV."
+
+msgctxt "#31481"
+msgid "Modifies Kodi's global video select action (myvideos.selectaction): pressing OK starts or resumes playback immediately; Details remain available via the context menu."
+msgstr "Modifica l'azione globale video di Kodi (myvideos.selectaction): premendo OK avvia o riprende subito la riproduzione; la scheda Dettagli resta accessibile dal menu contestuale."
+
+msgctxt "#31482"
+msgid "Modifies Kodi's global video select action (myvideos.selectaction): pressing OK opens the Details screen with plot, cast and technical info first."
+msgstr "Modifica l'azione globale video di Kodi (myvideos.selectaction): premendo OK apre prima la scheda Dettagli con trama, cast e informazioni tecniche."
+
+msgctxt "#31483"
+msgid "Reduces Player OSD footprint by hiding extended title and subtitle during playback."
+msgstr "Riduce l'ingombro del Player OSD nascondendo titolo esteso e sottotitolo durante la riproduzione."
+
+msgctxt "#31484"
+msgid "Shows the current chapter number and title in the Player OSD when the video file contains real chapters. Impact: none."
+msgstr "Mostra numero e titolo del capitolo corrente nel Player OSD quando il file video contiene capitoli reali. Impatto prestazionale: nullo."
+
+msgctxt "#31485"
+msgid "Opens the native Kodi 22 add-on manager to browse installed add-ons, repositories, updates and manual ZIP installation."
+msgstr "Apre il gestore nativo degli add-on Kodi 22 per sfogliare gli add-on installati, i repository, gli aggiornamenti e l'installazione manuale da file ZIP."
+
+msgctxt "#31486"
+msgid "Displays a next-episode prompt near the end of an episode with native OLED skin override. Requires official service.upnext add-on."
+msgstr "Mostra l'avviso prossimo episodio a fine puntata con skin override OLED nativo. Prerequisito: add-on ufficiale service.upnext (nessun account richiesto)."
+
+msgctxt "#31487"
+msgid "Unified local search for Movies, TV Shows, Episodes and Cast. Requires script.globalsearch (otherwise MEDIA Studio uses native filtering)."
+msgstr "Ricerca locale unificata per Film, Serie, Episodi e Cast. Prerequisito: script.globalsearch (se assente, MEDIA Studio usa il filtro nativo)."
+
+msgctxt "#31488"
+msgid "Download subtitles from the Player OSD. Requires service.subtitles.opensubtitles-com and a free OpenSubtitles.com account."
+msgstr "Download sottotitoli dal Player OSD. Prerequisito: service.subtitles.opensubtitles-com + account gratuito OpenSubtitles.com."
+
+msgctxt "#31489"
+msgid "Extended metadata, complete collections and optional missing movies. Requires plugin.video.themoviedb.helper. Medium-high RAM impact."
+msgstr "Metadati estesi, collezioni complete e film mancanti opzionali. Prerequisito: plugin.video.themoviedb.helper. Impatto RAM medio-alto."
+
+msgctxt "#31490"
+msgid "Customize remote control hotkeys without manually editing XML files. Requires script.keymap (zero idle impact)."
+msgstr "Personalizza i tasti rapidi del telecomando senza modificare file XML a mano. Prerequisito: script.keymap (impatto a riposo: nullo)."
+
+msgctxt "#31491"
+msgid "Automatically updates your library on a schedule without waking NAS drives continuously. Requires service.libraryautoupdate."
+msgstr "Aggiorna automaticamente la libreria NAS a intervalli programmati senza svegliare continuamente i dischi (preferibile a Watchdog su NAS). Prerequisito: service.libraryautoupdate."
+
+msgctxt "#31492"
+msgid "Enables official trailer playback directly from the Details screen. Requires plugin.video.youtube and a YouTube Data v3 API key."
+msgstr "Abilita la riproduzione dei trailer ufficiali direttamente dalla scheda Dettagli. Prerequisito: plugin.video.youtube + API key YouTube Data v3."
+
+msgctxt "#31493"
+msgid "Saves HD/4K clearlogos and artwork locally alongside your media. Requires third-party repository repository.rector.stuff."
+msgstr "Salva clearlogo e artwork HD/4K in locale sul NAS. Prerequisito: repository di terze parti repository.rector.stuff (non nel repo ufficiale Kodi)."
+
+msgctxt "#31494"
+msgid "Use the arrow keys to explore options: description, current status, performance impact and prerequisites are shown here."
+msgstr "Usa le frecce per esplorare le opzioni: qui vengono mostrati descrizione, stato corrente, impatto prestazionale ed eventuali prerequisiti."
+
+msgctxt "#31495"
+msgid "Buffering..."
+msgstr "Caricamento..."
+
+msgctxt "#31496"
+msgid "Bookmarks & Chapters"
+msgstr "Segnalibri e capitoli"
+
+msgctxt "#31497"
+msgid "NEXT EPISODE"
+msgstr "PROSSIMO EPISODIO"
+
+msgctxt "#31498"
+msgid "Close"
+msgstr "Chiudi"
+
+msgctxt "#31499"
+msgid "Unable to save Custom.xml (check skin folder permissions)"
+msgstr "Impossibile salvare Custom.xml (permessi cartella skin)"
+
+msgctxt "#31500"
+msgid "Active palette:"
+msgstr "Palette attiva:"
+
+msgctxt "#31501"
+msgid "Enter HEX colour (#RRGGBB)"
+msgstr "Inserisci colore HEX (#RRGGBB)"
+
+msgctxt "#31502"
+msgid "Invalid HEX format (use #RRGGBB)"
+msgstr "Formato HEX non valido (usa #RRGGBB)"
+
+msgctxt "#31503"
+msgid "Custom colour applied:"
+msgstr "Colore personalizzato applicato:"
+
+msgctxt "#31504"
+msgid "Intensity:"
+msgstr "Intensità:"
+
+msgctxt "#31505"
+msgid "Dynamic accent extracted:"
+msgstr "Accento dinamico estratto:"
+
+msgctxt "#31506"
+msgid "moved to position"
+msgstr "spostata in posizione"
+
+msgctxt "#31507"
+msgid "Custom title for Row"
+msgstr "Titolo personalizzato Riga"
+
+msgctxt "#31508"
+msgid "renamed:"
+msgstr "rinominata:"
+
+msgctxt "#31509"
+msgid "All 8 Home rows restored to defaults"
+msgstr "Tutte le 8 righe ripristinate ai valori predefiniti"
+
+msgctxt "#31510"
+msgid "Sidebar order and visibility restored to defaults"
+msgstr "Ordine e visibilità ripristinati ai valori predefiniti"
+
+msgctxt "#31511"
+msgid "Marked as watched"
+msgstr "Segnato come visto"
+
+msgctxt "#31512"
+msgid "Marked as unwatched"
+msgstr "Segnato come non visto"
+
+msgctxt "#31513"
+msgid "Rating saved:"
+msgstr "Valutazione salvata:"
+
+msgctxt "#31514"
+msgid "Rating removed"
+msgstr "Valutazione rimossa"
+
+msgctxt "#31515"
+msgid "Updated:"
+msgstr "Aggiornato:"
+
+msgctxt "#31516"
+msgid "OK starts / resumes playback directly"
+msgstr "OK avvia / riprende direttamente"
+
+msgctxt "#31517"
+msgid "OK opens the Details screen"
+msgstr "OK apre la schermata Dettagli"
+
+msgctxt "#31518"
+msgid "Active profile:"
+msgstr "Profilo attivo:"
+
+msgctxt "#31519"
+msgid "Mode:"
+msgstr "Modalità:"
+
+msgctxt "#31520"
+msgid "Recent"
+msgstr "Recente"
+
+msgctxt "#31521"
+msgid "Kodi Global Setting"
+msgstr "Impostazione globale Kodi"
+
+msgctxt "#31522"
+msgid "This modifies Kodi's global video select action (myvideos.selectaction) and also affects other skins. Continue?"
+msgstr "Questa opzione modifica l'azione globale video di Kodi (myvideos.selectaction) e influisce anche sulle altre skin. Continuare?"
+
+msgctxt "#31523"
+msgid "Select Row Source"
+msgstr "Seleziona sorgente riga"
+
+msgctxt "#31524"
+msgid "Custom source (plugin:// or playlist path)…"
+msgstr "Sorgente personalizzata (plugin:// o percorso playlist)…"
+
+msgctxt "#31525"
+msgid "Enter widget path (e.g. plugin://… or special://…)"
+msgstr "Inserisci percorso widget (es. plugin://… o special://…)"
+
+msgctxt "#31526"
+msgid "Custom Widget"
+msgstr "Widget personalizzato"
+
+msgctxt "#31527"
+msgid "Cinematic"
+msgstr "Cinematica"
+
+msgctxt "#31528"
+msgid "Grid"
+msgstr "Griglia"
+
+msgctxt "#31529"
+msgid "List"
+msgstr "Elenco"
+
+msgctxt "#31530"
+msgid "Profile"
+msgstr "Profilo"
+
+msgctxt "#31531"
+msgid "episodes in progress"
+msgstr "episodi in corso"
+
+msgctxt "#31532"
+msgid "shows"
+msgstr "serie"
+
+msgctxt "#31533"
+msgid "Skin Customization"
+msgstr "Personalizzazione Skin"
+
+msgctxt "#31534"
+msgid "Add-ons & Repositories"
+msgstr "Add-on & Repository"
+
+msgctxt "#31535"
+msgid "Interface"
+msgstr "Interfaccia"
+
+msgctxt "#31536"
+msgid "Kodi Interface"
+msgstr "Interfaccia Kodi"
+
+msgctxt "#31537"
+msgid "in use"
+msgstr "in uso"
+
+msgctxt "#31538"
+msgid "QUICK ACCESS"
+msgstr "ACCESSO RAPIDO"
+
+msgctxt "#31539"
+msgid "Enable login screen on startup"
+msgstr "Abilita schermata di accesso all'avvio"
+
+msgctxt "#31540"
+msgid "Watch Progress"
+msgstr "Avanzamento visione"
+
+msgctxt "#31541"
+msgid "VIEW MODE"
+msgstr "VISUALIZZAZIONE"
+
+msgctxt "#31542"
+msgid "SORT & FILTER"
+msgstr "ORDINA E FILTRA"
+
+msgctxt "#31543"
+msgid "Sort"
+msgstr "Ordina"
+
+msgctxt "#31544"
+msgid "Direction:"
+msgstr "Direzione:"
+
+msgctxt "#31545"
+msgid "Filter"
+msgstr "Filtra"
+
+msgctxt "#31546"
+msgid "Genres"
+msgstr "Generi"
+
+msgctxt "#31547"
+msgid "FPS / Scan:"
+msgstr "FPS / Scansione:"
+
+msgctxt "#31548"
+msgid "Dimensions / DAR:"
+msgstr "Dimensione / DAR:"
+
+msgctxt "#31549"
+msgid "Acceleration:"
+msgstr "Accelerazione:"
+
+msgctxt "#31550"
+msgid "Dropped Frames:"
+msgstr "Frame Persi:"
+
+msgctxt "#31551"
+msgid "Sample Rate / Bit:"
+msgstr "Frequenza/Bit:"
+
+msgctxt "#31552"
+msgid "Display / Refresh:"
+msgstr "Schermo / Refresh:"
+
+msgctxt "#31553"
+msgid "CPU Load:"
+msgstr "Carico CPU:"
+
+msgctxt "#31554"
+msgid "Page"
+msgstr "Pagina"
+
+msgctxt "#31555"
+msgid "Local LAN archive"
+msgstr "Archivio LAN locale"
+
+msgctxt "#31556"
+msgid "1 saved item"
+msgstr "1 contenuto salvato"
+
+msgctxt "#31557"
+msgid "Special"
+msgstr "Speciale"
+
+msgctxt "#31558"
+msgid "Replaces pure OLED black #000000 with a dark graphite #0A0C12 canvas. Keeping it off maximizes infinite contrast on OLED displays."
+msgstr "Sostituisce il nero puro OLED #000000 con uno sfondo grafite scuro #0A0C12. Disattivarlo massimizza il contrasto infinito sugli schermi OLED."
+
+msgctxt "#31559"
+msgid "Enables fanart crossfades and synchronized Sidebar and drawer slides. Disabling makes every window transition instant."
+msgstr "Abilita crossfade fanart e scorrimento sincronizzato della Sidebar e dei pannelli. Disattivarlo rende ogni cambio di finestra istantaneo."
+
+msgctxt "#31560"
+msgid "Controls visual micro-feedback on buttons and Apple TV primary CTA elevation."
+msgstr "Controlla i micro-feedback visivi sui pulsanti e sull'elevazione della CTA primaria bianca Apple TV."
+
+msgctxt "#31561"
+msgid "Syncs watched status and ratings with Trakt.tv. Requires script.trakt and a Trakt account (avoid double scrobbling with TMDb Helper)."
+msgstr "Sincronizza visioni e valutazioni con Trakt.tv. Prerequisito: script.trakt + account Trakt (evitare scrobbling doppio con TMDb Helper)."
+
+msgctxt "#31562"
+msgid "Are you still watching?"
+msgstr "Stai ancora guardando?"
+
+msgctxt "#31563"
+msgid "Stop"
+msgstr "Ferma"
+
+msgctxt "#31564"
+msgid "Watch Now"
+msgstr "Guarda ora"

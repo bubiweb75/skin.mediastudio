@@ -34,9 +34,9 @@
     <include name="MS_SafeAreaCinematicStrip">
         <left>132</left><top>614</top><width>1680</width><height>422</height>
     </include>
-    <!-- MS-13.5h §3: Compact Natural Ambient Gradient Bounds (220px bottom-anchored, coordinated with lowered Cinematic posters, fanart stays hero!) -->
+    <!-- MS-13.5L §6: Seamless Integrated Fullscreen Bias Light Bounds (400px tall soft vertical feather, zero separate band!) -->
     <include name="MS_BiasLightBounds">
-        <left>0</left><top>860</top><width>1920</width><height>220</height>
+        <left>0</left><top>680</top><width>1920</width><height>400</height>
     </include>
     <include name="MS_SafeAreaGrid">
         <left>132</left><width>1708</width>
@@ -187,21 +187,21 @@
         </definition>
     </include>
 
-    <!-- MS-13.5g §5 + MS-13.5h §3 + MS-13.5k §1: Natural Ambient Gradient Bias Light — compact 200-240px bottom-anchored continuous wash, automatically disabled on empty views with no artwork! -->
+    <!-- MS-13.5L §6 & §7: Context-Aware Integrated Natural Ambient Bias Light — strictly visible ONLY on media views with valid fanart, NEVER in Settings/Addons/System/Weather/Empty/Playback! -->
     <include name="MS_AmbientGlow">
         <control type="group">
-            <visible>!Skin.HasSetting(ms_fx_no_ambient) + !Skin.HasSetting(ms_ambient_off) + !Skin.HasSetting(ms_perf_light) + !String.IsEqual(Skin.String(ms_glow_intensity),0) + ![Window.IsActive(videos) + Integer.IsEqual(Container.NumItems,0) + !Integer.IsGreater(Container(5501).NumItems,0)] + ![[Window.IsActive(favouritesbrowser) | Window.IsActive(favourites)] + Integer.IsEqual(Container.NumItems,0)]</visible>
-            <!-- Static Theme Ambient Wash (continuous edge-to-edge bottom gradient when dynamic accent is OFF or monochrome art) -->
+            <visible>!Player.HasVideo + !Skin.HasSetting(ms_fx_no_ambient) + !Skin.HasSetting(ms_ambient_off) + !Skin.HasSetting(ms_perf_light) + !String.IsEqual(Skin.String(ms_glow_intensity),0) + [[Window.IsActive(home) + [!String.IsEmpty(Container(501).ListItem.Art(fanart)) | !String.IsEmpty(Container(501).ListItem.Art(tvshow.fanart)) | !String.IsEmpty(Container(502).ListItem.Art(fanart)) | !String.IsEmpty(Container(502).ListItem.Art(tvshow.fanart)) | !String.IsEmpty(Container(511).ListItem.Art(fanart)) | !String.IsEmpty(Container(512).ListItem.Art(fanart))]] | [Window.IsActive(videos) + Integer.IsGreater(Container.NumItems,0) + [!String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(tvshow.fanart))]] | [Window.IsActive(movieinformation) + [!String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(tvshow.fanart))]]]</visible>
+            <!-- Static Theme Ambient Wash (only when dynamic accent is OFF) -->
             <control type="group">
-                <visible>!Skin.HasSetting(ms_dynamic_artwork_accent) | [String.IsEmpty(Window(Home).Property(ms_bias_a1)) + String.IsEmpty(Window(Home).Property(ms_bias_b1))]</visible>
+                <visible>!Skin.HasSetting(ms_dynamic_artwork_accent)</visible>
                 <control type="image">
                     <visible>String.IsEqual(Skin.String(ms_glow_intensity),25)</visible>
-                    <left>0</left><top>880</top><width>1920</width><height>200</height>
+                    <left>0</left><top>740</top><width>1920</width><height>340</height>
                     <texture colordiffuse="ms_glow_25">ui/bias_wash_left.png</texture>
                 </control>
                 <control type="image">
                     <visible>String.IsEqual(Skin.String(ms_glow_intensity),25)</visible>
-                    <left>0</left><top>880</top><width>1920</width><height>200</height>
+                    <left>0</left><top>740</top><width>1920</width><height>340</height>
                     <texture colordiffuse="ms_glow_25">ui/bias_wash_right.png</texture>
                 </control>
                 <control type="image">
@@ -216,29 +216,29 @@
                 </control>
                 <control type="image">
                     <visible>String.IsEqual(Skin.String(ms_glow_intensity),75)</visible>
-                    <left>0</left><top>850</top><width>1920</width><height>230</height>
+                    <left>0</left><top>660</top><width>1920</width><height>420</height>
                     <texture colordiffuse="ms_glow_75">ui/bias_wash_left.png</texture>
                 </control>
                 <control type="image">
                     <visible>String.IsEqual(Skin.String(ms_glow_intensity),75)</visible>
-                    <left>0</left><top>850</top><width>1920</width><height>230</height>
+                    <left>0</left><top>660</top><width>1920</width><height>420</height>
                     <texture colordiffuse="ms_glow_75">ui/bias_wash_right.png</texture>
                 </control>
                 <control type="image">
                     <visible>String.IsEqual(Skin.String(ms_glow_intensity),100)</visible>
-                    <left>0</left><top>840</top><width>1920</width><height>240</height>
+                    <left>0</left><top>640</top><width>1920</width><height>440</height>
                     <texture colordiffuse="ms_glow_100">ui/bias_wash_left.png</texture>
                 </control>
                 <control type="image">
                     <visible>String.IsEqual(Skin.String(ms_glow_intensity),100)</visible>
-                    <left>0</left><top>840</top><width>1920</width><height>240</height>
+                    <left>0</left><top>640</top><width>1920</width><height>440</height>
                     <texture colordiffuse="ms_glow_100">ui/bias_wash_right.png</texture>
                 </control>
             </control>
 
-            <!-- Dynamic Dual-Slot A/B Natural Ambient Gradient (edge-to-edge 0..1920 x 220px seamless horizontal color blend, zero spots/circles, 650ms Cinematic / 350ms Standard crossfade!) -->
+            <!-- Dynamic Dual-Slot A/B Natural Ambient Gradient (strictly requires ms_bias_valid=1 from active media fanart!) -->
             <control type="group">
-                <visible>Skin.HasSetting(ms_dynamic_artwork_accent) + [!String.IsEmpty(Window(Home).Property(ms_bias_a1)) | !String.IsEmpty(Window(Home).Property(ms_bias_b1))]</visible>
+                <visible>Skin.HasSetting(ms_dynamic_artwork_accent) + String.IsEqual(Window(Home).Property(ms_bias_valid),1) + [!String.IsEmpty(Window(Home).Property(ms_bias_a1)) | !String.IsEmpty(Window(Home).Property(ms_bias_b1))]</visible>
                 <!-- Slot A -->
                 <control type="group">
                     <animation effect="fade" start="100" end="0" time="650" tween="sine" easing="inout" condition="String.IsEqual(Window(Home).Property(ms_bias_slot),B) + $EXP[MS_MotionCinematic]">Conditional</animation>
@@ -285,13 +285,13 @@
                 </control>
                 <control type="label">
                     <width>auto</width><height>36</height>
-                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>cc000000</shadowcolor>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[WeatherTempVar]</label>
                 </control>
                 <control type="label">
                     <visible>!String.IsEmpty(Window(Home).Property(ms_weather_cond)) | !String.IsEmpty(Weather.Data(Current.Condition)) | !String.IsEmpty(Weather.Conditions)</visible>
                     <width>auto</width><height>36</height>
-                    <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><shadowcolor>cc000000</shadowcolor>
+                    <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>· $VAR[WeatherCondVar]</label>
                 </control>
             </control>
@@ -336,7 +336,7 @@
             <left>1468</left><top>1032</top><width>400</width><height>28</height>
             <control type="label">
                 <left>0</left><top>0</top><width>224</width><height>26</height>
-                <align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                <align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><shadowcolor>ff000000</shadowcolor>
                 <label>$VAR[LibraryPosTextVar]</label>
             </control>
             <!-- Proportional 160px thin track + 20-step (5% precision) real library position fill -->

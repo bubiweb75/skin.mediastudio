@@ -9,7 +9,7 @@
 
     <include name="MS_SettingsHeader">
         <param name="title">Impostazioni</param>
-        <param name="subtitle">MEDIA Studio v$INFO[System.AddonVersion(skin.mediastudio)] · Palette $VAR[ActiveThemeNameVar] · Profilo $VAR[PerfProfileLabelVar]</param>
+        <param name="subtitle">MEDIA Studio v$INFO[System.AddonVersion(skin.mediastudio)] · Palette $VAR[ActiveThemeNameVar] · $LOCALIZE[31530] $VAR[PerfProfileLabelVar]</param>
         <definition>
             <control type="group">
                 <include>MS_SafeAreaHeaderAlign</include><top>30</top><width>1180</width><height>72</height>

@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.0.0">Stable v1.0.0</a> ·
-  <a href="https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.10">Public Beta v1.1.0-beta.10</a> ·
+  <a href="https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.11">Public Beta v1.1.0-beta.11</a> ·
   <a href="INSTALLATION.md">Installation &amp; Rollback</a> ·
   <a href="COMPATIBILITY.md">Compatibility</a> ·
   <a href="KNOWN-ISSUES.md">Known Issues</a>
@@ -36,10 +36,13 @@
 
 ## Key Features
 
-- **Pure Black OLED & Satin Silver Identity:** True `#000000` OLED canvas, crisp `2×` supersampled Satin Silver `MS` monogram, clean borderless headers, and Micro-radius (`4 / 6 / 8 / 12 px`) card geometry.
+- **Fullscreen Cinematic Fanart & Larger ClearLogos:** Full-bleed `1920×1080` fanart behind posters with gradual bottom transition, `+35%` enlarged ClearLogos with automatic text fallback, transparent unfocused header controls (`A–Z` / `Year` and `Options`), and crisp clock-grade text, logo, and icon shadows.
 - **3 Sidebar Modes:** **Cinematic** (transparent, full-bleed fanart behind the menu — default), **OLED Glass**, and **Pure Black**, with customizable section order and visibility.
-- **Compact Natural Ambient Gradient (Dynamic Bias Light):** Seamless edge-to-edge `220 px` bottom ambient wash dynamically sampled from cached artwork (pure-Python stdlib JPEG/PNG extractor — zero external dependencies; suspends artwork sampling while video playback is active to minimize background overhead, and turns off automatically on empty views).
-- **Cinematic Motion Engine:** 3 motion levels (`Off` / `Standard` / `Cinematic`), 3 speed presets (`Fast` / `Normal` / `Slow`), `Reduce Motion`, and `Light` performance profile.
+- **Context-Aware Dynamic Bias Light:** Seamless edge-to-edge bottom ambient wash sampled strictly from active media fanart with area-dominant hue extraction (pure-Python stdlib JPEG/PNG fallback — zero external dependencies). Automatically disabled in Settings, Add-on Manager, system windows, empty states, and during video playback, and anchored to the `1920×1080` viewport when expanding the sidebar.
+- **Cinematic Motion Engine & Performance Profiles:** 3 motion levels (`Off` / `Standard` / `Cinematic`), 3 speed presets (`Fast` / `Normal` / `Slow`), `Reduce Motion`, and 3 performance profiles (**Light** / **Balanced** / **Cinematic** — 100% free & open source).
+- **Complete English & Italian Localization:** 100% localized UI (`en_gb` / `it_it`, `465`/`465` strings) with instant live language switching and zero skin reinstall required.
+- **Customizable Home Widgets (8 Rows + `plugin://` Support):** Open **Settings → MEDIA Studio Settings → Home & Widgets → Customize Home** to toggle visibility, reorder, rename, switch between `Poster 2:3` and `Landscape 16:9`, and pick from 12 built-in library sources or enter any custom **`plugin://` add-on path or `.xsp` smart playlist**.
+- **Shared Kodi Settings Isolation:** MEDIA Studio never modifies global Kodi settings automatically on install or activation. Only two standard Kodi settings can be changed upon explicit user action: `lookandfeel.skincolors` (when selecting a theme in Theme Engine) and `myvideos.selectaction` / `myvideos.playaction` (only after an explicit confirmation dialog in **Playback & OSD**).
 - **Theme Engine:** 8 curated palettes (`Royal Blue`, `Ice Blue`, `Emerald`, `Crimson`, `Amber`, `Purple`, `Titanium`, `Pure White`) + custom `#RRGGBB` HEX accent with live preview.
 - **Smart Non-Destructive Jump Bar:** Direct D-pad access (`Right` in Grid & List including incomplete last rows, `Down` in Cinematic View, plus Header button). Respects current `Title` / `Year` / `Decades` (`1940`, `1960`, …) and `Ascending` / `Descending` order without altering incompatible sorts unless explicitly chosen.
 - **Complete Movies, TV Shows & Collections Experience:** 3 Movie/TV views (Grid, Cinematic, List), 4 Episode views (16:9 Landscape Grid, Cinematic, Split List, Episode Timeline), Spoiler Guard, ClearLogo quality verdict with automatic text fallback, clean empty states, and native Movie Sets (**Collections**).
@@ -59,11 +62,11 @@
 
 > Stable repository users will **never** receive automatic beta updates; `repository.mediastudio` continues serving `v1.0.0` until `v1.1.0` is declared stable.
 
-### Public Beta Channel (`v1.1.0-beta.10` / `1.1.0~beta10` — Opt-In ZIP)
-1. Download `skin.mediastudio-1.1.0~beta10.zip` (and optional `.sha256`) from the [v1.1.0-beta.10 Pre-release](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.10).
-2. In Kodi 22, open **Add-ons → Install from zip file** and select `skin.mediastudio-1.1.0~beta10.zip`.
-3. Confirm switching to **MEDIA Studio**. Existing `v1.0.0` skin settings are preserved automatically.
-4. **Upgrading to future stable `v1.1.0`:** Version `1.1.0~beta10` uses official Kodi prerelease ordering (`1.0.0 < 1.1.0~beta10 < 1.1.0`). If you also have `repository.mediastudio` installed with automatic updates enabled in Kodi, Kodi will offer the automatic upgrade once final stable `v1.1.0` is published; ZIP-only testers can simply install the future `v1.1.0` release ZIP manually.
+### Public Beta Channel (`v1.1.0-beta.11` / `1.1.0~beta11` — Opt-In ZIP)
+1. Download `skin.mediastudio-1.1.0~beta11.zip` (and optional `.sha256`) from the [v1.1.0-beta.11 Pre-release](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.11).
+2. In Kodi 22, open **Add-ons → Install from zip file** and select `skin.mediastudio-1.1.0~beta11.zip`.
+3. Confirm switching to **MEDIA Studio**. Existing `v1.0.0` or `beta.10` skin settings are preserved automatically.
+4. **Upgrading to future stable `v1.1.0`:** Version `1.1.0~beta11` uses official Kodi prerelease ordering (`1.0.0 < 1.1.0~beta10 < 1.1.0~beta11 < 1.1.0`). If you also have `repository.mediastudio` installed with automatic updates enabled in Kodi, Kodi will offer the automatic upgrade once final stable `v1.1.0` is published; ZIP-only testers can simply install the future `v1.1.0` release ZIP manually.
 
 ### Returning to Stable (`v1.0.0`)
 1. Switch temporarily to **Estuary** (**Settings → Interface → Skin**).
@@ -75,7 +78,7 @@
 ## Compatibility Summary
 
 - **Verified on Test Devices:**
-  - **Sony Bravia XR-55A80J** (Android TV 12, ARM 32-bit, Kodi `22.0-BETA1`, `1920×1080` GUI optimized for 4K OLED with native 4K HDR10 & Dolby Vision playback): measured **`171.2 MiB` PSS**, **`1.61 s` cold start**, `0` skin/Python errors on our test device.
+  - **Sony Bravia XR-55A80J** (Android TV 12, ARM 32-bit, Kodi `22.0-BETA1`, `1920×1080` GUI optimized for 4K OLED with native 4K HDR10 & Dolby Vision playback): measured **`166.8 MiB` PSS** (compared with `171.2 MiB` on `beta.10`), **`1.50 s` cold start**, `0` skin/Python errors on our test device.
   - **Windows 11 x64** (`Kodi 22.0-BETA1`, `1920×1080` GUI): clean install, upgrade from `v1.0.0`, rollback to `v1.0.0`, `0` log errors.
 - **Not Yet Tested (Community Testers Welcome!):** Linux, LibreELEC, CoreELEC, NVIDIA Shield TV, macOS, tvOS, iOS, Xbox.
 - **Not Supported:** Kodi 21 (Omega) and older (`xbmc.gui 5.18.0` is required).
@@ -86,7 +89,7 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) and [KNOWN-ISSUES.md](KNOWN-ISSUES.md) 
 
 ## Public Roadmap
 - **v1.0.0 (Released):** Core Pure Black OLED Movies & TV Shows foundation, Theme Engine, Player OSD, Repository auto-updates.
-- **v1.1.0 Public Beta (Current — `1.1.0~beta10`):** Satin Silver branding, transparent Cinematic Sidebar, compact Dynamic Bias Light, Cinematic Motion Engine, Next-aligned non-destructive Jump Bar, Logo Verdict, clean empty states, and TV-grade interaction polish.
+- **v1.1.0 Public Beta (Current — `1.1.0~beta11`):** Complete IT/EN localization, fullscreen cinematic fanart, enlarged ClearLogos, cinematic shadows, transparent header controls, context-aware Dynamic Bias Light, `Cinematic` profile rename, custom `plugin://` widget support, explicit consent for shared Kodi playback settings, and seamless sidebar expansion.
 - **v1.1.0 Final / MS-13.6+ (Next):** Full Kodi sections (Music, Photos, Live TV / PVR, Radio, Games), companion helper add-on separation, and official Team Kodi repository submission readiness.
 
 ---

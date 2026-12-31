@@ -11,14 +11,14 @@
     <controls>
         <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture></control>
         <control type="image">
-            <left>0</left><top>0</top><width>1920</width><height>820</height>
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
             <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
-            <aspectratio align="right" aligny="top">scale</aspectratio>
+            <aspectratio align="right" aligny="center">scale</aspectratio>
             <visible>!Skin.HasSetting(ms_perf_light)</visible>
         </control>
-        <control type="image"><left>0</left><top>0</top><width>1640</width><height>820</height><texture>colors/scrim_hero_left.png</texture></control>
-        <control type="image"><left>0</left><top>0</top><width>1420</width><height>820</height><texture colordiffuse="aa000000">colors/scrim_hero_left.png</texture></control>
-        <control type="image"><left>0</left><top>220</top><width>1920</width><height>620</height><texture>colors/scrim_detail_bottom.png</texture></control>
+        <control type="image"><left>0</left><top>0</top><width>1640</width><height>1080</height><texture>colors/scrim_hero_left.png</texture></control>
+        <control type="image"><left>0</left><top>0</top><width>1420</width><height>1080</height><texture colordiffuse="aa000000">colors/scrim_hero_left.png</texture></control>
+        <control type="image"><left>0</left><top>280</top><width>1920</width><height>800</height><texture>colors/scrim_detail_bottom.png</texture></control>
         <control type="image"><left>0</left><top>0</top><width>1920</width><height>150</height><texture>colors/scrim_top.png</texture></control>
         <!-- MS-13.5d §4: Ambient Glow / Dynamic Bias Light AFTER smoothstep fanart fade -> zero y=680 seam behind Cast & Seasons! -->
         <include>MS_AmbientGlow</include>
@@ -42,8 +42,8 @@
             <onclick>Close</onclick>
         </control>
         <control type="image"><left>60</left><top>46</top><width>24</width><height>24</height><texture colordiffuse="ffffffff">icons/phosphor/arrow_left.png</texture></control>
-        <control type="label"><left>112</left><top>40</top><width>260</width><height>36</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label></control>
-        <control type="label"><left>1680</left><top>40</top><width>192</width><height>36</height><align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[System.Time(HH:mm)]</label></control>
+        <control type="label"><left>112</left><top>40</top><width>260</width><height>36</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor><label>[B]MEDIA[/B] [COLOR ffd2d8e4]Studio[/COLOR]</label></control>
+        <control type="label"><left>1680</left><top>40</top><width>192</width><height>36</height><align>right</align><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor><label>$INFO[System.Time(HH:mm)]</label></control>
 
         <!-- Poster verticale 2:3 -->
         <control type="group">
@@ -100,22 +100,28 @@
             <left>356</left><top>106</top><width>1508</width><height>432</height>
             <include>MS_MotionDetailHero</include>
 
-            <!-- P1.5: Configurable ClearLogo (auto / text / both) -->
+            <!-- MS-13.5L §4 & §5: Enlarged ClearLogo (+35% -> 720x110) with crisp 2px silhouette shadow + Clock-grade text shadows -->
             <control type="image">
-                <left>0</left><top>0</top><width>560</width><height>80</height>
+                <left>2</left><top>-14</top><width>720</width><height>110</height>
+                <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                <texture background="true" colordiffuse="aa000000">$INFO[ListItem.Art(clearlogo)]</texture>
+                <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
+            </control>
+            <control type="image">
+                <left>0</left><top>-16</top><width>720</width><height>110</height>
                 <aspectratio align="left" aligny="bottom">keep</aspectratio>
                 <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
                 <visible>!String.IsEqual(Skin.String(ms_clearlogo_mode),text) + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
             </control>
             <control type="label">
                 <left>0</left><top>0</top><width>1460</width><height>76</height>
-                <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>99000000</shadowcolor>
+                <font>ms_display_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                 <label>$INFO[ListItem.Title]</label>
                 <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),text) | String.IsEmpty(ListItem.Art(clearlogo))</visible>
             </control>
             <control type="label">
-                <left>2</left><top>76</top><width>1400</width><height>26</height>
-                <font>ms_label_lg</font><textcolor>ms_text_secondary</textcolor><shadowcolor>99000000</shadowcolor>
+                <left>2</left><top>94</top><width>1400</width><height>24</height>
+                <font>ms_label_lg</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor>
                 <label>$INFO[ListItem.Title]</label>
                 <visible>String.IsEqual(Skin.String(ms_clearlogo_mode),both) + !String.IsEmpty(ListItem.Art(clearlogo))</visible>
             </control>
@@ -123,35 +129,35 @@
             <!-- Metadati Editoriali (durata umana Xh Ymin!) -->
             <control type="label">
                 <visible>!String.IsEqual(ListItem.DBType,tvshow)</visible>
-                <top>84</top><width>1400</width><height>30</height>
-                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                <top>104</top><width>1400</width><height>30</height>
+                <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                 <label>$INFO[ListItem.Year] · $VAR[ItemDurationHumanVar]$INFO[ListItem.Genre, · ]$INFO[ListItem.MPAA, · ]</label>
             </control>
 
             <control type="grouplist">
                 <visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
-                <top>84</top><width>1400</width><height>30</height>
+                <top>104</top><width>1400</width><height>30</height>
                 <orientation>horizontal</orientation><itemgap>14</itemgap>
-                <control type="label"><width>auto</width><height>30</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Year]$INFO[ListItem.Genre, · ]</label></control>
+                <control type="label"><width>auto</width><height>30</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor><label>$INFO[ListItem.Year]$INFO[ListItem.Genre, · ]</label></control>
                 <control type="group">
                     <width>156</width><height>30</height>
                     <control type="image"><top>5</top><width>20</width><height>20</height><texture colordiffuse="ms_focus">icons/phosphor/layers.png</texture></control>
-                    <control type="label"><left>28</left><width>128</width><height>30</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[TVSeasonsWordVar]</label></control>
+                    <control type="label"><left>28</left><width>128</width><height>30</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor><label>$VAR[TVSeasonsWordVar]</label></control>
                 </control>
                 <control type="group">
                     <width>290</width><height>30</height>
                     <include content="MS_WatchIndicatorRow"><param name="x" value="0"/><param name="y" value="3"/></include>
-                    <control type="label"><left>32</left><width>258</width><height>30</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[TVShowProgressFullVar]</label></control>
+                    <control type="label"><left>32</left><width>258</width><height>30</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor><label>$VAR[TVShowProgressFullVar]</label></control>
                 </control>
             </control>
 
             <!-- Discreet Technical & Rating Strip -->
-            <include content="MS_TechBadgesItem"><param name="x" value="0"/><param name="y" value="124"/></include>
+            <include content="MS_TechBadgesItem"><param name="x" value="0"/><param name="y" value="140"/></include>
 
-            <!-- MS-10.4 E: Exact 4-line plot box (4 x 37.52px = 150.1px -> height=152px, ZERO clipped bottom line before autoscroll!) -->
+            <!-- MS-13.5L §5: Exact 4-line plot box with Clock-grade Cinematic Shadow -->
             <control type="textbox">
-                <top>156</top><width>1320</width><height>152</height>
-                <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                <top>172</top><width>1320</width><height>152</height>
+                <font>ms_body_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                 <autoscroll delay="4500" time="2200" repeat="6000">true</autoscroll>
                 <label>$VAR[PlotSpoilerSafeVar]</label>
             </control>
@@ -244,7 +250,7 @@
             <!-- Overlaid Icon + Symmetric Text on White Primary CTA (eliminates Kodi 2x textoffsetx dead space!) -->
             <control type="image"><left>18</left><top>330</top><width>18</width><height>18</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/play.png</texture></control>
             <control type="label"><visible>!String.IsEqual(ListItem.DBType,tvshow)</visible><left>46</left><top>316</top><width>102</width><height>46</height><align>left</align><aligny>center</aligny><font>ms_btn_lg</font><scroll>false</scroll><textcolor>ms_cta_fg</textcolor><label>$VAR[PlayResumeLabelVar]</label></control>
-            <control type="label"><visible>String.IsEqual(ListItem.DBType,tvshow)</visible><left>46</left><top>316</top><width>166</width><height>46</height><align>left</align><aligny>center</aligny><font>ms_btn_lg</font><scroll>false</scroll><textcolor>ms_cta_fg</textcolor><label>Sfoglia episodi</label></control>
+            <control type="label"><visible>String.IsEqual(ListItem.DBType,tvshow)</visible><left>46</left><top>316</top><width>166</width><height>46</height><align>left</align><aligny>center</aligny><font>ms_btn_lg</font><scroll>false</scroll><textcolor>ms_cta_fg</textcolor><label>$LOCALIZE[31282]</label></control>
 
             <!-- Secondary Phosphor Icons for Film/Episode (164+12=176 -> 189, 247, 305, 363, 421) -->
             <control type="group">
@@ -292,7 +298,7 @@
             <visible>!String.IsEqual(ListItem.DBType,tvshow)</visible>
             <left>56</left><top>556</top><width>1808</width><height>310</height>
             <include>MS_MotionDetailShelf</include>
-            <control type="label"><left>0</left><top>0</top><width>580</width><height>32</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>Cast e regia</label><visible>!Container.Content(sets)</visible></control>
+            <control type="label"><left>0</left><top>0</top><width>580</width><height>32</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31283]</label><visible>!Container.Content(sets)</visible></control>
             <control type="label"><left>0</left><top>0</top><width>580</width><height>32</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31144]</label><visible>Container.Content(sets)</visible></control>
             <control type="label">
                 <left>1180</left><top>4</top><width>628</width><height>26</height>
@@ -341,7 +347,7 @@
                 <left>0</left><top>96</top><width>960</width><height>32</height>
                 <visible>!Integer.IsGreater(Container(50).NumItems,0)</visible>
                 <font>ms_body_md</font><textcolor>ms_text_muted</textcolor>
-                <label>Cast non disponibile nei metadati locali di questo contenuto.</label>
+                <label>$LOCALIZE[31284]</label>
             </control>
         </control>
 
@@ -350,7 +356,7 @@
             <visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
             <left>56</left><top>582</top><width>1808</width><height>240</height>
             <include>MS_MotionDetailShelf</include>
-            <control type="label"><left>0</left><top>0</top><width>480</width><height>32</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>Stagioni</label></control>
+            <control type="label"><left>0</left><top>0</top><width>480</width><height>32</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31285]</label></control>
             <control type="list" id="5050">
                 <left>4</left><top>44</top><width>1800</width><height>196</height>
                 <orientation>horizontal</orientation>
@@ -361,7 +367,7 @@
                     <control type="image"><left>24</left><top>14</top><width>102</width><height>152</height><texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
                     <control type="label"><left>144</left><top>28</top><width>240</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[CleanSeasonTabVar]</label></control>
                     <control type="label"><left>144</left><top>70</top><width>256</width><height>26</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Property(TotalEpisodes),, episodi]</label></control>
-                    <control type="label"><left>144</left><top>104</top><width>256</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Property(WatchedEpisodes)] di $INFO[ListItem.Property(TotalEpisodes)] visti</label></control>
+                    <control type="label"><left>144</left><top>104</top><width>256</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31416]</label></control>
                     <include content="MS_WatchIndicator"><param name="x" value="394"/><param name="y" value="14"/></include>
                 </itemlayout>
                 <focusedlayout width="450" height="190">
@@ -370,7 +376,7 @@
                     <control type="image"><left>24</left><top>14</top><width>102</width><height>152</height><texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
                     <control type="label"><left>144</left><top>28</top><width>240</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[CleanSeasonTabVar]</label></control>
                     <control type="label"><left>144</left><top>70</top><width>256</width><height>26</height><font>ms_body_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Property(TotalEpisodes),, episodi]</label></control>
-                    <control type="label"><left>144</left><top>104</top><width>256</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Property(WatchedEpisodes)] di $INFO[ListItem.Property(TotalEpisodes)] visti</label></control>
+                    <control type="label"><left>144</left><top>104</top><width>256</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31416]</label></control>
                     <include content="MS_WatchIndicator"><param name="x" value="394"/><param name="y" value="14"/></include>
                 </focusedlayout>
             </control>
@@ -385,8 +391,8 @@
             <!-- Col 1: Video / Stagioni -->
             <control type="group">
                 <left>0</left><width>420</width><height>120</height>
-                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>VIDEO SORGENTE</label><visible>!String.IsEqual(ListItem.DBType,tvshow)</visible></control>
-                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>STRUTTURA SERIE</label><visible>String.IsEqual(ListItem.DBType,tvshow)</visible></control>
+                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31286]</label><visible>!String.IsEqual(ListItem.DBType,tvshow)</visible></control>
+                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31287]</label><visible>String.IsEqual(ListItem.DBType,tvshow)</visible></control>
                 <control type="label"><top>32</top><width>400</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[TechResVar] · $VAR[TechHdrVar]</label><visible>!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.HdrType)</visible></control>
                 <control type="label"><top>32</top><width>400</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[TechResVar]</label><visible>!String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.HdrType)</visible></control>
                 <control type="label"><top>32</top><width>400</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[TVSeasonsWordVar]</label><visible>String.IsEqual(ListItem.DBType,tvshow)</visible></control>
@@ -398,8 +404,8 @@
             <!-- Col 2: Audio / Studio -->
             <control type="group">
                 <left>468</left><width>420</width><height>120</height>
-                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>AUDIO SORGENTE</label><visible>!String.IsEqual(ListItem.DBType,tvshow)</visible></control>
-                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>RETE / PRODUZIONE</label><visible>String.IsEqual(ListItem.DBType,tvshow)</visible></control>
+                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31288]</label><visible>!String.IsEqual(ListItem.DBType,tvshow)</visible></control>
+                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31289]</label><visible>String.IsEqual(ListItem.DBType,tvshow)</visible></control>
                 <control type="label"><top>32</top><width>400</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[TechAudioCodecVar]</label><visible>!String.IsEqual(ListItem.DBType,tvshow)</visible></control>
                 <control type="label"><top>32</top><width>400</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Studio]</label><visible>String.IsEqual(ListItem.DBType,tvshow)</visible></control>
                 <control type="label"><top>72</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$VAR[TechAudioChVar]$INFO[ListItem.AudioLanguage, · ]</label><visible>!String.IsEqual(ListItem.DBType,tvshow)</visible></control>
@@ -410,20 +416,20 @@
             <!-- Col 3: Stato Visione & Mia Valutazione -->
             <control type="group">
                 <left>936</left><width>420</width><height>120</height>
-                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>STATO VISIONE</label></control>
+                <control type="label"><top>0</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31290]</label></control>
                 <control type="label"><top>32</top><width>400</width><height>34</height><font>ms_title_lg</font><textcolor>ms_text_primary</textcolor><label>$VAR[VideoInfoWatchStatusVar]</label></control>
-                <control type="label"><top>72</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_watched_green</textcolor><label>Mia valutazione: $INFO[ListItem.UserRating]/10</label><visible>Integer.IsGreater(ListItem.UserRating,0)</visible></control>
-                <control type="label"><top>72</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>Nessuna valutazione personale</label><visible>Integer.IsEqual(ListItem.UserRating,0)</visible></control>
+                <control type="label"><top>72</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_watched_green</textcolor><label>$LOCALIZE[31231]: $INFO[ListItem.UserRating]/10</label><visible>Integer.IsGreater(ListItem.UserRating,0)</visible></control>
+                <control type="label"><top>72</top><width>400</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31291]</label><visible>Integer.IsEqual(ListItem.UserRating,0)</visible></control>
             </control>
             <control type="image"><left>1376</left><top>6</top><width>1</width><height>96</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
             <!-- Col 4: Sorgente LAN -->
             <control type="group">
                 <left>1404</left><width>404</width><height>120</height>
-                <control type="label"><top>0</top><width>404</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>LIBRERIA LOCALE</label></control>
+                <control type="label"><top>0</top><width>404</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31292]</label></control>
                 <control type="label"><top>32</top><width>404</width><height>34</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.FileName]</label><visible>!String.IsEmpty(ListItem.FileName)</visible></control>
-                <control type="label"><top>32</top><width>404</width><height>34</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>Archivio LAN locale</label><visible>String.IsEmpty(ListItem.FileName)</visible></control>
-                <control type="label"><top>72</top><width>404</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>Riproduzione diretta LAN</label></control>
+                <control type="label"><top>32</top><width>404</width><height>34</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31555]</label><visible>String.IsEmpty(ListItem.FileName)</visible></control>
+                <control type="label"><top>72</top><width>404</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31293]</label></control>
             </control>
         </control>
     </controls>

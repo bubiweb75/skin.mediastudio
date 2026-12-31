@@ -13,8 +13,17 @@ import time
 import unicodedata
 import zlib
 import xbmc
+import xbmcaddon
 import xbmcgui
 import xbmcvfs
+
+_ADDON = xbmcaddon.Addon("skin.mediastudio")
+
+
+def loc(sid, fallback=""):
+    """Return Kodi-localized skin string (en_gb / it_it) for the given string ID."""
+    val = _ADDON.getLocalizedString(sid) or xbmc.getLocalizedString(sid)
+    return val if val else fallback
 
 PRESET_THEMES = {
     "defaults": ("Royal Blue", "2563EB"),
@@ -28,19 +37,34 @@ PRESET_THEMES = {
 }
 
 HOME_SOURCES = [
-    ("continue", "Continua a guardare", "special://skin/playlists/continue_watching.xsp", "videos", "landscape"),
-    ("recent_movies", "Ultimi film aggiunti", "special://skin/playlists/recent_movies.xsp", "videos", "poster"),
-    ("next_episodes", "Prossimi episodi", "special://skin/playlists/next_episodes.xsp", "videos", "landscape"),
-    ("recent_tv", "Ultime serie TV", "special://skin/playlists/recent_tvshows.xsp", "videos", "poster"),
-    ("top_rated", "Più apprezzati", "special://skin/playlists/top_rated_movies.xsp", "videos", "poster"),
-    ("unwatched", "Film da vedere", "special://skin/playlists/unwatched_movies.xsp", "videos", "poster"),
-    ("suggested", "Suggeriti dalla libreria", "special://skin/playlists/suggested_movies.xsp", "videos", "poster"),
-    ("recent_episodes", "Episodi recenti", "special://skin/playlists/recent_episodes.xsp", "videos", "landscape"),
-    ("sets", "Collezioni", "videodb://movies/sets/", "videos", "poster"),
-    ("favourites", "I miei Preferiti", "favourites://", "videos", "landscape"),
-    ("genres", "Esplora per genere", "videodb://movies/genres/", "videos", "landscape"),
-    ("addons", "Add-on video", "addons://sources/video/", "videos", "landscape"),
+    ("continue", 31005, "special://skin/playlists/continue_watching.xsp", "videos", "landscape"),
+    ("recent_movies", 31402, "special://skin/playlists/recent_movies.xsp", "videos", "poster"),
+    ("next_episodes", 31403, "special://skin/playlists/next_episodes.xsp", "videos", "landscape"),
+    ("recent_tv", 31404, "special://skin/playlists/recent_tvshows.xsp", "videos", "poster"),
+    ("top_rated", 31405, "special://skin/playlists/top_rated_movies.xsp", "videos", "poster"),
+    ("unwatched", 31406, "special://skin/playlists/unwatched_movies.xsp", "videos", "poster"),
+    ("suggested", 31407, "special://skin/playlists/suggested_movies.xsp", "videos", "poster"),
+    ("recent_episodes", 31409, "special://skin/playlists/recent_episodes.xsp", "videos", "landscape"),
+    ("sets", 31140, "videodb://movies/sets/", "videos", "poster"),
+    ("favourites", 31408, "favourites://", "videos", "landscape"),
+    ("genres", 31410, "videodb://movies/genres/", "videos", "landscape"),
+    ("addons", 31411, "addons://sources/video/", "videos", "landscape"),
 ]
+
+LEGACY_IT_HOME_TITLES = {
+    "Continua a guardare",
+    "Ultimi film aggiunti",
+    "Prossimi episodi",
+    "Ultime serie TV",
+    "Più apprezzati",
+    "Film da vedere",
+    "Suggeriti dalla libreria",
+    "Episodi recenti",
+    "Collezioni",
+    "I miei Preferiti",
+    "Esplora per genere",
+    "Add-on video",
+}
 
 DEFAULT_HOME_SLOTS = [
     "continue",
@@ -236,7 +260,7 @@ def _write_custom_theme_xml(hex6, label="Custom"):
         os.replace(tmp_path, custom_path)
     except OSError as exc:
         xbmc.log(f"[MEDIA Studio] Failed writing Custom.xml: {exc}", xbmc.LOGERROR)
-        notify("Theme Engine", "Impossibile salvare Custom.xml (permessi cartella skin)")
+        notify("Theme Engine", loc(31499, "Unable to save Custom.xml"))
     return tok
 
 
@@ -259,25 +283,25 @@ def action_set_theme(args):
         xbmc.executebuiltin(f"Skin.SetString(ms_theme_id,{tid})")
         xbmc.executebuiltin(f"Skin.SetString(ms_theme_name,{label})")
         xbmc.executebuiltin(f"Skin.SetString(ms_theme_hex,#{hex6})")
-        notify("Theme Engine", f"Palette attiva: {label}")
+        notify("Theme Engine", f"{loc(31500, 'Active palette:')} {label}")
     elif tid == "custom":
         hex_in = args.get("hex", "").strip()
         if not hex_in:
             cur = xbmc.getInfoLabel("Skin.String(ms_theme_hex)") or "#2563EB"
-            kb = xbmcgui.Dialog().input("Inserisci colore HEX (#RRGGBB)", defaultt=cur, type=xbmcgui.INPUT_ALPHANUM)
+            kb = xbmcgui.Dialog().input(loc(31501, "Enter HEX colour (#RRGGBB)"), defaultt=cur, type=xbmcgui.INPUT_ALPHANUM)
             if not kb:
                 return
             hex_in = kb.strip()
         clean = hex_in.lstrip("#").upper()
         if not re.fullmatch(r"[0-9A-F]{6}", clean):
-            notify("Theme Engine", "Formato HEX non valido (usa #RRGGBB)")
+            notify("Theme Engine", loc(31502, "Invalid HEX format (use #RRGGBB)"))
             return
         _write_custom_theme_xml(clean, label=f"Custom #{clean}")
         _apply_kodi_color_theme("Custom")
         xbmc.executebuiltin("Skin.SetString(ms_theme_id,Custom)")
         xbmc.executebuiltin(f"Skin.SetString(ms_theme_name,Custom (#{clean}))")
         xbmc.executebuiltin(f"Skin.SetString(ms_theme_hex,#{clean})")
-        notify("Theme Engine", f"Colore personalizzato #{clean} applicato")
+        notify("Theme Engine", f"{loc(31503, 'Custom colour applied:')} #{clean}")
 
 
 def action_theme_preview_init(_args):
@@ -309,13 +333,13 @@ def action_preview_theme(args):
         hex_in = args.get("hex", "").strip()
         if not hex_in:
             cur = win.getProperty("ms_preview_hex") or "#2563EB"
-            kb = xbmcgui.Dialog().input("Inserisci colore HEX (#RRGGBB)", defaultt=cur, type=xbmcgui.INPUT_ALPHANUM)
+            kb = xbmcgui.Dialog().input(loc(31501, "Enter HEX colour (#RRGGBB)"), defaultt=cur, type=xbmcgui.INPUT_ALPHANUM)
             if not kb:
                 return
             hex_in = kb.strip()
         clean = hex_in.lstrip("#").upper()
         if not re.fullmatch(r"[0-9A-F]{6}", clean):
-            notify("Theme Engine", "Formato HEX non valido (usa #RRGGBB)")
+            notify("Theme Engine", loc(31502, "Invalid HEX format (use #RRGGBB)"))
             return
         win.setProperty("ms_preview_id", "custom")
         win.setProperty("ms_preview_name", f"Custom (#{clean})")
@@ -369,7 +393,7 @@ def action_set_glow_intensity(args):
     else:
         xbmc.executebuiltin("Skin.Reset(ms_fx_no_ambient)")
         xbmc.executebuiltin("Skin.Reset(ms_ambient_off)")
-    notify("Ambient Glow 2.0", f"Intensità: {val}%")
+    notify("Ambient Glow 2.0", f"{loc(31504, 'Intensity:')} {val}%")
 
 
 def _sample_image_dominant_hex(path):
@@ -492,38 +516,59 @@ def action_extract_ambient(args):
             xbmc.executebuiltin("Skin.SetString(ms_theme_id,Custom)")
             xbmc.executebuiltin(f"Skin.SetString(ms_theme_name,Artwork (#{tok['glow_rgb'].upper()}))")
             xbmc.executebuiltin(f"Skin.SetString(ms_theme_hex,#{tok['glow_rgb'].upper()})")
-            notify("Ambient Glow 2.0", f"Accento dinamico estratto: #{tok['glow_rgb'].upper()}")
+            notify("Ambient Glow 2.0", f"{loc(31505, 'Dynamic accent extracted:')} #{tok['glow_rgb'].upper()}")
 
 
 def _src_map():
     return {s[0]: s for s in HOME_SOURCES}
 
 
+def _src_title(src_key):
+    smap = _src_map()
+    if src_key in smap:
+        return loc(smap[src_key][1])
+    return loc(31526, "Custom Widget")
+
+
 def _ensure_home_slots():
     smap = _src_map()
     for i, default_key in enumerate(DEFAULT_HOME_SLOTS, start=1):
         cur = xbmc.getInfoLabel(f"Skin.String(ms_h{i}_src)")
-        if not cur or cur not in smap:
-            k, title, path, target, layout = smap[default_key]
+        cur_title = xbmc.getInfoLabel(f"Skin.String(ms_h{i}_title)").strip()
+        if not cur or (cur != "custom" and cur not in smap):
+            k, _loc_id, path, target, layout = smap[default_key]
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_src,{k})")
-            xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_title,{title})")
+            xbmc.executebuiltin(f"Skin.Reset(ms_h{i}_title)")
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_path,{path})")
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_target,{target})")
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_layout,{layout})")
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_limit,15)")
+        elif cur != "custom" and cur_title in LEGACY_IT_HOME_TITLES:
+            xbmc.executebuiltin(f"Skin.Reset(ms_h{i}_title)")
 
 
 def _read_slot(idx):
     smap = _src_map()
     k = xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_src)")
-    if not k or k not in smap:
+    if k == "custom":
+        d_title = loc(31526, "Custom Widget")
+        d_path = xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_path)") or "addons://sources/video/"
+        d_target = "videos"
+        d_layout = "poster"
+    elif not k or k not in smap:
         k = DEFAULT_HOME_SLOTS[idx - 1]
-        _, d_title, d_path, d_target, d_layout = smap[k]
+        _, d_loc, d_path, d_target, d_layout = smap[k]
+        d_title = loc(d_loc)
     else:
-        _, d_title, d_path, d_target, d_layout = smap[k]
+        _, d_loc, d_path, d_target, d_layout = smap[k]
+        d_title = loc(d_loc)
+    raw_title = xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_title)").strip()
+    if k != "custom" and raw_title in LEGACY_IT_HOME_TITLES:
+        raw_title = ""
     return {
         "src": k,
-        "title": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_title)") or d_title,
+        "title": raw_title,
+        "display_title": raw_title or d_title,
         "path": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_path)") or d_path,
         "target": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_target)") or d_target,
         "layout": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_layout)") or d_layout,
@@ -545,9 +590,12 @@ def _sanitize_builtin_str(val):
 
 
 def _write_slot(idx, data):
-    safe_title = _sanitize_builtin_str(data['title']) or f"Riga {idx}"
+    raw_title = _sanitize_builtin_str(data.get("title", ""))
     xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_src,{data['src']})")
-    xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_title,{safe_title})")
+    if raw_title:
+        xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_title,{raw_title})")
+    else:
+        xbmc.executebuiltin(f"Skin.Reset(ms_h{idx}_title)")
     xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_path,{data['path']})")
     xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_target,{data['target']})")
     xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_layout,{data['layout']})")
@@ -570,7 +618,7 @@ def action_home_move(args):
     _write_slot(other, a)
     col = 2 if direction == "up" else 3
     xbmc.executebuiltin(f"SetFocus(117{other}{col})")
-    notify("Home", f"Riga '{a['title']}' spostata in posizione {other}")
+    notify(loc(31001, "Home"), f"{loc(31382, 'Row')} '{a['display_title']}' {loc(31506, 'moved to position')} {other}")
 
 
 def action_home_cycle_source(args):
@@ -578,12 +626,27 @@ def action_home_cycle_source(args):
     if not slot:
         return
     cur = _read_slot(slot)
-    keys = [s[0] for s in HOME_SOURCES]
-    nxt_idx = (keys.index(cur["src"]) + 1) % len(keys) if cur["src"] in keys else 0
-    k, title, path, target, layout = HOME_SOURCES[nxt_idx]
-    cur.update({"src": k, "title": title, "path": path, "target": target, "layout": layout})
-    _write_slot(slot, cur)
-    notify("Home", f"Riga {slot}: {title}")
+    options = [loc(s[1]) for s in HOME_SOURCES] + [loc(31524, "Custom source (plugin:// or playlist path)…")]
+    sel = xbmcgui.Dialog().select(f"{loc(31523, 'Select Row Source')} ({loc(31382, 'Row')} {slot})", options)
+    if sel < 0:
+        return
+    if sel < len(HOME_SOURCES):
+        k, loc_id, path, target, layout = HOME_SOURCES[sel]
+        cur.update({"src": k, "title": "", "path": path, "target": target, "layout": layout})
+        _write_slot(slot, cur)
+        notify(loc(31001, "Home"), f"{loc(31382, 'Row')} {slot}: {loc(loc_id)}")
+    else:
+        default_p = cur["path"] if cur["src"] == "custom" else "plugin://"
+        custom_path = xbmcgui.Dialog().input(loc(31525, "Enter widget path (e.g. plugin://… or special://…)"), defaultt=default_p, type=xbmcgui.INPUT_ALPHANUM)
+        if not custom_path or not custom_path.strip():
+            return
+        custom_path = custom_path.strip()
+        default_lbl = cur["display_title"] if cur["src"] == "custom" else loc(31526, "Custom Widget")
+        custom_title = xbmcgui.Dialog().input(f"{loc(31507, 'Custom title for Row')} {slot}", defaultt=default_lbl, type=xbmcgui.INPUT_ALPHANUM)
+        title_clean = _sanitize_builtin_str(custom_title) or loc(31526, "Custom Widget")
+        cur.update({"src": "custom", "title": title_clean, "path": custom_path, "target": "videos"})
+        _write_slot(slot, cur)
+        notify(loc(31001, "Home"), f"{loc(31382, 'Row')} {slot}: {title_clean}")
 
 
 def action_home_cycle_layout(args):
@@ -593,7 +656,7 @@ def action_home_cycle_layout(args):
     cur = _read_slot(slot)
     cur["layout"] = "poster" if cur["layout"] == "landscape" else "landscape"
     _write_slot(slot, cur)
-    notify("Home", f"Riga {slot}: layout {'Poster 2:3' if cur['layout'] == 'poster' else 'Landscape 16:9'}")
+    notify(loc(31001, "Home"), f"{loc(31382, 'Row')} {slot}: {'Poster 2:3' if cur['layout'] == 'poster' else 'Landscape 16:9'}")
 
 
 def action_home_rename(args):
@@ -601,20 +664,20 @@ def action_home_rename(args):
     if not slot:
         return
     cur = _read_slot(slot)
-    kb = xbmcgui.Dialog().input(f"Titolo personalizzato Riga {slot}", defaultt=cur["title"], type=xbmcgui.INPUT_ALPHANUM)
+    kb = xbmcgui.Dialog().input(f"{loc(31507, 'Custom title for Row')} {slot}", defaultt=cur["display_title"], type=xbmcgui.INPUT_ALPHANUM)
     if kb:
         cur["title"] = _sanitize_builtin_str(kb)
         if cur["title"]:
             _write_slot(slot, cur)
-            notify("Home", f"Riga {slot} rinominata: {cur['title']}")
+            notify(loc(31001, "Home"), f"{loc(31382, 'Row')} {slot} {loc(31508, 'renamed:')} {cur['title']}")
 
 
 def action_home_reset(args):
     smap = _src_map()
     for i, key in enumerate(DEFAULT_HOME_SLOTS, start=1):
-        k, title, path, target, layout = smap[key]
-        _write_slot(i, {"src": k, "title": title, "path": path, "target": target, "layout": layout, "limit": "15", "hidden": False})
-    notify("Home", "Tutte le 8 righe ripristinate ai valori predefiniti")
+        k, _loc_id, path, target, layout = smap[key]
+        _write_slot(i, {"src": k, "title": "", "path": path, "target": target, "layout": layout, "limit": "15", "hidden": False})
+    notify(loc(31001, "Home"), loc(31509, "All 8 Home rows restored to defaults"))
 
 
 def _sb_slot_count():
@@ -711,7 +774,7 @@ def action_sidebar_move(args):
 def action_sidebar_reset(_args):
     slots = [{"id": sid, "hidden": False} for sid in DEFAULT_SIDEBAR_SLOTS]
     _sb_write_all(slots)
-    notify("Sidebar", "Ordine e visibilità ripristinati ai valori predefiniti")
+    notify("Sidebar", loc(31510, "Sidebar order and visibility restored to defaults"))
 
 
 def action_toggle_watched(args):
@@ -768,7 +831,7 @@ def action_toggle_watched(args):
 
     xbmcgui.Window(10000).setProperty("ms_info_watch_state", "watched" if marked_watched else "unwatched")
     xbmc.executebuiltin("Container.Refresh")
-    notify("MEDIA Studio", "Segnato come visto" if marked_watched else "Segnato come non visto")
+    notify("MEDIA Studio", loc(31511, "Marked as watched") if marked_watched else loc(31512, "Marked as unwatched"))
 
 
 def action_open_rating(args):
@@ -821,9 +884,9 @@ def action_save_rating(args):
         xbmc.executebuiltin("Dialog.Close(1115)")
         xbmc.executebuiltin("Container.Refresh")
         if rating > 0:
-            notify("Mia valutazione", f"Valutazione salvata: {rating}/10")
+            notify(loc(31231, "My Rating"), f"{loc(31513, 'Rating saved:')} {rating}/10")
         else:
-            notify("Mia valutazione", "Valutazione rimossa")
+            notify(loc(31231, "My Rating"), loc(31514, "Rating removed"))
     else:
         xbmc.executebuiltin("Dialog.Close(1115)")
 
@@ -863,10 +926,12 @@ def action_toggle_fav(args):
     else:
         return
     if res.get("result") == "OK":
-        notify("Preferiti", f"Aggiornato: {title}")
+        notify(loc(31006, "Favourites"), f"{loc(31515, 'Updated:')} {title}")
 
 
 def action_set_direct_play(args):
+    if not xbmcgui.Dialog().yesno(loc(31521, "Kodi Global Setting"), loc(31522)):
+        return
     enabled = args.get("enabled")
     mode = args.get("mode", "direct")
     is_direct = (enabled == "1") if enabled is not None else (mode == "direct")
@@ -874,17 +939,19 @@ def action_set_direct_play(args):
         rpc("Settings.SetSettingValue", {"setting": "myvideos.selectaction", "value": 8})
         rpc("Settings.SetSettingValue", {"setting": "myvideos.playaction", "value": 2})
         xbmc.executebuiltin("Skin.Reset(ms_ok_opens_info)")
-        notify("Riproduzione", "OK avvia / riprende direttamente")
+        notify(loc(31362, "Playback & OSD"), loc(31516, "OK starts / resumes playback directly"))
     else:
         rpc("Settings.SetSettingValue", {"setting": "myvideos.selectaction", "value": 3})
         rpc("Settings.SetSettingValue", {"setting": "myvideos.playaction", "value": 2})
         xbmc.executebuiltin("Skin.SetBool(ms_ok_opens_info)")
-        notify("Riproduzione", "OK apre la schermata Dettagli")
+        notify(loc(31362, "Playback & OSD"), loc(31517, "OK opens the Details screen"))
 
 
 def action_set_profile(args):
     prof = args.get("profile", "balanced").lower()
-    xbmc.executebuiltin(f"Skin.SetString(ms_perf_profile,{prof})")
+    is_cinematic = prof in ("premium", "cinematic")
+    stored_prof = "cinematic" if is_cinematic else prof
+    xbmc.executebuiltin(f"Skin.SetString(ms_perf_profile,{stored_prof})")
     if prof == "light":
         xbmc.executebuiltin("Skin.SetBool(ms_perf_light)")
         xbmc.executebuiltin("Skin.Reset(ms_perf_premium)")
@@ -894,7 +961,8 @@ def action_set_profile(args):
         xbmc.executebuiltin("Skin.SetBool(ms_fx_no_transitions)")
         xbmc.executebuiltin("Skin.SetBool(ms_fx_no_micro)")
         xbmc.executebuiltin("Skin.SetString(ms_glow_intensity,0)")
-    elif prof == "premium":
+        disp = "Light"
+    elif is_cinematic:
         xbmc.executebuiltin("Skin.Reset(ms_perf_light)")
         xbmc.executebuiltin("Skin.SetBool(ms_perf_premium)")
         xbmc.executebuiltin("Skin.Reset(ms_ambient_off)")
@@ -904,6 +972,7 @@ def action_set_profile(args):
         xbmc.executebuiltin("Skin.Reset(ms_fx_no_transitions)")
         xbmc.executebuiltin("Skin.Reset(ms_fx_no_micro)")
         xbmc.executebuiltin("Skin.SetString(ms_glow_intensity,75)")
+        disp = loc(31447, "Cinematic")
     else:
         xbmc.executebuiltin("Skin.Reset(ms_perf_light)")
         xbmc.executebuiltin("Skin.Reset(ms_perf_premium)")
@@ -914,7 +983,8 @@ def action_set_profile(args):
         xbmc.executebuiltin("Skin.Reset(ms_fx_no_transitions)")
         xbmc.executebuiltin("Skin.Reset(ms_fx_no_micro)")
         xbmc.executebuiltin("Skin.SetString(ms_glow_intensity,50)")
-    notify("Effetti & Prestazioni", f"Profilo attivo: {prof.capitalize()}")
+        disp = "Balanced"
+    notify(loc(31359, "Effects & Performance"), f"{loc(31518, 'Active profile:')} {disp}")
 
 
 def action_set_ep_view(args):
@@ -935,8 +1005,8 @@ def action_cycle_clearlogo(_args):
     order = ["auto", "both", "text"]
     nxt = order[(order.index(cur) + 1) % len(order)] if cur in order else "both"
     xbmc.executebuiltin(f"Skin.SetString(ms_clearlogo_mode,{nxt})")
-    labels = {"auto": "Automatico (Logo se disponibile)", "both": "Logo e titolo", "text": "Solo testo"}
-    notify("ClearLogo", f"Modalità: {labels[nxt]}")
+    labels = {"auto": loc(31465, "Automatic"), "both": loc(31464, "Logo and title"), "text": loc(31463, "Text only")}
+    notify("ClearLogo", f"{loc(31519, 'Mode:')} {labels[nxt]}")
 
 
 def action_cycle_sidebar_style(args):
@@ -1384,8 +1454,8 @@ def action_cycle_motion_speed(_args):
     idx = order.index(cur) if cur in order else 0
     nxt = order[(idx + 1) % len(order)]
     xbmc.executebuiltin(f"Skin.SetString(ms_motion_speed,{nxt})")
-    labels = {"fast": "Rapida", "normal": "Normale", "slow": "Lenta"}
-    notify("Velocità animazioni", labels.get(nxt, "Normale"))
+    labels = {"fast": loc(31225, "Fast"), "normal": loc(31226, "Normal"), "slow": loc(31227, "Slow")}
+    notify(loc(31224, "Animation Speed"), labels.get(nxt, loc(31226, "Normal")))
 
 
 def action_kb_open_suggestion(args):

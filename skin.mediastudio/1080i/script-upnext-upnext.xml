@@ -9,15 +9,15 @@
             <control type="image"><width>632</width><height>264</height><texture border="16">ui/glass_modal.png</texture></control>
             <control type="image"><left>20</left><top>20</top><width>240</width><height>135</height><texture colordiffuse="ff14171f">ui/mask_16x9.png</texture></control>
             <control type="image"><left>20</left><top>20</top><width>240</width><height>135</height><texture background="true" diffuse="ui/mask_16x9.png">$INFO[Window.Property(thumb)]</texture><aspectratio scalediffuse="false">scale</aspectratio></control>
-            <control type="label"><left>280</left><top>22</top><width>332</width><height>26</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>PROSSIMO EPISODIO · $INFO[Window.Property(remaining),,s]</label></control>
+            <control type="label"><left>280</left><top>22</top><width>332</width><height>26</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[31497] · $INFO[Window.Property(remaining),,s]</label></control>
             <control type="label"><left>280</left><top>54</top><width>332</width><height>66</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[Window.Property(tvshowtitle)]</label></control>
             <control type="label"><left>280</left><top>124</top><width>332</width><height>28</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>S$INFO[Window.Property(season)]×E$INFO[Window.Property(episode)] · $INFO[Window.Property(title)]</label></control>
             <control type="progress" id="3014"><left>20</left><top>174</top><width>592</width><height>6</height><texturebg colordiffuse="33ffffff">colors/white.png</texturebg><midtexture colordiffuse="ms_progress">colors/white.png</midtexture></control>
             <control type="grouplist">
                 <left>20</left><top>196</top><width>592</width><height>48</height>
                 <orientation>horizontal</orientation><itemgap>14</itemgap>
-                <control type="button" id="3012"><width>288</width><height>46</height><font>ms_label_md</font><label>Guarda ora</label><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
-                <control type="button" id="3013"><width>288</width><height>46</height><font>ms_label_md</font><label>Chiudi</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+                <control type="button" id="3012"><width>288</width><height>46</height><font>ms_label_md</font><label>$LOCALIZE[31564]</label><textcolor>ms_text_primary</textcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
+                <control type="button" id="3013"><width>288</width><height>46</height><font>ms_label_md</font><label>$LOCALIZE[31498]</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor><texturefocus border="10" colordiffuse="ms_accent">ui/btn_blue.png</texturefocus><texturenofocus border="10">ui/btn_dark.png</texturenofocus></control>
             </control>
         </control>
     </controls>

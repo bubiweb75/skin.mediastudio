@@ -21,12 +21,12 @@
                 <include content="MS_WatchIndicator"><param name="x" value="366"/><param name="y" value="20"/></include>
                 <control type="label">
                     <left>12</left><top>244</top><width>264</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[HomeCardTitleVar]</label>
                 </control>
                 <control type="label">
                     <left>280</left><top>247</top><width>128</width><height>26</height>
-                    <align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[CardRemainingVar]</label>
                 </control>
             </itemlayout>
@@ -63,12 +63,12 @@
                 </control>
                 <control type="label">
                     <left>12</left><top>244</top><width>264</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[HomeCardTitleVar]</label>
                 </control>
                 <control type="label">
                     <left>280</left><top>247</top><width>128</width><height>26</height>
-                    <align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[CardRemainingVar]</label>
                 </control>
             </focusedlayout>
@@ -183,7 +183,7 @@
                 <include content="MS_WatchIndicator"><param name="x" value="187"/><param name="y" value="20"/></include>
                 <control type="label">
                     <left>11</left><top>347</top><width>218</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor>
+                    <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[HomeCardTitleVar]</label>
                 </control>
             </itemlayout>
@@ -221,7 +221,7 @@
                 </control>
                 <control type="label">
                     <left>11</left><top>347</top><width>218</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[HomeCardTitleVar]</label>
                 </control>
             </focusedlayout>
@@ -248,12 +248,12 @@
                 <include content="MS_WatchIndicator"><param name="x" value="187"/><param name="y" value="22"/></include>
                 <control type="label">
                     <left>11</left><top>351</top><width>218</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor>
+                    <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$INFO[ListItem.Title]</label>
                 </control>
                 <control type="label">
                     <left>11</left><top>381</top><width>218</width><height>24</height>
-                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[PosterSublineVar]</label>
                 </control>
             </control>
@@ -294,12 +294,12 @@
                 </control>
                 <control type="label">
                     <left>11</left><top>351</top><width>218</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$INFO[ListItem.Title]</label>
                 </control>
                 <control type="label">
                     <left>11</left><top>381</top><width>218</width><height>24</height>
-                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[PosterSublineVar]</label>
                 </control>
             </control>

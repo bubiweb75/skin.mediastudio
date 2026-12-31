@@ -7,7 +7,6 @@
             <texture colordiffuse="$VAR[BgCanvasColorVar]">colors/white.png</texture>
         </control>
         <control type="group">
-            <include>MS_AmbientGlow</include>
 
             <control type="button" id="9598">
                 <left>48</left><top>40</top><width>48</width><height>48</height>
@@ -81,7 +80,7 @@
                 <control type="image"><width>1320</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
                 <!-- RAM & CPU a sinistra -->
-                <control type="label"><top>24</top><width>640</width><height>28</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>Memoria RAM: $INFO[system.memory(used)] / $INFO[system.memory(total)] ($INFO[system.memory(used.percent)])</label></control>
+                <control type="label"><top>24</top><width>640</width><height>28</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31279] $INFO[system.memory(used)] / $INFO[system.memory(total)] ($INFO[system.memory(used.percent)])</label></control>
                 <control type="progress"><top>60</top><width>620</width><height>10</height><texturebg colordiffuse="33ffffff">colors/white.png</texturebg><midtexture colordiffuse="ms_progress">colors/white.png</midtexture><info>system.memory(used)</info></control>
 
                 <control type="label"><visible>System.SupportsCPUUsage</visible><top>92</top><width>640</width><height>28</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[13271] $INFO[System.CPUUsage]</label></control>

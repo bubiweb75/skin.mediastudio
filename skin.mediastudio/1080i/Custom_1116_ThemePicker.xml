@@ -25,7 +25,7 @@
 
             <!-- Header -->
             <control type="label"><left>48</left><top>36</top><width>680</width><height>44</height><font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor><label>Theme Engine</label></control>
-            <control type="label"><left>48</left><top>84</top><width>816</width><height>28</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><scroll>false</scroll><label>Confronta le palette nell'anteprima qui sotto, poi premi Applica o Annulla.</label></control>
+            <control type="label"><left>48</left><top>84</top><width>816</width><height>28</height><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><scroll>false</scroll><label>$LOCALIZE[31236]</label></control>
 
             <!-- Live Preview Card top-right (Neutral OLED Glass surface — zero hardcoded blue tint!) -->
             <control type="group">
@@ -36,7 +36,7 @@
                 <control type="label"><left>76</left><top>40</top><width>220</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$INFO[Window(Home).Property(ms_preview_hex)] · Glow $INFO[Window(Home).Property(ms_preview_glow_lbl)]</label></control>
                 <!-- Live Accent Sample Bar -->
                 <control type="image"><left>304</left><top>22</top><width>110</width><height>28</height><texture border="8" colordiffuse="$INFO[Window(Home).Property(ms_preview_accent)]">ui/fill_r10.png</texture></control>
-                <control type="label"><left>304</left><top>22</top><width>110</width><height>28</height><align>center</align><font>ms_btn_sm</font><textcolor>ffffffff</textcolor><label>Anteprima</label></control>
+                <control type="label"><left>304</left><top>22</top><width>110</width><height>28</height><align>center</align><font>ms_btn_sm</font><textcolor>ffffffff</textcolor><label>$LOCALIZE[31237]</label></control>
                 <control type="image"><left>76</left><top>68</top><width>338</width><height>6</height><texture border="3">ui/prog_track.png</texture></control>
                 <control type="image"><left>76</left><top>68</top><width>220</width><height>6</height><texture border="3" colordiffuse="$INFO[Window(Home).Property(ms_preview_accent)]">ui/prog_fill.png</texture></control>
             </control>
@@ -44,7 +44,7 @@
             <control type="image"><left>48</left><top>136</top><width>1264</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
 
             <!-- SEZIONE 1: 8 PALETTE CURATE (MS-13.5c: Unified OSD-Grade Glass idle + Theme-Adaptive ms_focus border focus!) -->
-            <control type="label"><left>48</left><top>156</top><width>600</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>PALETTE CURATE</label></control>
+            <control type="label"><left>48</left><top>156</top><width>600</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31238]</label></control>
 
             <control type="grouplist" id="11600">
                 <left>48</left><top>190</top><width>1264</width><height>122</height>
@@ -92,13 +92,13 @@
             <control type="image"><left>1281</left><top>200</top><width>14</width><height>14</height><texture colordiffuse="$INFO[Window(Home).Property(ms_preview_accent)]">ui/swatch_circle.png</texture><visible>String.IsEqual(Window(Home).Property(ms_preview_id),PureWhite)</visible></control>
 
             <!-- SEZIONE 2: COLORE PERSONALIZZATO HEX (Unified OSD-Grade Glass buttons!) -->
-            <control type="label"><left>48</left><top>336</top><width>600</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>COLORE PERSONALIZZATO</label></control>
+            <control type="label"><left>48</left><top>336</top><width>600</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31239]</label></control>
             <control type="grouplist" id="11620">
                 <left>48</left><top>370</top><width>1264</width><height>52</height>
                 <orientation>horizontal</orientation><itemgap>12</itemgap>
                 <onup>11600</onup><ondown>11630</ondown>
 
-                <control type="button" id="11621"><width>310</width><include>MS_BtnGlassStyle</include><align>center</align><label>Inserisci HEX…</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_theme,theme=custom)</onclick></control>
+                <control type="button" id="11621"><width>310</width><include>MS_BtnGlassStyle</include><align>center</align><label>$LOCALIZE[31240]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_theme,theme=custom)</onclick></control>
                 <control type="button" id="11622"><width>178</width><include>MS_BtnGlassStyle</include><align>center</align><label>Teal</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_theme,theme=custom,hex=0D9488)</onclick></control>
                 <control type="button" id="11623"><width>178</width><include>MS_BtnGlassStyle</include><align>center</align><label>Rose</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_theme,theme=custom,hex=E11D48)</onclick></control>
                 <control type="button" id="11624"><width>178</width><include>MS_BtnGlassStyle</include><align>center</align><label>Indigo</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_theme,theme=custom,hex=4F46E5)</onclick></control>
@@ -107,16 +107,16 @@
             </control>
 
             <!-- SEZIONE 3: INTENSITÀ AMBIENT GLOW (Unified OSD-Grade Glass buttons!) -->
-            <control type="label"><left>48</left><top>452</top><width>600</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>INTENSITÀ AMBIENT GLOW</label></control>
+            <control type="label"><left>48</left><top>452</top><width>600</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31241]</label></control>
             <control type="grouplist" id="11630">
                 <left>48</left><top>486</top><width>1264</width><height>52</height>
                 <orientation>horizontal</orientation><itemgap>12</itemgap>
                 <onup>11620</onup><ondown>11640</ondown>
-                <control type="button" id="11631"><width>243</width><include>MS_BtnGlassStyle</include><align>center</align><label>Spento (0%)</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=0)</onclick></control>
-                <control type="button" id="11632"><width>243</width><include>MS_BtnGlassStyle</include><align>center</align><label>Sottile (25%)</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=25)</onclick></control>
-                <control type="button" id="11633"><width>243</width><include>MS_BtnGlassStyle</include><align>center</align><label>Bilanciato (50%)</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=50)</onclick></control>
+                <control type="button" id="11631"><width>243</width><include>MS_BtnGlassStyle</include><align>center</align><label>$LOCALIZE[31242]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=0)</onclick></control>
+                <control type="button" id="11632"><width>243</width><include>MS_BtnGlassStyle</include><align>center</align><label>$LOCALIZE[31243]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=25)</onclick></control>
+                <control type="button" id="11633"><width>243</width><include>MS_BtnGlassStyle</include><align>center</align><label>$LOCALIZE[31244]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=50)</onclick></control>
                 <control type="button" id="11634"><width>243</width><include>MS_BtnGlassStyle</include><align>center</align><label>Cinema (75%)</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=75)</onclick></control>
-                <control type="button" id="11635"><width>244</width><include>MS_BtnGlassStyle</include><align>center</align><label>Intenso (100%)</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=100)</onclick></control>
+                <control type="button" id="11635"><width>244</width><include>MS_BtnGlassStyle</include><align>center</align><label>$LOCALIZE[31245]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_glow,level=100)</onclick></control>
             </control>
 
             <!-- Persistent Glow Intensity Indicators (Applied = green underline, Previewed = accent underline, step=255px) -->
@@ -133,7 +133,7 @@
             <control type="image"><left>1088</left><top>536</top><width>204</width><height>3</height><texture colordiffuse="$INFO[Window(Home).Property(ms_preview_accent)]">colors/white.png</texture><visible>String.IsEqual(Window(Home).Property(ms_preview_glow_level),100)</visible></control>
 
             <!-- Legenda discreta stati -->
-            <control type="label"><left>48</left><top>556</top><width>1264</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>[COLOR ms_watched_green]■[/COLOR] Applicato attualmente   ·   [COLOR ms_focus]●[/COLOR] Selezionato in anteprima (premi Applica tema per salvare)</label></control>
+            <control type="label"><left>48</left><top>556</top><width>1264</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>[COLOR ms_watched_green]■[/COLOR] $LOCALIZE[31246]   ·   [COLOR ms_focus]●[/COLOR] $LOCALIZE[31247]</label></control>
 
             <!-- SEZIONE 4: AZIONI FINALI (Applica / Annulla / Ripristina) -->
             <control type="image"><left>48</left><top>684</top><width>1264</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
@@ -141,9 +141,9 @@
                 <left>48</left><top>712</top><width>1264</width><height>54</height>
                 <orientation>horizontal</orientation><itemgap>14</itemgap>
                 <onup>11630</onup>
-                <control type="button" id="11641"><include>MS_BtnAdaptivePrimaryStyle</include><label>Applica tema</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=apply_preview_theme)</onclick></control>
-                <control type="button" id="11642"><include>MS_BtnAdaptiveGlassStyle</include><label>Annulla</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=cancel_preview_theme)</onclick></control>
-                <control type="button" id="11643"><include>MS_BtnAdaptiveGlassStyle</include><label>Ripristina Royal Blue</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_theme,theme=defaults)</onclick></control>
+                <control type="button" id="11641"><include>MS_BtnAdaptivePrimaryStyle</include><label>$LOCALIZE[31248]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=apply_preview_theme)</onclick></control>
+                <control type="button" id="11642"><include>MS_BtnAdaptiveGlassStyle</include><label>$LOCALIZE[31235]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=cancel_preview_theme)</onclick></control>
+                <control type="button" id="11643"><include>MS_BtnAdaptiveGlassStyle</include><label>$LOCALIZE[31249]</label><onclick>RunScript(special://skin/scripts/ms_actions.py,action=preview_theme,theme=defaults)</onclick></control>
             </control>
         </control>
     </controls>
