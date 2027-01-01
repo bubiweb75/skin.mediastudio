@@ -287,11 +287,8 @@ def action_set_theme(args):
     elif tid == "custom":
         hex_in = args.get("hex", "").strip()
         if not hex_in:
-            cur = xbmc.getInfoLabel("Skin.String(ms_theme_hex)") or "#2563EB"
-            kb = xbmcgui.Dialog().input(loc(31501, "Enter HEX colour (#RRGGBB)"), defaultt=cur, type=xbmcgui.INPUT_ALPHANUM)
-            if not kb:
-                return
-            hex_in = kb.strip()
+            action_color_picker(args)
+            return
         clean = hex_in.lstrip("#").upper()
         if not re.fullmatch(r"[0-9A-F]{6}", clean):
             notify("Theme Engine", loc(31502, "Invalid HEX format (use #RRGGBB)"))
@@ -302,6 +299,28 @@ def action_set_theme(args):
         xbmc.executebuiltin(f"Skin.SetString(ms_theme_name,Custom (#{clean}))")
         xbmc.executebuiltin(f"Skin.SetString(ms_theme_hex,#{clean})")
         notify("Theme Engine", f"{loc(31503, 'Custom colour applied:')} #{clean}")
+
+
+def action_color_picker(args):
+    """Open Visual Color Picker (MS-13.5M.4); apply selected preset or custom HSL color only on confirm."""
+    import ms_color_picker
+    from_tp = args.get("from_theme_picker", "0") == "1"
+    win = xbmcgui.Window(10000)
+    if from_tp:
+        init_tid = win.getProperty("ms_preview_id") or xbmc.getInfoLabel("Skin.String(ms_theme_id)") or "defaults"
+        init_hex = win.getProperty("ms_preview_hex") or xbmc.getInfoLabel("Skin.String(ms_theme_hex)") or "#2563EB"
+    else:
+        init_tid = xbmc.getInfoLabel("Skin.String(ms_theme_id)") or "defaults"
+        init_hex = xbmc.getInfoLabel("Skin.String(ms_theme_hex)") or "#2563EB"
+    res = ms_color_picker.open_visual_color_picker(initial_theme=init_tid, initial_hex=init_hex)
+    if not res:
+        return
+    chosen_theme = res.get("theme", "Custom")
+    chosen_hex = (res.get("hex", "2563EB") or "2563EB").lstrip("#").upper()
+    if chosen_theme in PRESET_THEMES:
+        action_set_theme({"theme": chosen_theme})
+    else:
+        action_set_theme({"theme": "custom", "hex": chosen_hex})
 
 
 def action_theme_preview_init(_args):
@@ -535,7 +554,7 @@ def _ensure_home_slots():
     for i, default_key in enumerate(DEFAULT_HOME_SLOTS, start=1):
         cur = xbmc.getInfoLabel(f"Skin.String(ms_h{i}_src)")
         cur_title = xbmc.getInfoLabel(f"Skin.String(ms_h{i}_title)").strip()
-        if not cur or (cur != "custom" and cur not in smap):
+        if not cur or (cur not in ("custom", "picker") and cur not in smap):
             k, _loc_id, path, target, layout = smap[default_key]
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_src,{k})")
             xbmc.executebuiltin(f"Skin.Reset(ms_h{i}_title)")
@@ -543,14 +562,14 @@ def _ensure_home_slots():
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_target,{target})")
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_layout,{layout})")
             xbmc.executebuiltin(f"Skin.SetString(ms_h{i}_limit,15)")
-        elif cur != "custom" and cur_title in LEGACY_IT_HOME_TITLES:
+        elif cur not in ("custom", "picker") and cur_title in LEGACY_IT_HOME_TITLES:
             xbmc.executebuiltin(f"Skin.Reset(ms_h{i}_title)")
 
 
 def _read_slot(idx):
     smap = _src_map()
     k = xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_src)")
-    if k == "custom":
+    if k in ("custom", "picker"):
         d_title = loc(31526, "Custom Widget")
         d_path = xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_path)") or "addons://sources/video/"
         d_target = "videos"
@@ -563,7 +582,7 @@ def _read_slot(idx):
         _, d_loc, d_path, d_target, d_layout = smap[k]
         d_title = loc(d_loc)
     raw_title = xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_title)").strip()
-    if k != "custom" and raw_title in LEGACY_IT_HOME_TITLES:
+    if k not in ("custom", "picker") and raw_title in LEGACY_IT_HOME_TITLES:
         raw_title = ""
     return {
         "src": k,
@@ -573,6 +592,8 @@ def _read_slot(idx):
         "target": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_target)") or d_target,
         "layout": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_layout)") or d_layout,
         "limit": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_limit)") or "15",
+        "sortby": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_sortby)") or "none",
+        "sortorder": xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_sortorder)") or "ascending",
         "hidden": xbmc.getCondVisibility(f"Skin.HasSetting(ms_h{idx}_hide)"),
     }
 
@@ -597,13 +618,28 @@ def _write_slot(idx, data):
     else:
         xbmc.executebuiltin(f"Skin.Reset(ms_h{idx}_title)")
     xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_path,{data['path']})")
-    xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_target,{data['target']})")
-    xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_layout,{data['layout']})")
-    xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_limit,{data['limit']})")
-    if data["hidden"]:
+    xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_target,{data.get('target', 'videos')})")
+    xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_layout,{data.get('layout', 'poster')})")
+    xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_limit,{data.get('limit', '15')})")
+    sortby = (data.get("sortby") or "none").strip().lower()
+    sortorder = (data.get("sortorder") or "ascending").strip().lower()
+    if sortby and sortby != "none":
+        xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_sortby,{sortby})")
+        xbmc.executebuiltin(f"Skin.SetString(ms_h{idx}_sortorder,{sortorder})")
+    else:
+        xbmc.executebuiltin(f"Skin.Reset(ms_h{idx}_sortby)")
+        xbmc.executebuiltin(f"Skin.Reset(ms_h{idx}_sortorder)")
+    if data.get("hidden"):
         xbmc.executebuiltin(f"Skin.SetBool(ms_h{idx}_hide)")
     else:
         xbmc.executebuiltin(f"Skin.Reset(ms_h{idx}_hide)")
+    # Clear any stale addon-disabled flag on Home window and bump layout visibility so new layout containers load immediately
+    try:
+        hw = xbmcgui.Window(10000)
+        hw.clearProperty(f"ms_h{idx}_addon_off")
+        hw.setProperty("ms_h_bump", str(time.time()))
+    except Exception:
+        pass
 
 
 def action_home_move(args):
@@ -654,9 +690,28 @@ def action_home_cycle_layout(args):
     if not slot:
         return
     cur = _read_slot(slot)
-    cur["layout"] = "poster" if cur["layout"] == "landscape" else "landscape"
+    order = ("poster", "landscape", "square")
+    cur_lay = cur.get("layout", "poster")
+    nxt = order[(order.index(cur_lay) + 1) % len(order)] if cur_lay in order else "poster"
+    cur["layout"] = nxt
     _write_slot(slot, cur)
-    notify(loc(31001, "Home"), f"{loc(31382, 'Row')} {slot}: {'Poster 2:3' if cur['layout'] == 'poster' else 'Landscape 16:9'}")
+    lbl = loc(31591, "Poster (2:3)") if nxt == "poster" else (loc(31592, "Landscape (16:9)") if nxt == "landscape" else loc(31593, "Square (1:1)"))
+    notify(loc(31001, "Home"), f"{loc(31382, 'Row')} {slot}: {lbl}")
+
+
+def action_widget_picker(args, start_in_config=False):
+    """MS-13.5M.3: Open Visual Widget Source Picker (Screen A -> Screen B) for a Home slot."""
+    slot = _parse_slot(args)
+    if not slot:
+        return
+    cur = _read_slot(slot)
+    import ms_widget_picker
+    updated = ms_widget_picker.run_widget_picker_flow(slot, cur, start_in_config=start_in_config)
+    if not updated:
+        return
+    _write_slot(slot, updated)
+    title_out = updated.get("title") or updated.get("display_title") or loc(31526, "Custom Widget")
+    notify(loc(31001, "Home"), f"{loc(31382, 'Row')} {slot}: {title_out}")
 
 
 def action_home_rename(args):
@@ -676,7 +731,7 @@ def action_home_reset(args):
     smap = _src_map()
     for i, key in enumerate(DEFAULT_HOME_SLOTS, start=1):
         k, _loc_id, path, target, layout = smap[key]
-        _write_slot(i, {"src": k, "title": "", "path": path, "target": target, "layout": layout, "limit": "15", "hidden": False})
+        _write_slot(i, {"src": k, "title": "", "path": path, "target": target, "layout": layout, "limit": "15", "sortby": "none", "sortorder": "ascending", "hidden": False})
     notify(loc(31001, "Home"), loc(31509, "All 8 Home rows restored to defaults"))
 
 
@@ -1181,6 +1236,11 @@ def _populate_jump_bar(force_mode: str = "", keep_toggle_focus: bool = False):
     YEAR_SORT = 16
     SLOTS = 32
 
+    # MS-13.5M.1: Jump Bar strictly limited to compatible local library containers (never plugin:// or addons://!)
+    folder_path = (xbmc.getInfoLabel("Container.FolderPath") or "").strip().lower()
+    if folder_path.startswith(("plugin://", "addons://")):
+        return
+
     cid = 52 if xbmc.getCondVisibility("Control.IsVisible(52)") else (51 if xbmc.getCondVisibility("Control.IsVisible(51)") else 50)
     try:
         num_all = int(xbmc.getInfoLabel(f"Container({cid}).NumAllItems") or "0")
@@ -1510,6 +1570,76 @@ def action_kb_open_suggestion(args):
         xbmc.executebuiltin("ActivateWindow(Videos,videodb://movies/titles/,return)")
 
 
+def action_hero_info(_args):
+    """MS-13.5M.2: Open native Kodi Info dialog for the exact item displayed in Home Hero,
+    supporting movies, TV shows, episodes and compatible external plugin:// widgets,
+    and cleanly restoring focus to button 9012 on close.
+    """
+    home_win = xbmcgui.Window(10000)
+    fallback_order = (
+        501, 511, 521, 502, 512, 522, 503, 513, 523, 504, 514, 524,
+        505, 515, 525, 506, 516, 526, 507, 517, 527, 508, 518, 528,
+    )
+    candidates = []
+    last_cid = (home_win.getProperty("ms_home_last_cid") or "").strip()
+    if last_cid.isdigit():
+        cid_int = int(last_cid)
+        if cid_int in fallback_order:
+            candidates.append(cid_int)
+    for cid in fallback_order:
+        if cid not in candidates:
+            candidates.append(cid)
+
+    target_cid = None
+    for cid in candidates:
+        num_str = (xbmc.getInfoLabel(f"Container({cid}).NumItems") or "").strip()
+        try:
+            num_items = int(num_str)
+        except ValueError:
+            num_items = 0
+        if num_items <= 0:
+            continue
+        # Ensure the row's layout group (58xx) is active so we don't pick a hidden alternate layout container
+        group_id = 5800 + (cid - 500)
+        if not xbmc.getCondVisibility(f"Control.IsVisible({group_id})"):
+            continue
+        lbl = (xbmc.getInfoLabel(f"Container({cid}).ListItem.Label") or "").strip()
+        if lbl:
+            target_cid = cid
+            break
+
+    if not target_cid:
+        return
+
+    # Focus the exact container backing the Hero item and wait until Kodi confirms focus
+    xbmc.executebuiltin(f"SetFocus({target_cid})")
+    for _ in range(15):
+        if xbmc.getCondVisibility(f"Control.HasFocus({target_cid})"):
+            break
+        xbmc.sleep(25)
+
+    # Trigger native Kodi CDirectoryProvider::OnInfo -> CGUIContentUtils::ShowInfoForItem
+    xbmc.executebuiltin("Action(Info)")
+
+    # Wait up to 800ms for an info dialog to open
+    info_cond = "Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(songinformation) | Window.IsActive(musicinformation)"
+    opened = False
+    for _ in range(16):
+        if xbmc.getCondVisibility(info_cond):
+            opened = True
+            break
+        xbmc.sleep(50)
+
+    if opened:
+        monitor = xbmc.Monitor()
+        while not monitor.abortRequested() and xbmc.getCondVisibility(info_cond):
+            xbmc.sleep(150)
+
+    # Restore focus to Home Hero Info button (9012) if we are still on Home and not playing video
+    if xbmc.getCondVisibility("Window.IsActive(home) + !Player.HasVideo"):
+        xbmc.executebuiltin("SetFocus(9012)")
+
+
 def action_show_plot(_args):
     """Display complete plot text in Kodi native text viewer (respecting Spoiler Guard!)."""
     title = xbmc.getInfoLabel("ListItem.Title") or xbmc.getInfoLabel("ListItem.Label") or "MEDIA Studio"
@@ -1562,6 +1692,10 @@ def main():
             action_home_move(args)
         elif act == "home_cycle_source":
             action_home_cycle_source(args)
+        elif act == "widget_picker":
+            action_widget_picker(args, start_in_config=False)
+        elif act == "widget_config":
+            action_widget_picker(args, start_in_config=True)
         elif act == "home_cycle_layout":
             action_home_cycle_layout(args)
         elif act == "home_rename":
@@ -1600,6 +1734,10 @@ def main():
             action_kb_open_suggestion(args)
         elif act == "show_plot":
             action_show_plot(args)
+        elif act == "hero_info":
+            action_hero_info(args)
+        elif act == "color_picker":
+            action_color_picker(args)
     except Exception as exc:
         xbmc.log(f"[MEDIA Studio] ms_actions error: {exc}", xbmc.LOGERROR)
 

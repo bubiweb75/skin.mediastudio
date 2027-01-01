@@ -669,24 +669,191 @@ def _hues_to_argb_pair(hues, intensity: str):
     return (to_argb(h1, lval, sval, a1), to_argb(h2, max(0.34, lval - 0.03), max(0.36, sval - 0.04), a2))
 
 
+HOME_HERO_CIDS = (
+    501, 511, 521, 502, 512, 522, 503, 513, 523,
+    504, 514, 524, 505, 515, 525, 506, 516, 526,
+    507, 517, 527, 508, 518, 528,
+)
+
+
+def _resolve_home_hero_cid(home_win=None) -> int:
+    """Single source of truth for the active Home Hero container across all 24 containers (501..528)."""
+    for cid in HOME_HERO_CIDS:
+        if xbmc.getCondVisibility(f"Control.HasFocus({cid})"):
+            return cid
+    if home_win is None:
+        home_win = xbmcgui.Window(10000)
+    last_s = (home_win.getProperty("ms_home_last_cid") or "").strip()
+    if last_s.isdigit():
+        cid = int(last_s)
+        if cid in HOME_HERO_CIDS:
+            gid = 5800 + (cid - 500)
+            if xbmc.getCondVisibility(f"Control.IsVisible({gid}) + Integer.IsGreater(Container({cid}).NumItems,0)"):
+                return cid
+    for cid in HOME_HERO_CIDS:
+        gid = 5800 + (cid - 500)
+        if xbmc.getCondVisibility(f"Control.IsVisible({gid}) + Integer.IsGreater(Container({cid}).NumItems,0)"):
+            return cid
+    return 0
+
+
+def _norm_res(v: str) -> str:
+    s = (v or "").strip().lower()
+    if not s:
+        return ""
+    if s in ("4k", "2160"):
+        return "4K UHD"
+    if s == "1080":
+        return "1080p"
+    if s == "720":
+        return "720p"
+    if s in ("576", "480", "540"):
+        return "SD"
+    return f"{v.strip()}p"
+
+
+def _norm_hdr(v: str) -> str:
+    s = (v or "").strip().lower()
+    if not s:
+        return ""
+    if s == "dolbyvision":
+        return "Dolby Vision"
+    if s == "hdr10plus":
+        return "HDR10+"
+    if s == "hdr10":
+        return "HDR10"
+    if s == "hlg":
+        return "HLG"
+    return v.strip()
+
+
+def _norm_vcodec(v: str) -> str:
+    s = (v or "").strip().lower()
+    if not s:
+        return ""
+    if s in ("hevc", "h265"):
+        return "HEVC"
+    if s in ("h264", "avc1"):
+        return "H.264"
+    if s == "av1":
+        return "AV1"
+    if s == "vp9":
+        return "VP9"
+    if s == "mpeg4":
+        return "MPEG-4"
+    return v.strip()
+
+
+def _norm_acodec(v: str) -> str:
+    s = (v or "").strip().lower()
+    if not s:
+        return ""
+    if "atmos" in s:
+        return "Dolby Atmos"
+    if any(k in s for k in ("dts_x", "dtsx", "dts:x", "dtshd_ma_x")):
+        return "DTS:X"
+    if "dtshd_ma" in s or s == "dtsma":
+        return "DTS-HD MA"
+    if "dtshd" in s:
+        return "DTS-HD"
+    if s == "truehd":
+        return "TrueHD"
+    if any(k in s for k in ("eac3", "ec-3")) or s == "ddplus":
+        return "DD+"
+    if s in ("ac3", "dolbydigital"):
+        return "DD"
+    if s == "dts":
+        return "DTS"
+    if "aac" in s:
+        return "AAC"
+    if s == "flac":
+        return "FLAC"
+    if s == "opus":
+        return "Opus"
+    if "pcm" in s:
+        return "PCM"
+    return v.strip()
+
+
+def _norm_ach(v: str) -> str:
+    s = (v or "").strip()
+    if not s:
+        return ""
+    return {"8": "7.1", "6": "5.1", "2": "2.0", "1": "1.0"}.get(s, s)
+
+
+def _sync_home_hero_properties(home_win):
+    """Sync all ms_hero_* properties strictly from ONE active container (zero cross-item leakage)."""
+    cid = _resolve_home_hero_cid(home_win)
+    if not cid:
+        return
+    p = f"Container({cid}).ListItem"
+    title = (xbmc.getInfoLabel(f"{p}.Title") or xbmc.getInfoLabel(f"{p}.Label") or "").strip()
+    clearlogo = (xbmc.getInfoLabel(f"{p}.Art(clearlogo)") or "").strip()
+    fanart = (
+        xbmc.getInfoLabel(f"{p}.Art(fanart)")
+        or xbmc.getInfoLabel(f"{p}.Art(tvshow.fanart)")
+        or ""
+    ).strip()
+    plot = (xbmc.getInfoLabel(f"{p}.Plot") or "").strip()
+
+    yr = (xbmc.getInfoLabel(f"{p}.Year") or "").strip()
+    genre = (xbmc.getInfoLabel(f"{p}.Genre") or "").strip()
+    dur_h = (xbmc.getInfoLabel(f"{p}.Duration(h)") or "").strip()
+    dur_m = (xbmc.getInfoLabel(f"{p}.Duration(m)") or "").strip()
+    dur_mins = (xbmc.getInfoLabel(f"{p}.Duration(mins)") or "").strip()
+    dur_str = ""
+    if dur_h.isdigit() and int(dur_h) > 0:
+        dur_str = f"{dur_h}h {dur_m}min" if (dur_m.isdigit() and int(dur_m) > 0) else f"{dur_h}h"
+    elif dur_mins.isdigit() and int(dur_mins) > 0:
+        dur_str = f"{dur_mins} min"
+    meta_parts = [x for x in (yr, genre, dur_str) if x]
+    meta = "  ·  ".join(meta_parts)
+
+    rating = (xbmc.getInfoLabel(f"{p}.Rating") or "").strip()
+    if rating in ("0", "0.0", "0.00"):
+        rating = ""
+
+    res = _norm_res(xbmc.getInfoLabel(f"{p}.VideoResolution"))
+    hdr = _norm_hdr(xbmc.getInfoLabel(f"{p}.HdrType"))
+    vcodec = _norm_vcodec(xbmc.getInfoLabel(f"{p}.VideoCodec"))
+    acodec = _norm_acodec(xbmc.getInfoLabel(f"{p}.AudioCodec"))
+    ach = _norm_ach(xbmc.getInfoLabel(f"{p}.AudioChannels"))
+
+    is_resumable = xbmc.getCondVisibility(f"{p}.IsResumable")
+    play_label = xbmc.getLocalizedString(13404) if is_resumable else xbmc.getLocalizedString(208)
+    play_path = (xbmc.getInfoLabel(f"{p}.FileNameAndPath") or "").strip()
+
+    updates = {
+        "ms_hero_title": title,
+        "ms_hero_clearlogo": clearlogo,
+        "ms_hero_fanart": fanart,
+        "ms_hero_plot": plot,
+        "ms_hero_meta": meta,
+        "ms_hero_rating": rating,
+        "ms_hero_res": res,
+        "ms_hero_hdr": hdr,
+        "ms_hero_vcodec": vcodec,
+        "ms_hero_acodec": acodec,
+        "ms_hero_ach": ach,
+        "ms_hero_play_label": play_label,
+        "ms_hero_play_path": play_path,
+    }
+    for k, v in updates.items():
+        if home_win.getProperty(k) != v:
+            home_win.setProperty(k, v)
+
+
 def _resolve_active_artwork(in_home: bool) -> str:
     """MS-13.5L §6: Resolve strictly the active media FANART (never poster/thumb fallback!) 1:1 with displayed backdrop."""
     if in_home:
-        for cid in ("501", "511", "502", "512", "503", "513", "504", "514", "505", "515", "506", "516", "507", "517", "508", "518"):
-            if xbmc.getCondVisibility(f"Control.HasFocus({cid})"):
-                art = (
-                    xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(fanart)")
-                    or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(tvshow.fanart)")
-                )
-                return art.strip() if art else ""
-        # Hero CTA / Sidebar focused -> match HeroBackdropVar default order (502/512 first, then 501/511)
-        for cid in ("502", "512", "501", "511", "503", "513"):
+        cid = _resolve_home_hero_cid()
+        if cid:
             art = (
                 xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(fanart)")
                 or xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(tvshow.fanart)")
             )
-            if art and art.strip():
-                return art.strip()
+            return art.strip() if art else ""
         return ""
     if xbmc.getCondVisibility("ListItem.IsParentFolder"):
         return ""
@@ -699,17 +866,44 @@ def _resolve_active_artwork(in_home: bool) -> str:
 
 def _resolve_active_clearlogo(in_home: bool) -> str:
     if in_home:
-        for cid in ("501", "511", "502", "512"):
-            if xbmc.getCondVisibility(f"Control.HasFocus({cid})"):
-                logo = xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(clearlogo)")
-                if logo:
-                    return logo
-        for cid in ("501", "502"):
-            logo = xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(clearlogo)")
-            if logo:
-                return logo
+        cid = _resolve_home_hero_cid()
+        if cid:
+            return (xbmc.getInfoLabel(f"Container({cid}).ListItem.Art(clearlogo)") or "").strip()
         return ""
     return xbmc.getInfoLabel("ListItem.Art(clearlogo)")
+
+
+def _extract_plugin_addon_id(path: str) -> str:
+    if not path or not path.lower().startswith("plugin://"):
+        return ""
+    rest = path[9:]
+    return rest.split("/", 1)[0].split("?", 1)[0].strip()
+
+
+def _sync_widget_addon_availability(home_win) -> None:
+    """MS-13.5M.3: Disable plugin:// Home widget slots whose backing add-on is removed or disabled."""
+    checked = {}
+    for idx in range(1, 9):
+        path = (xbmc.getInfoLabel(f"Skin.String(ms_h{idx}_path)") or "").strip()
+        addon_id = _extract_plugin_addon_id(path)
+        prop = f"ms_h{idx}_addon_off"
+        if not addon_id:
+            if home_win.getProperty(prop):
+                home_win.clearProperty(prop)
+            continue
+        if addon_id not in checked:
+            if not xbmc.getCondVisibility(f"System.HasAddon({addon_id})"):
+                checked[addon_id] = False
+            else:
+                res = _rpc("Addons.GetAddonDetails", {"addonid": addon_id, "properties": ["enabled"]})
+                addon_info = (res.get("result") or {}).get("addon") or {}
+                checked[addon_id] = bool(addon_info.get("enabled", False))
+        if checked[addon_id]:
+            if home_win.getProperty(prop):
+                home_win.clearProperty(prop)
+        else:
+            if home_win.getProperty(prop) != "1":
+                home_win.setProperty(prop, "1")
 
 
 def _evaluate_logo_verdict(raw_url: str) -> str:
@@ -997,6 +1191,8 @@ def main() -> None:
     last_hb = 0.0
     last_auto_check = 0.0
     last_weather_check = 0.0
+    last_addon_check = 0.0
+    last_widget_refresh = time.monotonic()
     bias_slot = "A"
     pending_art = ""
     pending_art_ts = 0.0
@@ -1005,8 +1201,9 @@ def main() -> None:
     kb_catalog = None
     kb_last_q = None
 
-    # Immediate weather normalization on start
+    # Immediate weather normalization and widget add-on availability check on start
     _update_weather_normalized(home_win)
+    _sync_widget_addon_availability(home_win)
 
     try:
         while not monitor.abortRequested():
@@ -1020,6 +1217,36 @@ def main() -> None:
             if now - last_auto_check >= 300.0:
                 _update_canvas_auto(home_win)
                 last_auto_check = now
+
+            if now - last_addon_check >= 30.0:
+                _sync_widget_addon_availability(home_win)
+                last_addon_check = now
+
+            # Clear temporary layout-bump flag after 4 seconds so empty rows collapse cleanly
+            _bump_ts = home_win.getProperty("ms_h_bump")
+            if _bump_ts:
+                try:
+                    if time.time() - float(_bump_ts) >= 4.0:
+                        home_win.clearProperty("ms_h_bump")
+                except ValueError:
+                    home_win.clearProperty("ms_h_bump")
+
+            # Gentle 15-minute refresh for enabled plugin:// Home widgets (only while idle on Home)
+            if now - last_widget_refresh >= 900.0:
+                if xbmc.getCondVisibility("Window.IsActive(home) + !Player.HasVideo"):
+                    has_ext = False
+                    for _i in range(1, 9):
+                        if xbmc.getCondVisibility(f"Skin.HasSetting(ms_h{_i}_hide)"):
+                            continue
+                        if home_win.getProperty(f"ms_h{_i}_addon_off") == "1":
+                            continue
+                        _p = (xbmc.getInfoLabel(f"Skin.String(ms_h{_i}_path)") or "").strip()
+                        if _p.lower().startswith("plugin://"):
+                            has_ext = True
+                            break
+                    if has_ext:
+                        xbmc.executebuiltin("Container.Refresh")
+                last_widget_refresh = now
 
             # Zero overhead during video playback (4K HDR / Dolby Vision)
             if player.isPlayingVideo():
@@ -1040,8 +1267,8 @@ def main() -> None:
                 _update_weather_normalized(home_win)
                 last_weather_check = now
 
-            # Live Local Keyboard Autocomplete (ONLY while virtualkeyboard is visible!)
-            if xbmc.getCondVisibility("Window.IsVisible(virtualkeyboard)"):
+            # Live Local Keyboard Autocomplete (ONLY while virtualkeyboard is visible AND not inside a plugin:// add-on!)
+            if xbmc.getCondVisibility("Window.IsVisible(virtualkeyboard) + !String.StartsWith(Container.FolderPath,plugin://)"):
                 if kb_catalog is None:
                     kb_catalog = _load_local_catalog()
                 q = (xbmc.getInfoLabel("Control.GetLabel(312).index(1)") or "").strip()
@@ -1089,6 +1316,68 @@ def main() -> None:
             in_home = xbmc.getCondVisibility("Window.IsActive(home)")
             in_info = xbmc.getCondVisibility("Window.IsActive(movieinformation)")
             in_media = in_home or in_lib or in_info
+
+            # 0. MS-13.5M.2/3/5a: Sync active Home Hero metadata + DialogContextMenu properties
+            if in_home and not xbmc.getCondVisibility("Window.IsActive(contextmenu)"):
+                _sync_home_hero_properties(home_win)
+                _focused_cid = 0
+                for _cid in (
+                    501, 511, 521, 502, 512, 522, 503, 513, 523,
+                    504, 514, 524, 505, 515, 525, 506, 516, 526,
+                    507, 517, 527, 508, 518, 528,
+                ):
+                    if xbmc.getCondVisibility(f"Control.HasFocus({_cid})"):
+                        _focused_cid = _cid
+                        break
+                if _focused_cid:
+                    _t = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Title") or xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Label") or "").strip()
+                    if _t:
+                        _art = (
+                            xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Art(poster)")
+                            or xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Art(season.poster)")
+                            or xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Art(tvshow.poster)")
+                            or xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Art(thumb)")
+                            or xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Art(fanart)")
+                            or xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Art(icon)")
+                            or xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Icon")
+                            or ""
+                        ).strip()
+                        _yr = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Year") or "").strip()
+                        _dur = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Duration(mins)") or "").strip()
+                        _tv = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.TVShowTitle") or "").strip()
+                        _dbtype = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.DBType") or "").strip()
+                        if _dbtype == "episode" and _tv:
+                            _s = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Season") or "").strip()
+                            _e = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Episode") or "").strip()
+                            _meta = f"{_tv} · S{_s}E{_e}" if (_s and _e) else _tv
+                        else:
+                            _parts = []
+                            if _yr:
+                                _parts.append(_yr)
+                            if _dur and _dur.isdigit() and int(_dur) > 0:
+                                _parts.append(f"{_dur} min")
+                            _meta = " · ".join(_parts)
+                        _watch = ""
+                        if _dbtype == "tvshow":
+                            _we = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Property(WatchedEpisodes)") or "").strip()
+                            _te = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.Property(TotalEpisodes)") or "").strip()
+                            if _te:
+                                _watch = f"{_we}/{_te}"
+                        elif xbmc.getCondVisibility(f"Container({_focused_cid}).ListItem.IsResumable"):
+                            _pct = (xbmc.getInfoLabel(f"Container({_focused_cid}).ListItem.PercentPlayed") or "").strip()
+                            _watch = f"{_loc(31420, 'In progress')} ({_pct}%)" if _pct else _loc(31420, "In progress")
+                        elif xbmc.getCondVisibility(f"Integer.IsGreater(Container({_focused_cid}).ListItem.PlayCount,0)"):
+                            _watch = _loc(31421, "Watched")
+                        elif _dbtype:
+                            _watch = _loc(31422, "Unwatched")
+                        if home_win.getProperty("ms_cm_title") != _t:
+                            home_win.setProperty("ms_cm_title", _t)
+                        if home_win.getProperty("ms_cm_art") != _art:
+                            home_win.setProperty("ms_cm_art", _art)
+                        if home_win.getProperty("ms_cm_meta") != _meta:
+                            home_win.setProperty("ms_cm_meta", _meta)
+                        if home_win.getProperty("ms_cm_watch") != _watch:
+                            home_win.setProperty("ms_cm_watch", _watch)
 
             # 1. Library position tracking
             if in_lib:

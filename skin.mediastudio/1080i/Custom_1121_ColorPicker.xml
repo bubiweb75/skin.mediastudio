@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1121">
+    <!-- MS-13.5M.4: Visual Color Picker (HSL Sliders + 8 Curated Presets + Live Focus/Button/Progress Preview + WCAG Contrast) -->
+    <defaultcontrol always="true">12111</defaultcontrol>
+    <controls>
+        <!-- Dim Backdrop -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="d9000000">colors/white.png</texture>
+        </control>
+
+        <!-- Main Centered OLED Glass Modal (1520x840) -->
+        <control type="group">
+            <left>200</left><top>120</top><width>1520</width><height>840</height>
+            <include>MS_MotionDialogModal</include>
+
+            <control type="image">
+                <width>1520</width><height>840</height>
+                <texture border="16">ui/glass_modal.png</texture>
+                <visible>!Skin.HasSetting(ms_fx_no_glass)</visible>
+            </control>
+            <control type="image">
+                <width>1520</width><height>840</height>
+                <texture border="16" colordiffuse="ff0a0a0c">ui/fill_r10.png</texture>
+                <visible>Skin.HasSetting(ms_fx_no_glass)</visible>
+            </control>
+
+            <!-- Live Ambient Glow Wash (updates live without skin reload) -->
+            <control type="image">
+                <left>-40</left><top>-80</top><width>860</width><height>420</height>
+                <texture colordiffuse="$INFO[Window.Property(cp_glow_wash)]">ui/tint_glow.png</texture>
+            </control>
+
+            <!-- Header -->
+            <control type="image">
+                <left>48</left><top>40</top><width>32</width><height>32</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="$INFO[Window.Property(cp_focus)]">icons/phosphor/palette.png</texture>
+            </control>
+            <control type="label">
+                <left>92</left><top>34</top><width>820</width><height>44</height>
+                <font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$LOCALIZE[31620]</label>
+            </control>
+            <control type="label">
+                <left>48</left><top>82</top><width>1424</width><height>26</height>
+                <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor><scroll>false</scroll>
+                <label>$LOCALIZE[31621]</label>
+            </control>
+            <control type="image">
+                <left>48</left><top>122</top><width>1424</width><height>1</height>
+                <texture colordiffuse="ms_divider">colors/white.png</texture>
+            </control>
+
+            <!-- ================= LEFT COLUMN: PRESETS & HSL SLIDERS ================= -->
+            <!-- Section 1: Curated Preset Palettes (8 swatches) -->
+            <control type="label">
+                <left>48</left><top>142</top><width>760</width><height>24</height>
+                <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                <label>$LOCALIZE[31238]</label>
+            </control>
+
+            <control type="grouplist" id="12100">
+                <left>48</left><top>174</top><width>760</width><height>94</height>
+                <orientation>horizontal</orientation><itemgap>8</itemgap>
+                <ondown>12111</ondown>
+
+                <control type="button" id="12101"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>Royal</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="12102"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>Ice</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="12103"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>Emerald</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="12104"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>Crimson</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="12105"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>Amber</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="12106"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>Purple</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="12107"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>Titanium</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+                <control type="button" id="12108"><width>88</width><height>88</height><align>center</align><aligny>top</aligny><textoffsety>54</textoffsety><scroll>false</scroll><font>ms_label_sm</font><label>White</label><textcolor>ms_text_secondary</textcolor><focusedcolor>ms_cta_fg</focusedcolor><texturefocus border="8">ui/cta_white.png</texturefocus><texturenofocus border="8">ui/btn_glass.png</texturenofocus></control>
+            </control>
+
+            <!-- Preset Swatch Circles (cleanly above centered label, step = 96px, x = 48 + 28 = 76) -->
+            <control type="image"><left>76</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ff2563eb">ui/swatch_circle.png</texture></control>
+            <control type="image"><left>172</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ff06b6d4">ui/swatch_circle.png</texture></control>
+            <control type="image"><left>268</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ff059669">ui/swatch_circle.png</texture></control>
+            <control type="image"><left>364</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ffdc2626">ui/swatch_circle.png</texture></control>
+            <control type="image"><left>460</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ffd97706">ui/swatch_circle.png</texture></control>
+            <control type="image"><left>556</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ff7c3aed">ui/swatch_circle.png</texture></control>
+            <control type="image"><left>652</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ffa1a1aa">ui/swatch_circle.png</texture></control>
+            <control type="image"><left>748</left><top>184</top><width>32</width><height>32</height><texture colordiffuse="ffe5e7eb">ui/swatch_circle.png</texture></control>
+
+            <!-- Active Preset Underline Indicator (matches selected palette colour!) -->
+            <control type="image"><left>64</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),defaults)</visible></control>
+            <control type="image"><left>160</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),IceBlue)</visible></control>
+            <control type="image"><left>256</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),Emerald)</visible></control>
+            <control type="image"><left>352</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),Crimson)</visible></control>
+            <control type="image"><left>448</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),Amber)</visible></control>
+            <control type="image"><left>544</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),Purple)</visible></control>
+            <control type="image"><left>640</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),Titanium)</visible></control>
+            <control type="image"><left>736</left><top>259</top><width>56</width><height>3</height><texture colordiffuse="$INFO[Window.Property(cp_accent)]">colors/white.png</texture><visible>String.IsEqual(Window.Property(cp_preset_id),PureWhite)</visible></control>
+
+            <!-- Section 2: HSL Visual Sliders (Native ControlSlider for D-pad + Mouse!) -->
+            <!-- HUE SLIDER ROW -->
+            <control type="group">
+                <left>48</left><top>286</top><width>760</width><height>112</height>
+                <control type="image"><width>760</width><height>112</height><texture border="10">ui/btn_glass.png</texture><visible>!Control.HasFocus(12111)</visible></control>
+                <control type="image"><width>760</width><height>112</height><texture border="12" colordiffuse="ffffffff">ui/btn_osd_focus.png</texture><visible>Control.HasFocus(12111)</visible></control>
+                <control type="label"><left>20</left><top>14</top><width>400</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31622]</label></control>
+                <control type="label"><left>540</left><top>14</top><width>200</width><height>26</height><align>right</align><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(cp_h_val)]</label></control>
+                <control type="image"><left>20</left><top>58</top><width>720</width><height>20</height><texture>ui/color_hue_bar.png</texture></control>
+                <control type="slider" id="12111">
+                    <left>20</left><top>56</top><width>720</width><height>24</height>
+                    <orientation>horizontal</orientation>
+                    <texturesliderbar colordiffuse="00ffffff">ui/seek_bar_clear.png</texturesliderbar>
+                    <textureslidernib colordiffuse="ddffffff">ui/seek_dot_focus.png</textureslidernib>
+                    <textureslidernibfocus colordiffuse="ffffffff">ui/seek_dot_focus.png</textureslidernibfocus>
+                    <onup>12100</onup>
+                    <ondown>12112</ondown>
+                </control>
+            </control>
+
+            <!-- SATURATION SLIDER ROW -->
+            <control type="group">
+                <left>48</left><top>414</top><width>760</width><height>112</height>
+                <control type="image"><width>760</width><height>112</height><texture border="10">ui/btn_glass.png</texture><visible>!Control.HasFocus(12112)</visible></control>
+                <control type="image"><width>760</width><height>112</height><texture border="12" colordiffuse="ffffffff">ui/btn_osd_focus.png</texture><visible>Control.HasFocus(12112)</visible></control>
+                <control type="label"><left>20</left><top>14</top><width>400</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31623]</label></control>
+                <control type="label"><left>540</left><top>14</top><width>200</width><height>26</height><align>right</align><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(cp_s_val)]</label></control>
+                <control type="image"><left>20</left><top>58</top><width>720</width><height>20</height><texture colordiffuse="$INFO[Window.Property(cp_gray)]">ui/color_bar_base.png</texture></control>
+                <control type="image"><left>20</left><top>58</top><width>720</width><height>20</height><texture colordiffuse="$INFO[Window.Property(cp_pure_hue)]">ui/color_sat_grad.png</texture></control>
+                <control type="slider" id="12112">
+                    <left>20</left><top>56</top><width>720</width><height>24</height>
+                    <orientation>horizontal</orientation>
+                    <texturesliderbar colordiffuse="00ffffff">ui/seek_bar_clear.png</texturesliderbar>
+                    <textureslidernib colordiffuse="ddffffff">ui/seek_dot_focus.png</textureslidernib>
+                    <textureslidernibfocus colordiffuse="ffffffff">ui/seek_dot_focus.png</textureslidernibfocus>
+                    <onup>12111</onup>
+                    <ondown>12113</ondown>
+                </control>
+            </control>
+
+            <!-- LIGHTNESS SLIDER ROW -->
+            <control type="group">
+                <left>48</left><top>542</top><width>760</width><height>112</height>
+                <control type="image"><width>760</width><height>112</height><texture border="10">ui/btn_glass.png</texture><visible>!Control.HasFocus(12113)</visible></control>
+                <control type="image"><width>760</width><height>112</height><texture border="12" colordiffuse="ffffffff">ui/btn_osd_focus.png</texture><visible>Control.HasFocus(12113)</visible></control>
+                <control type="label"><left>20</left><top>14</top><width>400</width><height>26</height><font>ms_label_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31624]</label></control>
+                <control type="label"><left>540</left><top>14</top><width>200</width><height>26</height><align>right</align><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(cp_l_val)]</label></control>
+                <control type="image"><left>20</left><top>58</top><width>720</width><height>20</height><texture colordiffuse="$INFO[Window.Property(cp_sat_mid)]">ui/color_bar_base.png</texture></control>
+                <control type="image"><left>20</left><top>58</top><width>720</width><height>20</height><texture>ui/color_light_grad.png</texture></control>
+                <control type="slider" id="12113">
+                    <left>20</left><top>56</top><width>720</width><height>24</height>
+                    <orientation>horizontal</orientation>
+                    <texturesliderbar colordiffuse="00ffffff">ui/seek_bar_clear.png</texturesliderbar>
+                    <textureslidernib colordiffuse="ddffffff">ui/seek_dot_focus.png</textureslidernib>
+                    <textureslidernibfocus colordiffuse="ffffffff">ui/seek_dot_focus.png</textureslidernibfocus>
+                    <onup>12112</onup>
+                    <ondown>12131</ondown>
+                </control>
+            </control>
+
+            <!-- ================= RIGHT COLUMN: LIVE UI PREVIEW ================= -->
+            <control type="label">
+                <left>848</left><top>142</top><width>624</width><height>24</height>
+                <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                <label>$LOCALIZE[31625]</label>
+            </control>
+
+            <control type="group">
+                <left>848</left><top>174</top><width>624</width><height>480</height>
+                <control type="image"><width>624</width><height>480</height><texture border="12">ui/btn_glass.png</texture></control>
+
+                <!-- Swatch + Active Name + HSL + WCAG Contrast -->
+                <control type="image">
+                    <left>24</left><top>24</top><width>76</width><height>76</height>
+                    <texture border="10" colordiffuse="$INFO[Window.Property(cp_accent)]">ui/fill_r10.png</texture>
+                </control>
+                <control type="image">
+                    <left>76</left><top>76</top><width>28</width><height>28</height>
+                    <texture colordiffuse="$INFO[Window.Property(cp_focus)]">ui/swatch_circle.png</texture>
+                </control>
+                <control type="label">
+                    <left>122</left><top>22</top><width>478</width><height>32</height>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
+                    <label>$INFO[Window.Property(cp_name)]</label>
+                </control>
+                <control type="label">
+                    <left>122</left><top>54</top><width>478</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+                    <label>$INFO[Window.Property(cp_hsl_summary)]</label>
+                </control>
+                <!-- Automatic WCAG Contrast Verification Indicator -->
+                <control type="image">
+                    <left>122</left><top>82</top><width>18</width><height>18</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture>
+                </control>
+                <control type="label">
+                    <left>146</left><top>79</top><width>454</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+                    <label>$INFO[Window.Property(cp_contrast_label)]</label>
+                </control>
+
+                <control type="image"><left>24</left><top>120</top><width>576</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+                <!-- Preview 1: Focus Ring on Mini Poster Card -->
+                <control type="label"><left>24</left><top>136</top><width>180</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31626]</label></control>
+                <control type="group">
+                    <left>24</left><top>166</top><width>132</width><height>196</height>
+                    <control type="image"><left>-10</left><top>-10</top><width>152</width><height>216</height><texture border="18" colordiffuse="$INFO[Window.Property(cp_glow_ring)]">ui/glow_perimeter.png</texture></control>
+                    <control type="image"><left>0</left><top>0</top><width>132</width><height>196</height><texture colordiffuse="ff181c26" diffuse="ui/mask_2x3.png">colors/white.png</texture></control>
+                    <control type="image"><left>46</left><top>68</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="$INFO[Window.Property(cp_focus)]">icons/phosphor/movies.png</texture></control>
+                    <control type="label"><left>10</left><top>158</top><width>112</width><height>24</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31237]</label></control>
+                    <control type="image"><left>-4</left><top>-4</top><width>140</width><height>204</height><texture border="10" colordiffuse="$INFO[Window.Property(cp_focus)]">ui/ring_poster.png</texture></control>
+                </control>
+
+                <!-- Preview 2: Buttons (Accent + OSD Focus) -->
+                <control type="label"><left>192</left><top>136</top><width>408</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31627]</label></control>
+                <control type="group">
+                    <left>192</left><top>168</top><width>408</width><height>122</height>
+                    <!-- Accent Pill Button with Auto-Contrast Text -->
+                    <control type="image"><left>0</left><top>0</top><width>260</width><height>48</height><texture border="8" colordiffuse="$INFO[Window.Property(cp_accent)]">ui/fill_r10.png</texture></control>
+                    <control type="label"><left>0</left><top>0</top><width>260</width><height>48</height><align>center</align><aligny>center</aligny><font>ms_btn_md</font><textcolor>$INFO[Window.Property(cp_btn_fg)]</textcolor><label>$LOCALIZE[31635]</label></control>
+
+                    <!-- Focused Control Pill (Active BG + Focus Border) -->
+                    <control type="image"><left>0</left><top>64</top><width>320</width><height>48</height><texture border="8" colordiffuse="$INFO[Window.Property(cp_active_bg)]">ui/fill_r10.png</texture></control>
+                    <control type="image"><left>0</left><top>64</top><width>320</width><height>48</height><texture border="10" colordiffuse="$INFO[Window.Property(cp_focus)]">ui/btn_theme_border.png</texture></control>
+                    <control type="label"><left>18</left><top>64</top><width>284</width><height>48</height><aligny>center</aligny><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>$LOCALIZE[31636]</label></control>
+                </control>
+
+                <!-- Preview 3: Progress Indicator -->
+                <control type="label"><left>192</left><top>312</top><width>408</width><height>22</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31628]</label></control>
+                <control type="group">
+                    <left>192</left><top>342</top><width>408</width><height>48</height>
+                    <control type="image"><left>0</left><top>4</top><width>22</width><height>22</height><aspectratio>keep</aspectratio><texture colordiffuse="$INFO[Window.Property(cp_progress)]">icons/phosphor/play_circle.png</texture></control>
+                    <control type="label"><left>30</left><top>3</top><width>240</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$LOCALIZE[31420] · 68%</label></control>
+                    <control type="image"><left>0</left><top>34</top><width>400</width><height>8</height><texture border="4">ui/prog_track.png</texture></control>
+                    <control type="image"><left>0</left><top>34</top><width>272</width><height>8</height><texture border="4" colordiffuse="$INFO[Window.Property(cp_progress)]">ui/prog_fill.png</texture></control>
+                </control>
+
+                <!-- Active Focus Color Token Strip -->
+                <control type="image"><left>24</left><top>404</top><width>576</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+                <control type="label"><left>24</left><top>422</top><width>576</width><height>36</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><wrapmultiline>true</wrapmultiline><label>$LOCALIZE[31643]</label></control>
+            </control>
+
+            <!-- ================= BOTTOM ACTION BAR (Apply / Cancel / Reset) ================= -->
+            <control type="image">
+                <left>48</left><top>708</top><width>1424</width><height>1</height>
+                <texture colordiffuse="ms_divider">colors/white.png</texture>
+            </control>
+            <control type="grouplist" id="12130">
+                <left>48</left><top>736</top><width>1424</width><height>54</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <onup>12113</onup>
+                <control type="button" id="12131">
+                    <include>MS_BtnAdaptivePrimaryStyle</include>
+                    <label>$LOCALIZE[31632]</label>
+                </control>
+                <control type="button" id="12132">
+                    <include>MS_BtnAdaptiveGlassStyle</include>
+                    <label>$LOCALIZE[31235]</label>
+                </control>
+                <control type="button" id="12133">
+                    <include>MS_BtnAdaptiveGlassStyle</include>
+                    <label>$LOCALIZE[31633]</label>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

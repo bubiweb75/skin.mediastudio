@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1119">
+    <!-- MS-13.5M.3: Visual Widget Source Picker (Screen A — Hierarchical Source Browser & Live Directory Preview) -->
+    <defaultcontrol always="true">11910</defaultcontrol>
+    <controls>
+        <!-- Pure Black OLED Dimmer -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="e6000000">colors/white.png</texture>
+        </control>
+
+        <!-- Main OLED Glass Modal (1680x920 centered) -->
+        <control type="group">
+            <left>120</left><top>80</top><width>1680</width><height>920</height>
+            <include>MS_MotionDialogModal</include>
+            <control type="image"><width>1680</width><height>920</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>1680</width><height>920</height><texture border="16" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <!-- Header -->
+            <control type="image">
+                <left>44</left><top>34</top><width>32</width><height>32</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="ms_focus">icons/phosphor/folder.png</texture>
+            </control>
+            <control type="label">
+                <left>88</left><top>28</top><width>760</width><height>44</height>
+                <font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$LOCALIZE[31570]</label>
+            </control>
+            <control type="label">
+                <left>1120</left><top>34</top><width>516</width><height>32</height>
+                <align>right</align><font>ms_label_lg</font><textcolor>ms_focus</textcolor>
+                <label>$INFO[Window.Property(ms_wp_slot_label)]</label>
+            </control>
+
+            <!-- Breadcrumb & Current Path Bar -->
+            <control type="image">
+                <left>44</left><top>86</top><width>1592</width><height>44</height>
+                <texture border="8" colordiffuse="8810141e">ui/fill_r10.png</texture>
+            </control>
+            <control type="image">
+                <left>60</left><top>98</top><width>20</width><height>20</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="ms_focus">icons/phosphor/chevron_right.png</texture>
+            </control>
+            <control type="label">
+                <left>88</left><top>88</top><width>1520</width><height>40</height>
+                <aligny>center</aligny><font>ms_body_md</font><textcolor>ms_text_primary</textcolor>
+                <label>$INFO[Window.Property(ms_wp_breadcrumb)]</label>
+            </control>
+
+            <control type="image"><left>44</left><top>144</top><width>1592</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- ==================== LEFT COLUMN: HIERARCHICAL LIST (760px) ==================== -->
+            <control type="group">
+                <left>44</left><top>160</top><width>760</width><height>648</height>
+                <control type="label">
+                    <left>6</left><top>0</top><width>540</width><height>26</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <label>$INFO[Window.Property(ms_wp_list_header)]</label>
+                </control>
+                <control type="label">
+                    <left>550</left><top>0</top><width>204</width><height>26</height>
+                    <align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <label>$INFO[Window.Property(ms_wp_list_count)]</label>
+                </control>
+
+                <!-- Loading indicator overlay (spinner only, no duplicate text) -->
+                <control type="group">
+                    <visible>String.IsEqual(Window.Property(ms_wp_loading),1)</visible>
+                    <left>0</left><top>230</top><width>760</width><height>80</height>
+                    <control type="image">
+                        <left>356</left><top>16</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_focus">ui/spinner_ring.png</texture>
+                        <animation effect="rotate" start="0" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+                    </control>
+                </control>
+
+                <!-- Empty / Error state overlay -->
+                <control type="group">
+                    <visible>!String.IsEqual(Window.Property(ms_wp_loading),1) + !String.IsEmpty(Window.Property(ms_wp_error))</visible>
+                    <left>20</left><top>210</top><width>720</width><height>140</height>
+                    <control type="image">
+                        <left>336</left><top>0</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_text_muted">icons/phosphor/info.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>0</left><top>62</top><width>720</width><height>64</height>
+                        <align>center</align><wrapmultiline>true</wrapmultiline><font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                        <label>$INFO[Window.Property(ms_wp_error)]</label>
+                    </control>
+                </control>
+
+                <!-- Hierarchical Source List (White focus + dark text ms_cta_fg) -->
+                <control type="list" id="11910">
+                    <left>0</left><top>34</top><width>748</width><height>612</height>
+                    <onright>11930</onright>
+                    <ondown>11930</ondown>
+                    <pagecontrol>11911</pagecontrol>
+                    <scrolltime tween="cubic" easing="out">180</scrolltime>
+                    <visible>!String.IsEqual(Window.Property(ms_wp_loading),1) + String.IsEmpty(Window.Property(ms_wp_error))</visible>
+                    <itemlayout width="748" height="68">
+                        <control type="image">
+                            <left>0</left><top>3</top><width>744</width><height>62</height>
+                            <texture border="8" colordiffuse="6610141e">ui/fill_r10.png</texture>
+                        </control>
+                        <!-- Phosphor icon (tinted white) -->
+                        <control type="image">
+                            <left>18</left><top>21</top><width>26</width><height>26</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="ddffffff">$INFO[ListItem.Icon]</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_is_phosphor),1)</visible>
+                        </control>
+                        <!-- Real add-on / folder artwork thumbnail (micro-radius 4px) -->
+                        <control type="image">
+                            <left>14</left><top>13</top><width>42</width><height>42</height><aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture background="true" diffuse="ui/mask_square.png">$INFO[ListItem.Art(thumb)]</texture>
+                            <visible>!String.IsEqual(ListItem.Property(ms_is_phosphor),1)</visible>
+                        </control>
+                        <!-- Primary label -->
+                        <control type="label">
+                            <left>68</left><top>9</top><width>616</width><height>28</height>
+                            <font>ms_btn_md</font><textcolor>ms_text_primary</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <!-- Subtitle / description (high contrast + clean spacing) -->
+                        <control type="label">
+                            <left>68</left><top>38</top><width>616</width><height>22</height>
+                            <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                        </control>
+                        <!-- Chevron for navigable folders -->
+                        <control type="image">
+                            <left>706</left><top>24</top><width>20</width><height>20</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="88ffffff">icons/phosphor/chevron_right.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_navigable),1)</visible>
+                        </control>
+                        <!-- Playable badge (non-navigable) -->
+                        <control type="image">
+                            <left>706</left><top>24</top><width>20</width><height>20</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="66ffffff">icons/phosphor/play.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_is_playable),1)</visible>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="748" height="68">
+                        <!-- Focused state: White CTA surface + dark text (ms_cta_fg) when list has focus; Glass highlight when unfocused -->
+                        <control type="image">
+                            <left>0</left><top>3</top><width>744</width><height>62</height>
+                            <texture border="10">ui/cta_white.png</texture>
+                            <visible>Control.HasFocus(11910)</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left><top>3</top><width>744</width><height>62</height>
+                            <texture border="10" colordiffuse="ms_focus">ui/btn_osd_focus.png</texture>
+                            <visible>!Control.HasFocus(11910)</visible>
+                        </control>
+                        <!-- Phosphor icon dark on white focus / accent when unfocused -->
+                        <control type="image">
+                            <left>18</left><top>21</top><width>26</width><height>26</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="ms_cta_fg">$INFO[ListItem.Icon]</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_is_phosphor),1) + Control.HasFocus(11910)</visible>
+                        </control>
+                        <control type="image">
+                            <left>18</left><top>21</top><width>26</width><height>26</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="ms_focus">$INFO[ListItem.Icon]</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_is_phosphor),1) + !Control.HasFocus(11910)</visible>
+                        </control>
+                        <!-- Real add-on artwork (micro-radius 4px) -->
+                        <control type="image">
+                            <left>14</left><top>13</top><width>42</width><height>42</height><aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture background="true" diffuse="ui/mask_square.png">$INFO[ListItem.Art(thumb)]</texture>
+                            <visible>!String.IsEqual(ListItem.Property(ms_is_phosphor),1)</visible>
+                        </control>
+                        <!-- Primary label (explicit dark ink on white focus) -->
+                        <control type="label">
+                            <left>68</left><top>10</top><width>580</width><height>28</height>
+                            <font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>Control.HasFocus(11910)</visible>
+                        </control>
+                        <control type="label">
+                            <left>68</left><top>10</top><width>580</width><height>28</height>
+                            <font>ms_btn_md</font><textcolor>ms_text_primary</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>!Control.HasFocus(11910)</visible>
+                        </control>
+                        <!-- Subtitle -->
+                        <control type="label">
+                            <left>68</left><top>38</top><width>580</width><height>22</height>
+                            <font>ms_label_sm</font><textcolor>cc090b10</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                            <visible>Control.HasFocus(11910)</visible>
+                        </control>
+                        <control type="label">
+                            <left>68</left><top>38</top><width>580</width><height>22</height>
+                            <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                            <visible>!Control.HasFocus(11910)</visible>
+                        </control>
+                        <!-- Chevron -->
+                        <control type="image">
+                            <left>706</left><top>24</top><width>20</width><height>20</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="ms_cta_fg">icons/phosphor/chevron_right.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_navigable),1) + Control.HasFocus(11910)</visible>
+                        </control>
+                        <control type="image">
+                            <left>706</left><top>24</top><width>20</width><height>20</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="ms_focus">icons/phosphor/chevron_right.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_navigable),1) + !Control.HasFocus(11910)</visible>
+                        </control>
+                        <!-- Playable icon -->
+                        <control type="image">
+                            <left>706</left><top>24</top><width>20</width><height>20</height><aspectratio>keep</aspectratio>
+                            <texture colordiffuse="ms_cta_fg">icons/phosphor/play.png</texture>
+                            <visible>String.IsEqual(ListItem.Property(ms_is_playable),1) + Control.HasFocus(11910)</visible>
+                        </control>
+                    </focusedlayout>
+                </control>
+
+                <!-- Subtle Scrollbar -->
+                <control type="scrollbar" id="11911">
+                    <left>752</left><top>34</top><width>6</width><height>612</height>
+                    <texturesliderbackground colordiffuse="22ffffff">colors/white.png</texturesliderbackground>
+                    <texturesliderbar colordiffuse="66ffffff">colors/white.png</texturesliderbar>
+                    <texturesliderbarfocus colordiffuse="ms_focus">colors/white.png</texturesliderbarfocus>
+                    <orientation>vertical</orientation>
+                    <showonepage>false</showonepage>
+                </control>
+            </control>
+
+            <!-- Vertical Divider -->
+            <control type="image"><left>824</left><top>160</top><width>1</width><height>648</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- ==================== RIGHT COLUMN: DIRECTORY PREVIEW (792px) ==================== -->
+            <control type="group">
+                <left>844</left><top>160</top><width>792</width><height>648</height>
+
+                <control type="label">
+                    <left>0</left><top>0</top><width>520</width><height>26</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <label>$LOCALIZE[31572]</label>
+                </control>
+                <control type="label">
+                    <left>520</left><top>0</top><width>272</width><height>26</height>
+                    <align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <label>$INFO[Window.Property(ms_wp_preview_status)]</label>
+                </control>
+
+                <!-- Selected / Current Source Summary Card -->
+                <control type="group">
+                    <left>0</left><top>34</top><width>792</width><height>96</height>
+                    <control type="image">
+                        <width>792</width><height>96</height>
+                        <texture border="10" colordiffuse="9910141e">ui/fill_r10.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>20</left><top>14</top><width>752</width><height>34</height>
+                        <font>ms_title_lg</font><textcolor>ms_text_primary</textcolor>
+                        <label>$INFO[Window.Property(ms_wp_preview_title)]</label>
+                    </control>
+                    <control type="label">
+                        <left>20</left><top>52</top><width>752</width><height>28</height>
+                        <font>ms_label_md</font><textcolor>ms_text_secondary</textcolor>
+                        <label>$INFO[Window.Property(ms_wp_preview_sub)]</label>
+                    </control>
+                </control>
+
+                <!-- Preview Grid (4x2 = 8 items) -->
+                <control type="group">
+                    <left>0</left><top>146</top><width>792</width><height>496</height>
+                    <control type="image">
+                        <width>792</width><height>496</height>
+                        <texture border="10" colordiffuse="5510141e">ui/fill_r10.png</texture>
+                    </control>
+
+                    <!-- Preview empty / hint message (hidden while main spinner is active) -->
+                    <control type="label">
+                        <left>40</left><top>210</top><width>712</width><height>76</height>
+                        <align>center</align><aligny>center</aligny><wrapmultiline>true</wrapmultiline>
+                        <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                        <label>$INFO[Window.Property(ms_wp_preview_empty)]</label>
+                        <visible>!String.IsEqual(Window.Property(ms_wp_loading),1) + !String.IsEmpty(Window.Property(ms_wp_preview_empty))</visible>
+                    </control>
+
+                    <!-- Non-focusable visual preview panel (micro-radius 4px + up to 2-line titles) -->
+                    <control type="panel" id="11920">
+                        <left>16</left><top>16</top><width>760</width><height>464</height>
+                        <orientation>vertical</orientation>
+                        <visible>!String.IsEqual(Window.Property(ms_wp_loading),1) + String.IsEmpty(Window.Property(ms_wp_preview_empty))</visible>
+                        <itemlayout width="190" height="232">
+                            <control type="image">
+                                <left>8</left><top>4</top><width>174</width><height>172</height>
+                                <texture diffuse="ui/mask_2x3.png">colors/surface.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>8</left><top>4</top><width>174</width><height>172</height>
+                                <texture background="true" diffuse="ui/mask_2x3.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+                            </control>
+                            <control type="image">
+                                <left>71</left><top>66</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                                <texture colordiffuse="ms_text_muted">$INFO[ListItem.Icon]</texture>
+                                <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+                            </control>
+                            <control type="label">
+                                <left>8</left><top>182</top><width>174</width><height>44</height>
+                                <align>center</align><wrapmultiline>true</wrapmultiline><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </itemlayout>
+                        <focusedlayout width="190" height="232">
+                            <control type="image">
+                                <left>8</left><top>4</top><width>174</width><height>172</height>
+                                <texture diffuse="ui/mask_2x3.png">colors/surface.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>8</left><top>4</top><width>174</width><height>172</height>
+                                <texture background="true" diffuse="ui/mask_2x3.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+                            </control>
+                            <control type="label">
+                                <left>8</left><top>182</top><width>174</width><height>44</height>
+                                <align>center</align><wrapmultiline>true</wrapmultiline><font>ms_label_sm</font><textcolor>ms_text_primary</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </focusedlayout>
+                    </control>
+                </control>
+            </control>
+
+            <!-- Footer Divider -->
+            <control type="image"><left>44</left><top>822</top><width>1592</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Footer Action Buttons -->
+            <control type="grouplist" id="11929">
+                <left>44</left><top>842</top><width>1592</width><height>52</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <onup>11910</onup>
+                <onleft>11910</onleft>
+                <control type="button" id="11930">
+                    <include>MS_BtnAdaptivePrimaryStyle</include>
+                    <label>$LOCALIZE[31573]</label>
+                    <visible>String.IsEqual(Window.Property(ms_wp_can_select),1)</visible>
+                </control>
+                <control type="button" id="11931">
+                    <include>MS_BtnAdaptiveGlassStyle</include>
+                    <label>$LOCALIZE[31574]</label>
+                    <visible>String.IsEqual(Window.Property(ms_wp_can_back),1)</visible>
+                </control>
+                <control type="button" id="11932">
+                    <include>MS_BtnAdaptiveGlassStyle</include>
+                    <label>$LOCALIZE[222]</label>
+                </control>
+            </control>
+
+            <!-- Subtle status feedback toast inside modal -->
+            <control type="label">
+                <left>844</left><top>852</top><width>792</width><height>32</height>
+                <align>right</align><font>ms_label_md</font><textcolor>ms_focus</textcolor>
+                <label>$INFO[Window.Property(ms_wp_hint)]</label>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -4,6 +4,7 @@
     <default type="label">
         <font>ms_body_md</font>
         <textcolor>ms_text_primary</textcolor>
+        <selectedcolor>ms_focus</selectedcolor>
         <disabledcolor>ms_text_disabled</disabledcolor>
         <aligny>center</aligny>
     </default>
@@ -41,10 +42,10 @@
         <textoffsetx>20</textoffsetx>
         <radiowidth>54</radiowidth>
         <radioheight>28</radioheight>
-        <textureradioonfocus colordiffuse="ms_accent_light">ui/toggle_on.png</textureradioonfocus>
+        <textureradioonfocus colordiffuse="ms_accent">ui/toggle_on_focus.png</textureradioonfocus>
         <textureradioonnofocus colordiffuse="ms_accent">ui/toggle_on.png</textureradioonnofocus>
-        <textureradioofffocus>ui/toggle_off.png</textureradioofffocus>
-        <textureradiooffnofocus>ui/toggle_off.png</textureradiooffnofocus>
+        <textureradioofffocus colordiffuse="ffffffff">ui/toggle_off.png</textureradioofffocus>
+        <textureradiooffnofocus colordiffuse="bbffffff">ui/toggle_off.png</textureradiooffnofocus>
     </default>
     <default type="colorbutton">
         <font>ms_btn_md</font>

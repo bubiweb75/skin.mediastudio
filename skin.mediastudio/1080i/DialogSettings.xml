@@ -78,10 +78,10 @@
                 <height>52</height><font>ms_btn_md</font><align>left</align><textoffsetx>18</textoffsetx><textwidth>720</textwidth><scroll>true</scroll>
                 <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                 <radioposx>778</radioposx><radiowidth>52</radiowidth><radioheight>26</radioheight>
-                <textureradioonfocus colordiffuse="ms_accent_light">ui/toggle_on.png</textureradioonfocus>
+                <textureradioonfocus colordiffuse="ms_accent">ui/toggle_on_focus.png</textureradioonfocus>
                 <textureradioonnofocus colordiffuse="ms_accent">ui/toggle_on.png</textureradioonnofocus>
-                <textureradioofffocus>ui/toggle_off.png</textureradioofffocus>
-                <textureradiooffnofocus>ui/toggle_off.png</textureradiooffnofocus>
+                <textureradioofffocus colordiffuse="ffffffff">ui/toggle_off.png</textureradioofffocus>
+                <textureradiooffnofocus colordiffuse="bbffffff">ui/toggle_off.png</textureradiooffnofocus>
                 <texturefocus border="10">ui/row_focus.png</texturefocus><texturenofocus/>
             </control>
             <control type="spincontrolex" id="9">

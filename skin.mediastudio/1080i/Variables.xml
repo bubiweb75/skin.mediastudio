@@ -1,83 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
     <!-- ====================================================================== -->
-    <!-- HOME HERO DINAMICO (supporta tutte le 8 righe configurabili 501..508!) -->
+    <!-- MS-13.5M.5a: SINGLE-SOURCE HOME HERO (ALL 24 CONTAINERS 501..528, ZERO CROSS-MOVIE LEAKAGE!) -->
     <!-- ====================================================================== -->
+    <expression name="MS_HomeRowFocused">ControlGroup(5000).HasFocus + !Control.HasFocus(9011) + !Control.HasFocus(9012) + !Control.HasFocus(9013)</expression>
+
     <variable name="HeroBackdropVar">
-        <value condition="[Control.HasFocus(501) | Control.HasFocus(511)] + !String.IsEmpty(Container(501).ListItem.Art(fanart))">$INFO[Container(501).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(501) | Control.HasFocus(511)] + !String.IsEmpty(Container(511).ListItem.Art(fanart))">$INFO[Container(511).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(502) | Control.HasFocus(512)] + !String.IsEmpty(Container(502).ListItem.Art(fanart))">$INFO[Container(502).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(502) | Control.HasFocus(512)] + !String.IsEmpty(Container(512).ListItem.Art(fanart))">$INFO[Container(512).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(503) | Control.HasFocus(513)] + !String.IsEmpty(Container(503).ListItem.Art(fanart))">$INFO[Container(503).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(503) | Control.HasFocus(513)] + !String.IsEmpty(Container(513).ListItem.Art(fanart))">$INFO[Container(513).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(504) | Control.HasFocus(514)] + !String.IsEmpty(Container(504).ListItem.Art(fanart))">$INFO[Container(504).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(504) | Control.HasFocus(514)] + !String.IsEmpty(Container(514).ListItem.Art(fanart))">$INFO[Container(514).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(505) | Control.HasFocus(515)] + !String.IsEmpty(Container(505).ListItem.Art(fanart))">$INFO[Container(505).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(505) | Control.HasFocus(515)] + !String.IsEmpty(Container(515).ListItem.Art(fanart))">$INFO[Container(515).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(506) | Control.HasFocus(516)] + !String.IsEmpty(Container(506).ListItem.Art(fanart))">$INFO[Container(506).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(506) | Control.HasFocus(516)] + !String.IsEmpty(Container(516).ListItem.Art(fanart))">$INFO[Container(516).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(507) | Control.HasFocus(517)] + !String.IsEmpty(Container(507).ListItem.Art(fanart))">$INFO[Container(507).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(507) | Control.HasFocus(517)] + !String.IsEmpty(Container(517).ListItem.Art(fanart))">$INFO[Container(517).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(508) | Control.HasFocus(518)] + !String.IsEmpty(Container(508).ListItem.Art(fanart))">$INFO[Container(508).ListItem.Art(fanart)]</value>
-        <value condition="[Control.HasFocus(508) | Control.HasFocus(518)] + !String.IsEmpty(Container(518).ListItem.Art(fanart))">$INFO[Container(518).ListItem.Art(fanart)]</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.Art(fanart))">$INFO[Container(502).ListItem.Art(fanart)]</value>
-        <value condition="!String.IsEmpty(Container(512).ListItem.Art(fanart))">$INFO[Container(512).ListItem.Art(fanart)]</value>
-        <value condition="!String.IsEmpty(Container(501).ListItem.Art(fanart))">$INFO[Container(501).ListItem.Art(fanart)]</value>
-        <value condition="!String.IsEmpty(Container(511).ListItem.Art(fanart))">$INFO[Container(511).ListItem.Art(fanart)]</value>
-        <value condition="!String.IsEmpty(Container(503).ListItem.Art(fanart))">$INFO[Container(503).ListItem.Art(fanart)]</value>
-        <value condition="!String.IsEmpty(Container(504).ListItem.Art(fanart))">$INFO[Container(504).ListItem.Art(fanart)]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="$EXP[MS_HomeRowFocused]">colors/black.png</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(ms_hero_fanart))">$INFO[Window(Home).Property(ms_hero_fanart)]</value>
         <value>colors/black.png</value>
     </variable>
 
     <variable name="HeroClearlogoVar">
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.Art(clearlogo))">$INFO[Container(501).ListItem.Art(clearlogo)]</value>
-        <value condition="Control.HasFocus(502) + !String.IsEmpty(Container(502).ListItem.Art(clearlogo))">$INFO[Container(502).ListItem.Art(clearlogo)]</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.Art(clearlogo))">$INFO[Container(502).ListItem.Art(clearlogo)]</value>
-        <value condition="!String.IsEmpty(Container(501).ListItem.Art(clearlogo))">$INFO[Container(501).ListItem.Art(clearlogo)]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value condition="!String.IsEmpty(Window(Home).Property(ms_hero_clearlogo))">$INFO[Window(Home).Property(ms_hero_clearlogo)]</value>
         <value/>
     </variable>
 
     <variable name="HeroTitleVar">
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.Title)">$INFO[Container(501).ListItem.Title]</value>
-        <value condition="Control.HasFocus(511) + !String.IsEmpty(Container(511).ListItem.Title)">$INFO[Container(511).ListItem.Title]</value>
-        <value condition="Control.HasFocus(502) + !String.IsEmpty(Container(502).ListItem.Title)">$INFO[Container(502).ListItem.Title]</value>
-        <value condition="Control.HasFocus(512) + !String.IsEmpty(Container(512).ListItem.Title)">$INFO[Container(512).ListItem.Title]</value>
-        <value condition="Control.HasFocus(503) + !String.IsEmpty(Container(503).ListItem.Title)">$INFO[Container(503).ListItem.Title]</value>
-        <value condition="Control.HasFocus(513) + !String.IsEmpty(Container(513).ListItem.Title)">$INFO[Container(513).ListItem.Title]</value>
-        <value condition="Control.HasFocus(504) + !String.IsEmpty(Container(504).ListItem.Title)">$INFO[Container(504).ListItem.Title]</value>
-        <value condition="Control.HasFocus(514) + !String.IsEmpty(Container(514).ListItem.Title)">$INFO[Container(514).ListItem.Title]</value>
-        <value condition="Control.HasFocus(505) + !String.IsEmpty(Container(505).ListItem.Title)">$INFO[Container(505).ListItem.Title]</value>
-        <value condition="Control.HasFocus(515) + !String.IsEmpty(Container(515).ListItem.Title)">$INFO[Container(515).ListItem.Title]</value>
-        <value condition="Control.HasFocus(506) + !String.IsEmpty(Container(506).ListItem.Title)">$INFO[Container(506).ListItem.Title]</value>
-        <value condition="Control.HasFocus(516) + !String.IsEmpty(Container(516).ListItem.Title)">$INFO[Container(516).ListItem.Title]</value>
-        <value condition="Control.HasFocus(507) + !String.IsEmpty(Container(507).ListItem.Title)">$INFO[Container(507).ListItem.Title]</value>
-        <value condition="Control.HasFocus(517) + !String.IsEmpty(Container(517).ListItem.Title)">$INFO[Container(517).ListItem.Title]</value>
-        <value condition="Control.HasFocus(508) + !String.IsEmpty(Container(508).ListItem.Label)">$INFO[Container(508).ListItem.Label]</value>
-        <value condition="Control.HasFocus(518) + !String.IsEmpty(Container(518).ListItem.Label)">$INFO[Container(518).ListItem.Label]</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.Title)">$INFO[Container(502).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(512).ListItem.Title)">$INFO[Container(512).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(501).ListItem.Title)">$INFO[Container(501).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(511).ListItem.Title)">$INFO[Container(511).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(503).ListItem.Title)">$INFO[Container(503).ListItem.Title]</value>
-        <value condition="!String.IsEmpty(Container(504).ListItem.Title)">$INFO[Container(504).ListItem.Title]</value>
-        <value>$LOCALIZE[31000]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Label)">$INFO[ListItem.Label]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(ms_hero_title))">$INFO[Window(Home).Property(ms_hero_title)]</value>
+        <value>MEDIA Studio</value>
     </variable>
 
     <variable name="HeroPlotVar">
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.Plot)">$INFO[Container(501).ListItem.Plot]</value>
-        <value condition="Control.HasFocus(511) + !String.IsEmpty(Container(511).ListItem.Plot)">$INFO[Container(511).ListItem.Plot]</value>
-        <value condition="Control.HasFocus(502) + !String.IsEmpty(Container(502).ListItem.Plot)">$INFO[Container(502).ListItem.Plot]</value>
-        <value condition="Control.HasFocus(512) + !String.IsEmpty(Container(512).ListItem.Plot)">$INFO[Container(512).ListItem.Plot]</value>
-        <value condition="Control.HasFocus(503) + !String.IsEmpty(Container(503).ListItem.Plot)">$INFO[Container(503).ListItem.Plot]</value>
-        <value condition="Control.HasFocus(513) + !String.IsEmpty(Container(513).ListItem.Plot)">$INFO[Container(513).ListItem.Plot]</value>
-        <value condition="Control.HasFocus(504) + !String.IsEmpty(Container(504).ListItem.Plot)">$INFO[Container(504).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.Plot)">$INFO[Container(502).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(512).ListItem.Plot)">$INFO[Container(512).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(501).ListItem.Plot)">$INFO[Container(501).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(511).ListItem.Plot)">$INFO[Container(511).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(503).ListItem.Plot)">$INFO[Container(503).ListItem.Plot]</value>
-        <value condition="!String.IsEmpty(Container(504).ListItem.Plot)">$INFO[Container(504).ListItem.Plot]</value>
-        <value>$LOCALIZE[31030]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value condition="!String.IsEmpty(Window(Home).Property(ms_hero_plot))">$INFO[Window(Home).Property(ms_hero_plot)]</value>
+        <value/>
     </variable>
 
     <!-- Durata umana leggibile: "2h 28min" / "54 min" (MAI "02:28"!) -->
@@ -89,114 +43,76 @@
     </variable>
 
     <variable name="HeroMetaEditorialVar">
-        <value condition="Control.HasFocus(501) + Integer.IsGreater(Container(501).ListItem.Duration(h),0)">$INFO[Container(501).ListItem.Year]$INFO[Container(501).ListItem.Genre,  ·  ]$INFO[Container(501).ListItem.Duration(h),  ·  ,h ]$INFO[Container(501).ListItem.Duration(m),,min]</value>
-        <value condition="Control.HasFocus(501) + Integer.IsGreater(Container(501).ListItem.Duration(mins),0)">$INFO[Container(501).ListItem.Year]$INFO[Container(501).ListItem.Genre,  ·  ]$INFO[Container(501).ListItem.Duration(mins),  ·  , min]</value>
-        <value condition="Control.HasFocus(501)">$INFO[Container(501).ListItem.Year]$INFO[Container(501).ListItem.Genre,  ·  ]</value>
-        <value condition="Integer.IsGreater(Container(502).ListItem.Duration(h),0)">$INFO[Container(502).ListItem.Year]$INFO[Container(502).ListItem.Genre,  ·  ]$INFO[Container(502).ListItem.Duration(h),  ·  ,h ]$INFO[Container(502).ListItem.Duration(m),,min]</value>
-        <value condition="Integer.IsGreater(Container(502).ListItem.Duration(mins),0)">$INFO[Container(502).ListItem.Year]$INFO[Container(502).ListItem.Genre,  ·  ]$INFO[Container(502).ListItem.Duration(mins),  ·  , min]</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.Year)">$INFO[Container(502).ListItem.Year]$INFO[Container(502).ListItem.Genre,  ·  ]</value>
-        <value condition="Integer.IsGreater(Container(512).ListItem.Duration(h),0)">$INFO[Container(512).ListItem.Year]$INFO[Container(512).ListItem.Genre,  ·  ]$INFO[Container(512).ListItem.Duration(h),  ·  ,h ]$INFO[Container(512).ListItem.Duration(m),,min]</value>
-        <value>$INFO[Container(501).ListItem.Year]$INFO[Container(501).ListItem.Genre,  ·  ]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Year) + Integer.IsGreater(ListItem.Duration(h),0) + Integer.IsGreater(ListItem.Duration(m),0)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]  ·  $INFO[ListItem.Duration(h),,h ]$INFO[ListItem.Duration(m),,min]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Year) + Integer.IsGreater(ListItem.Duration(h),0)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]  ·  $INFO[ListItem.Duration(h),,h]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Year) + Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]  ·  $INFO[ListItem.Duration(mins),, min]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]$INFO[ListItem.Genre,  ·  ]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + Integer.IsGreater(ListItem.Duration(h),0) + Integer.IsGreater(ListItem.Duration(m),0)">$INFO[ListItem.Genre,,  ·  ]$INFO[ListItem.Duration(h),,h ]$INFO[ListItem.Duration(m),,min]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Genre,,  ·  ]$INFO[ListItem.Duration(mins),, min]</value>
+        <value condition="$EXP[MS_HomeRowFocused]">$INFO[ListItem.Genre]</value>
+        <value>$INFO[Window(Home).Property(ms_hero_meta)]</value>
     </variable>
 
     <variable name="HeroRatingVar">
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.Rating)">$INFO[Container(501).ListItem.Rating]</value>
-        <value condition="Control.HasFocus(502) + !String.IsEmpty(Container(502).ListItem.Rating)">$INFO[Container(502).ListItem.Rating]</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.Rating)">$INFO[Container(502).ListItem.Rating]</value>
-        <value condition="!String.IsEmpty(Container(512).ListItem.Rating)">$INFO[Container(512).ListItem.Rating]</value>
-        <value condition="!String.IsEmpty(Container(501).ListItem.Rating)">$INFO[Container(501).ListItem.Rating]</value>
-        <value/>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,0.0) + !String.IsEqual(ListItem.Rating,0)">$INFO[ListItem.Rating]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value>$INFO[Window(Home).Property(ms_hero_rating)]</value>
     </variable>
 
-    <!-- Badge tecnici normalizzati Hero (MS-10.4: accoppiati 1-a-1 al container attivo -> ZERO badge vuoti!) -->
+    <!-- Badge tecnici normalizzati Hero (strictly 1:1 with active item -> ZERO leakage!) -->
     <variable name="HeroResOnlyVar">
-        <value condition="Control.HasFocus(501) + [String.IsEqual(Container(501).ListItem.VideoResolution,4K) | String.IsEqual(Container(501).ListItem.VideoResolution,2160)]">4K UHD</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.VideoResolution,1080)">1080p</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.VideoResolution,720)">720p</value>
-        <value condition="Control.HasFocus(501) + [String.IsEqual(Container(501).ListItem.VideoResolution,576) | String.IsEqual(Container(501).ListItem.VideoResolution,480) | String.IsEqual(Container(501).ListItem.VideoResolution,540)]">SD</value>
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.VideoResolution)">$INFO[Container(501).ListItem.VideoResolution,,p]</value>
-        <value condition="Control.HasFocus(501)"/>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoResolution,4K) | String.IsEqual(Container(502).ListItem.VideoResolution,2160)">4K UHD</value>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoResolution,1080)">1080p</value>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoResolution,720)">720p</value>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoResolution,576) | String.IsEqual(Container(502).ListItem.VideoResolution,480) | String.IsEqual(Container(502).ListItem.VideoResolution,540)">SD</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.VideoResolution)">$INFO[Container(502).ListItem.VideoResolution,,p]</value>
-        <value/>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.IsEqual(ListItem.VideoResolution,4K) | String.IsEqual(ListItem.VideoResolution,2160)]">4K UHD</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.VideoResolution,1080)">1080p</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.VideoResolution,720)">720p</value>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.IsEqual(ListItem.VideoResolution,576) | String.IsEqual(ListItem.VideoResolution,480) | String.IsEqual(ListItem.VideoResolution,540)]">SD</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution,,p]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value>$INFO[Window(Home).Property(ms_hero_res)]</value>
     </variable>
     <variable name="HeroHdrOnlyVar">
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.HdrType,dolbyvision)">Dolby Vision</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.HdrType,hdr10plus)">HDR10+</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.HdrType,hdr10)">HDR10</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.HdrType,hlg)">HLG</value>
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.HdrType)">$INFO[Container(501).ListItem.HdrType]</value>
-        <value condition="Control.HasFocus(501)"/>
-        <value condition="String.IsEqual(Container(502).ListItem.HdrType,dolbyvision)">Dolby Vision</value>
-        <value condition="String.IsEqual(Container(502).ListItem.HdrType,hdr10plus)">HDR10+</value>
-        <value condition="String.IsEqual(Container(502).ListItem.HdrType,hdr10)">HDR10</value>
-        <value condition="String.IsEqual(Container(502).ListItem.HdrType,hlg)">HLG</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.HdrType)">$INFO[Container(502).ListItem.HdrType]</value>
-        <value/>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.HdrType,dolbyvision)">Dolby Vision</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.HdrType,hdr10plus)">HDR10+</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.HdrType)">$INFO[ListItem.HdrType]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value>$INFO[Window(Home).Property(ms_hero_hdr)]</value>
     </variable>
     <variable name="HeroVCodecVar">
-        <value condition="Control.HasFocus(501) + [String.IsEqual(Container(501).ListItem.VideoCodec,hevc) | String.IsEqual(Container(501).ListItem.VideoCodec,h265)]">HEVC</value>
-        <value condition="Control.HasFocus(501) + [String.IsEqual(Container(501).ListItem.VideoCodec,h264) | String.IsEqual(Container(501).ListItem.VideoCodec,avc1)]">H.264</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.VideoCodec,av1)">AV1</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.VideoCodec,vp9)">VP9</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.VideoCodec,mpeg4)">MPEG-4</value>
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.VideoCodec)">$INFO[Container(501).ListItem.VideoCodec]</value>
-        <value condition="Control.HasFocus(501)"/>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoCodec,hevc) | String.IsEqual(Container(502).ListItem.VideoCodec,h265)">HEVC</value>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoCodec,h264) | String.IsEqual(Container(502).ListItem.VideoCodec,avc1)">H.264</value>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoCodec,av1)">AV1</value>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoCodec,vp9)">VP9</value>
-        <value condition="String.IsEqual(Container(502).ListItem.VideoCodec,mpeg4)">MPEG-4</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.VideoCodec)">$INFO[Container(502).ListItem.VideoCodec]</value>
-        <value/>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.IsEqual(ListItem.VideoCodec,hevc) | String.IsEqual(ListItem.VideoCodec,h265)]">HEVC</value>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.IsEqual(ListItem.VideoCodec,h264) | String.IsEqual(ListItem.VideoCodec,avc1)]">H.264</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.VideoCodec,av1)">AV1</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.VideoCodec,vp9)">VP9</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.VideoCodec,mpeg4)">MPEG-4</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.VideoCodec)">$INFO[ListItem.VideoCodec]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value>$INFO[Window(Home).Property(ms_hero_vcodec)]</value>
     </variable>
-    <!-- MS-13.5d §5: Normalized Audio Badges (strict Atmos/DTS:X detection ONLY when explicitly reported by Kodi, NEVER inferred from plain eac3/truehd!) -->
     <variable name="HeroACodecVar">
-        <value condition="Control.HasFocus(501) + String.Contains(Container(501).ListItem.AudioCodec,atmos)">Dolby Atmos</value>
-        <value condition="Control.HasFocus(501) + [String.Contains(Container(501).ListItem.AudioCodec,dts_x) | String.Contains(Container(501).ListItem.AudioCodec,dtsx) | String.Contains(Container(501).ListItem.AudioCodec,dts:x) | String.Contains(Container(501).ListItem.AudioCodec,dtshd_ma_x)]">DTS:X</value>
-        <value condition="Control.HasFocus(501) + [String.Contains(Container(501).ListItem.AudioCodec,dtshd_ma) | String.IsEqual(Container(501).ListItem.AudioCodec,dtsma)]">DTS-HD MA</value>
-        <value condition="Control.HasFocus(501) + String.Contains(Container(501).ListItem.AudioCodec,dtshd)">DTS-HD</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioCodec,truehd)">TrueHD</value>
-        <value condition="Control.HasFocus(501) + [String.Contains(Container(501).ListItem.AudioCodec,eac3) | String.Contains(Container(501).ListItem.AudioCodec,ec-3) | String.IsEqual(Container(501).ListItem.AudioCodec,ddplus)]">DD+</value>
-        <value condition="Control.HasFocus(501) + [String.IsEqual(Container(501).ListItem.AudioCodec,ac3) | String.IsEqual(Container(501).ListItem.AudioCodec,dolbydigital)]">DD</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioCodec,dts)">DTS</value>
-        <value condition="Control.HasFocus(501) + String.Contains(Container(501).ListItem.AudioCodec,aac)">AAC</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioCodec,flac)">FLAC</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioCodec,opus)">Opus</value>
-        <value condition="Control.HasFocus(501) + String.Contains(Container(501).ListItem.AudioCodec,pcm)">PCM</value>
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.AudioCodec)">$INFO[Container(501).ListItem.AudioCodec]</value>
-        <value condition="Control.HasFocus(501)"/>
-        <value condition="String.Contains(Container(502).ListItem.AudioCodec,atmos)">Dolby Atmos</value>
-        <value condition="String.Contains(Container(502).ListItem.AudioCodec,dts_x) | String.Contains(Container(502).ListItem.AudioCodec,dtsx) | String.Contains(Container(502).ListItem.AudioCodec,dts:x) | String.Contains(Container(502).ListItem.AudioCodec,dtshd_ma_x)">DTS:X</value>
-        <value condition="String.Contains(Container(502).ListItem.AudioCodec,dtshd_ma) | String.IsEqual(Container(502).ListItem.AudioCodec,dtsma)">DTS-HD MA</value>
-        <value condition="String.Contains(Container(502).ListItem.AudioCodec,dtshd)">DTS-HD</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioCodec,truehd)">TrueHD</value>
-        <value condition="String.Contains(Container(502).ListItem.AudioCodec,eac3) | String.Contains(Container(502).ListItem.AudioCodec,ec-3) | String.IsEqual(Container(502).ListItem.AudioCodec,ddplus)">DD+</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioCodec,ac3) | String.IsEqual(Container(502).ListItem.AudioCodec,dolbydigital)">DD</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioCodec,dts)">DTS</value>
-        <value condition="String.Contains(Container(502).ListItem.AudioCodec,aac)">AAC</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioCodec,flac)">FLAC</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioCodec,opus)">Opus</value>
-        <value condition="String.Contains(Container(502).ListItem.AudioCodec,pcm)">PCM</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.AudioCodec)">$INFO[Container(502).ListItem.AudioCodec]</value>
-        <value/>
+        <value condition="$EXP[MS_HomeRowFocused] + String.Contains(ListItem.AudioCodec,atmos)">Dolby Atmos</value>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.Contains(ListItem.AudioCodec,dts_x) | String.Contains(ListItem.AudioCodec,dtsx) | String.Contains(ListItem.AudioCodec,dts:x) | String.Contains(ListItem.AudioCodec,dtshd_ma_x)]">DTS:X</value>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.Contains(ListItem.AudioCodec,dtshd_ma) | String.IsEqual(ListItem.AudioCodec,dtsma)]">DTS-HD MA</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.Contains(ListItem.AudioCodec,dtshd)">DTS-HD</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioCodec,truehd)">TrueHD</value>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.Contains(ListItem.AudioCodec,eac3) | String.Contains(ListItem.AudioCodec,ec-3) | String.IsEqual(ListItem.AudioCodec,ddplus)]">DD+</value>
+        <value condition="$EXP[MS_HomeRowFocused] + [String.IsEqual(ListItem.AudioCodec,ac3) | String.IsEqual(ListItem.AudioCodec,dolbydigital)]">DD</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioCodec,dts)">DTS</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.Contains(ListItem.AudioCodec,aac)">AAC</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioCodec,flac)">FLAC</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioCodec,opus)">Opus</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.Contains(ListItem.AudioCodec,pcm)">PCM</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.AudioCodec)">$INFO[ListItem.AudioCodec]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value>$INFO[Window(Home).Property(ms_hero_acodec)]</value>
     </variable>
     <variable name="HeroAChVar">
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioChannels,8)">7.1</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioChannels,6)">5.1</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioChannels,2)">2.0</value>
-        <value condition="Control.HasFocus(501) + String.IsEqual(Container(501).ListItem.AudioChannels,1)">1.0</value>
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.AudioChannels)">$INFO[Container(501).ListItem.AudioChannels]</value>
-        <value condition="Control.HasFocus(501)"/>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioChannels,8)">7.1</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioChannels,6)">5.1</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioChannels,2)">2.0</value>
-        <value condition="String.IsEqual(Container(502).ListItem.AudioChannels,1)">1.0</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.AudioChannels)">$INFO[Container(502).ListItem.AudioChannels]</value>
-        <value/>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioChannels,8)">7.1</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioChannels,6)">5.1</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioChannels,2)">2.0</value>
+        <value condition="$EXP[MS_HomeRowFocused] + String.IsEqual(ListItem.AudioChannels,1)">1.0</value>
+        <value condition="$EXP[MS_HomeRowFocused] + !String.IsEmpty(ListItem.AudioChannels)">$INFO[ListItem.AudioChannels]</value>
+        <value condition="$EXP[MS_HomeRowFocused]"/>
+        <value>$INFO[Window(Home).Property(ms_hero_ach)]</value>
     </variable>
 
     <!-- ====================================================================== -->
@@ -340,14 +256,84 @@
     <variable name="HomeSlotPath7"><value condition="!String.IsEmpty(Skin.String(ms_h7_path))">$INFO[Skin.String(ms_h7_path)]</value><value>special://skin/playlists/suggested_movies.xsp</value></variable>
     <variable name="HomeSlotPath8"><value condition="!String.IsEmpty(Skin.String(ms_h8_path))">$INFO[Skin.String(ms_h8_path)]</value><value>favourites://</value></variable>
 
-    <variable name="HomeSlotLayoutLabel1"><value condition="String.IsEqual(Skin.String(ms_h1_layout),poster)">Poster 2:3</value><value>Landscape 16:9</value></variable>
-    <variable name="HomeSlotLayoutLabel2"><value condition="String.IsEqual(Skin.String(ms_h2_layout),landscape)">Landscape 16:9</value><value>Poster 2:3</value></variable>
-    <variable name="HomeSlotLayoutLabel3"><value condition="String.IsEqual(Skin.String(ms_h3_layout),poster)">Poster 2:3</value><value>Landscape 16:9</value></variable>
-    <variable name="HomeSlotLayoutLabel4"><value condition="String.IsEqual(Skin.String(ms_h4_layout),landscape)">Landscape 16:9</value><value>Poster 2:3</value></variable>
-    <variable name="HomeSlotLayoutLabel5"><value condition="String.IsEqual(Skin.String(ms_h5_layout),landscape)">Landscape 16:9</value><value>Poster 2:3</value></variable>
-    <variable name="HomeSlotLayoutLabel6"><value condition="String.IsEqual(Skin.String(ms_h6_layout),landscape)">Landscape 16:9</value><value>Poster 2:3</value></variable>
-    <variable name="HomeSlotLayoutLabel7"><value condition="String.IsEqual(Skin.String(ms_h7_layout),landscape)">Landscape 16:9</value><value>Poster 2:3</value></variable>
-    <variable name="HomeSlotLayoutLabel8"><value condition="String.IsEqual(Skin.String(ms_h8_layout),poster)">Poster 2:3</value><value>Landscape 16:9</value></variable>
+    <!-- MS-13.5M.3: Layout-gated & enabled-gated paths (CDirectoryProvider skips empty URL -> 0 jobs for disabled widgets, disabled add-ons, or inactive layouts!) -->
+    <variable name="HomeSlotPath1_L"><value condition="!Skin.HasSetting(ms_h1_hide) + !Skin.HasSetting(ms_hide_continue) + !String.IsEqual(Window(Home).Property(ms_h1_addon_off),1) + !String.IsEqual(Skin.String(ms_h1_layout),poster) + !String.IsEqual(Skin.String(ms_h1_layout),square)">$VAR[HomeSlotPath1]</value><value/></variable>
+    <variable name="HomeSlotPath1_P"><value condition="!Skin.HasSetting(ms_h1_hide) + !Skin.HasSetting(ms_hide_continue) + !String.IsEqual(Window(Home).Property(ms_h1_addon_off),1) + String.IsEqual(Skin.String(ms_h1_layout),poster)">$VAR[HomeSlotPath1]</value><value/></variable>
+    <variable name="HomeSlotPath1_S"><value condition="!Skin.HasSetting(ms_h1_hide) + !Skin.HasSetting(ms_hide_continue) + !String.IsEqual(Window(Home).Property(ms_h1_addon_off),1) + String.IsEqual(Skin.String(ms_h1_layout),square)">$VAR[HomeSlotPath1]</value><value/></variable>
+
+    <variable name="HomeSlotPath2_P"><value condition="!Skin.HasSetting(ms_h2_hide) + !Skin.HasSetting(ms_hide_recent_movies) + !String.IsEqual(Window(Home).Property(ms_h2_addon_off),1) + !String.IsEqual(Skin.String(ms_h2_layout),landscape) + !String.IsEqual(Skin.String(ms_h2_layout),square)">$VAR[HomeSlotPath2]</value><value/></variable>
+    <variable name="HomeSlotPath2_L"><value condition="!Skin.HasSetting(ms_h2_hide) + !Skin.HasSetting(ms_hide_recent_movies) + !String.IsEqual(Window(Home).Property(ms_h2_addon_off),1) + String.IsEqual(Skin.String(ms_h2_layout),landscape)">$VAR[HomeSlotPath2]</value><value/></variable>
+    <variable name="HomeSlotPath2_S"><value condition="!Skin.HasSetting(ms_h2_hide) + !Skin.HasSetting(ms_hide_recent_movies) + !String.IsEqual(Window(Home).Property(ms_h2_addon_off),1) + String.IsEqual(Skin.String(ms_h2_layout),square)">$VAR[HomeSlotPath2]</value><value/></variable>
+
+    <variable name="HomeSlotPath3_L"><value condition="!Skin.HasSetting(ms_h3_hide) + !Skin.HasSetting(ms_hide_next_ep) + !String.IsEqual(Window(Home).Property(ms_h3_addon_off),1) + !String.IsEqual(Skin.String(ms_h3_layout),poster) + !String.IsEqual(Skin.String(ms_h3_layout),square)">$VAR[HomeSlotPath3]</value><value/></variable>
+    <variable name="HomeSlotPath3_P"><value condition="!Skin.HasSetting(ms_h3_hide) + !Skin.HasSetting(ms_hide_next_ep) + !String.IsEqual(Window(Home).Property(ms_h3_addon_off),1) + String.IsEqual(Skin.String(ms_h3_layout),poster)">$VAR[HomeSlotPath3]</value><value/></variable>
+    <variable name="HomeSlotPath3_S"><value condition="!Skin.HasSetting(ms_h3_hide) + !Skin.HasSetting(ms_hide_next_ep) + !String.IsEqual(Window(Home).Property(ms_h3_addon_off),1) + String.IsEqual(Skin.String(ms_h3_layout),square)">$VAR[HomeSlotPath3]</value><value/></variable>
+
+    <variable name="HomeSlotPath4_P"><value condition="!Skin.HasSetting(ms_h4_hide) + !Skin.HasSetting(ms_hide_recent_tv) + !String.IsEqual(Window(Home).Property(ms_h4_addon_off),1) + !String.IsEqual(Skin.String(ms_h4_layout),landscape) + !String.IsEqual(Skin.String(ms_h4_layout),square)">$VAR[HomeSlotPath4]</value><value/></variable>
+    <variable name="HomeSlotPath4_L"><value condition="!Skin.HasSetting(ms_h4_hide) + !Skin.HasSetting(ms_hide_recent_tv) + !String.IsEqual(Window(Home).Property(ms_h4_addon_off),1) + String.IsEqual(Skin.String(ms_h4_layout),landscape)">$VAR[HomeSlotPath4]</value><value/></variable>
+    <variable name="HomeSlotPath4_S"><value condition="!Skin.HasSetting(ms_h4_hide) + !Skin.HasSetting(ms_hide_recent_tv) + !String.IsEqual(Window(Home).Property(ms_h4_addon_off),1) + String.IsEqual(Skin.String(ms_h4_layout),square)">$VAR[HomeSlotPath4]</value><value/></variable>
+
+    <variable name="HomeSlotPath5_P"><value condition="!Skin.HasSetting(ms_h5_hide) + !String.IsEqual(Window(Home).Property(ms_h5_addon_off),1) + !String.IsEqual(Skin.String(ms_h5_layout),landscape) + !String.IsEqual(Skin.String(ms_h5_layout),square)">$VAR[HomeSlotPath5]</value><value/></variable>
+    <variable name="HomeSlotPath5_L"><value condition="!Skin.HasSetting(ms_h5_hide) + !String.IsEqual(Window(Home).Property(ms_h5_addon_off),1) + String.IsEqual(Skin.String(ms_h5_layout),landscape)">$VAR[HomeSlotPath5]</value><value/></variable>
+    <variable name="HomeSlotPath5_S"><value condition="!Skin.HasSetting(ms_h5_hide) + !String.IsEqual(Window(Home).Property(ms_h5_addon_off),1) + String.IsEqual(Skin.String(ms_h5_layout),square)">$VAR[HomeSlotPath5]</value><value/></variable>
+
+    <variable name="HomeSlotPath6_P"><value condition="!Skin.HasSetting(ms_h6_hide) + !String.IsEqual(Window(Home).Property(ms_h6_addon_off),1) + !String.IsEqual(Skin.String(ms_h6_layout),landscape) + !String.IsEqual(Skin.String(ms_h6_layout),square)">$VAR[HomeSlotPath6]</value><value/></variable>
+    <variable name="HomeSlotPath6_L"><value condition="!Skin.HasSetting(ms_h6_hide) + !String.IsEqual(Window(Home).Property(ms_h6_addon_off),1) + String.IsEqual(Skin.String(ms_h6_layout),landscape)">$VAR[HomeSlotPath6]</value><value/></variable>
+    <variable name="HomeSlotPath6_S"><value condition="!Skin.HasSetting(ms_h6_hide) + !String.IsEqual(Window(Home).Property(ms_h6_addon_off),1) + String.IsEqual(Skin.String(ms_h6_layout),square)">$VAR[HomeSlotPath6]</value><value/></variable>
+
+    <variable name="HomeSlotPath7_P"><value condition="!Skin.HasSetting(ms_h7_hide) + !Skin.HasSetting(ms_hide_suggested) + !String.IsEqual(Window(Home).Property(ms_h7_addon_off),1) + !String.IsEqual(Skin.String(ms_h7_layout),landscape) + !String.IsEqual(Skin.String(ms_h7_layout),square)">$VAR[HomeSlotPath7]</value><value/></variable>
+    <variable name="HomeSlotPath7_L"><value condition="!Skin.HasSetting(ms_h7_hide) + !Skin.HasSetting(ms_hide_suggested) + !String.IsEqual(Window(Home).Property(ms_h7_addon_off),1) + String.IsEqual(Skin.String(ms_h7_layout),landscape)">$VAR[HomeSlotPath7]</value><value/></variable>
+    <variable name="HomeSlotPath7_S"><value condition="!Skin.HasSetting(ms_h7_hide) + !Skin.HasSetting(ms_hide_suggested) + !String.IsEqual(Window(Home).Property(ms_h7_addon_off),1) + String.IsEqual(Skin.String(ms_h7_layout),square)">$VAR[HomeSlotPath7]</value><value/></variable>
+
+    <variable name="HomeSlotPath8_L"><value condition="!Skin.HasSetting(ms_h8_hide) + !String.IsEqual(Window(Home).Property(ms_h8_addon_off),1) + !String.IsEqual(Skin.String(ms_h8_layout),poster) + !String.IsEqual(Skin.String(ms_h8_layout),square)">$VAR[HomeSlotPath8]</value><value/></variable>
+    <variable name="HomeSlotPath8_P"><value condition="!Skin.HasSetting(ms_h8_hide) + !String.IsEqual(Window(Home).Property(ms_h8_addon_off),1) + String.IsEqual(Skin.String(ms_h8_layout),poster)">$VAR[HomeSlotPath8]</value><value/></variable>
+    <variable name="HomeSlotPath8_S"><value condition="!Skin.HasSetting(ms_h8_hide) + !String.IsEqual(Window(Home).Property(ms_h8_addon_off),1) + String.IsEqual(Skin.String(ms_h8_layout),square)">$VAR[HomeSlotPath8]</value><value/></variable>
+
+    <!-- Dynamic target, limit, sortby and sortorder per slot (preserves original add-on order by default!) -->
+    <variable name="HomeSlotTarget1"><value condition="!String.IsEmpty(Skin.String(ms_h1_target))">$INFO[Skin.String(ms_h1_target)]</value><value>videos</value></variable>
+    <variable name="HomeSlotTarget2"><value condition="!String.IsEmpty(Skin.String(ms_h2_target))">$INFO[Skin.String(ms_h2_target)]</value><value>videos</value></variable>
+    <variable name="HomeSlotTarget3"><value condition="!String.IsEmpty(Skin.String(ms_h3_target))">$INFO[Skin.String(ms_h3_target)]</value><value>videos</value></variable>
+    <variable name="HomeSlotTarget4"><value condition="!String.IsEmpty(Skin.String(ms_h4_target))">$INFO[Skin.String(ms_h4_target)]</value><value>videos</value></variable>
+    <variable name="HomeSlotTarget5"><value condition="!String.IsEmpty(Skin.String(ms_h5_target))">$INFO[Skin.String(ms_h5_target)]</value><value>videos</value></variable>
+    <variable name="HomeSlotTarget6"><value condition="!String.IsEmpty(Skin.String(ms_h6_target))">$INFO[Skin.String(ms_h6_target)]</value><value>videos</value></variable>
+    <variable name="HomeSlotTarget7"><value condition="!String.IsEmpty(Skin.String(ms_h7_target))">$INFO[Skin.String(ms_h7_target)]</value><value>videos</value></variable>
+    <variable name="HomeSlotTarget8"><value condition="!String.IsEmpty(Skin.String(ms_h8_target))">$INFO[Skin.String(ms_h8_target)]</value><value>videos</value></variable>
+
+    <variable name="HomeSlotLimit1"><value condition="!String.IsEmpty(Skin.String(ms_h1_limit))">$INFO[Skin.String(ms_h1_limit)]</value><value>15</value></variable>
+    <variable name="HomeSlotLimit2"><value condition="!String.IsEmpty(Skin.String(ms_h2_limit))">$INFO[Skin.String(ms_h2_limit)]</value><value>15</value></variable>
+    <variable name="HomeSlotLimit3"><value condition="!String.IsEmpty(Skin.String(ms_h3_limit))">$INFO[Skin.String(ms_h3_limit)]</value><value>15</value></variable>
+    <variable name="HomeSlotLimit4"><value condition="!String.IsEmpty(Skin.String(ms_h4_limit))">$INFO[Skin.String(ms_h4_limit)]</value><value>15</value></variable>
+    <variable name="HomeSlotLimit5"><value condition="!String.IsEmpty(Skin.String(ms_h5_limit))">$INFO[Skin.String(ms_h5_limit)]</value><value>15</value></variable>
+    <variable name="HomeSlotLimit6"><value condition="!String.IsEmpty(Skin.String(ms_h6_limit))">$INFO[Skin.String(ms_h6_limit)]</value><value>15</value></variable>
+    <variable name="HomeSlotLimit7"><value condition="!String.IsEmpty(Skin.String(ms_h7_limit))">$INFO[Skin.String(ms_h7_limit)]</value><value>15</value></variable>
+    <variable name="HomeSlotLimit8"><value condition="!String.IsEmpty(Skin.String(ms_h8_limit))">$INFO[Skin.String(ms_h8_limit)]</value><value>15</value></variable>
+
+    <variable name="HomeSlotSortBy1"><value condition="!String.IsEmpty(Skin.String(ms_h1_sortby))">$INFO[Skin.String(ms_h1_sortby)]</value><value/></variable>
+    <variable name="HomeSlotSortBy2"><value condition="!String.IsEmpty(Skin.String(ms_h2_sortby))">$INFO[Skin.String(ms_h2_sortby)]</value><value/></variable>
+    <variable name="HomeSlotSortBy3"><value condition="!String.IsEmpty(Skin.String(ms_h3_sortby))">$INFO[Skin.String(ms_h3_sortby)]</value><value/></variable>
+    <variable name="HomeSlotSortBy4"><value condition="!String.IsEmpty(Skin.String(ms_h4_sortby))">$INFO[Skin.String(ms_h4_sortby)]</value><value/></variable>
+    <variable name="HomeSlotSortBy5"><value condition="!String.IsEmpty(Skin.String(ms_h5_sortby))">$INFO[Skin.String(ms_h5_sortby)]</value><value/></variable>
+    <variable name="HomeSlotSortBy6"><value condition="!String.IsEmpty(Skin.String(ms_h6_sortby))">$INFO[Skin.String(ms_h6_sortby)]</value><value/></variable>
+    <variable name="HomeSlotSortBy7"><value condition="!String.IsEmpty(Skin.String(ms_h7_sortby))">$INFO[Skin.String(ms_h7_sortby)]</value><value/></variable>
+    <variable name="HomeSlotSortBy8"><value condition="!String.IsEmpty(Skin.String(ms_h8_sortby))">$INFO[Skin.String(ms_h8_sortby)]</value><value/></variable>
+
+    <variable name="HomeSlotSortOrder1"><value condition="!String.IsEmpty(Skin.String(ms_h1_sortorder))">$INFO[Skin.String(ms_h1_sortorder)]</value><value>ascending</value></variable>
+    <variable name="HomeSlotSortOrder2"><value condition="!String.IsEmpty(Skin.String(ms_h2_sortorder))">$INFO[Skin.String(ms_h2_sortorder)]</value><value>ascending</value></variable>
+    <variable name="HomeSlotSortOrder3"><value condition="!String.IsEmpty(Skin.String(ms_h3_sortorder))">$INFO[Skin.String(ms_h3_sortorder)]</value><value>ascending</value></variable>
+    <variable name="HomeSlotSortOrder4"><value condition="!String.IsEmpty(Skin.String(ms_h4_sortorder))">$INFO[Skin.String(ms_h4_sortorder)]</value><value>ascending</value></variable>
+    <variable name="HomeSlotSortOrder5"><value condition="!String.IsEmpty(Skin.String(ms_h5_sortorder))">$INFO[Skin.String(ms_h5_sortorder)]</value><value>ascending</value></variable>
+    <variable name="HomeSlotSortOrder6"><value condition="!String.IsEmpty(Skin.String(ms_h6_sortorder))">$INFO[Skin.String(ms_h6_sortorder)]</value><value>ascending</value></variable>
+    <variable name="HomeSlotSortOrder7"><value condition="!String.IsEmpty(Skin.String(ms_h7_sortorder))">$INFO[Skin.String(ms_h7_sortorder)]</value><value>ascending</value></variable>
+    <variable name="HomeSlotSortOrder8"><value condition="!String.IsEmpty(Skin.String(ms_h8_sortorder))">$INFO[Skin.String(ms_h8_sortorder)]</value><value>ascending</value></variable>
+
+    <variable name="HomeSlotLayoutLabel1"><value condition="String.IsEqual(Skin.String(ms_h1_layout),poster)">$LOCALIZE[31591]</value><value condition="String.IsEqual(Skin.String(ms_h1_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31592]</value></variable>
+    <variable name="HomeSlotLayoutLabel2"><value condition="String.IsEqual(Skin.String(ms_h2_layout),landscape)">$LOCALIZE[31592]</value><value condition="String.IsEqual(Skin.String(ms_h2_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31591]</value></variable>
+    <variable name="HomeSlotLayoutLabel3"><value condition="String.IsEqual(Skin.String(ms_h3_layout),poster)">$LOCALIZE[31591]</value><value condition="String.IsEqual(Skin.String(ms_h3_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31592]</value></variable>
+    <variable name="HomeSlotLayoutLabel4"><value condition="String.IsEqual(Skin.String(ms_h4_layout),landscape)">$LOCALIZE[31592]</value><value condition="String.IsEqual(Skin.String(ms_h4_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31591]</value></variable>
+    <variable name="HomeSlotLayoutLabel5"><value condition="String.IsEqual(Skin.String(ms_h5_layout),landscape)">$LOCALIZE[31592]</value><value condition="String.IsEqual(Skin.String(ms_h5_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31591]</value></variable>
+    <variable name="HomeSlotLayoutLabel6"><value condition="String.IsEqual(Skin.String(ms_h6_layout),landscape)">$LOCALIZE[31592]</value><value condition="String.IsEqual(Skin.String(ms_h6_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31591]</value></variable>
+    <variable name="HomeSlotLayoutLabel7"><value condition="String.IsEqual(Skin.String(ms_h7_layout),landscape)">$LOCALIZE[31592]</value><value condition="String.IsEqual(Skin.String(ms_h7_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31591]</value></variable>
+    <variable name="HomeSlotLayoutLabel8"><value condition="String.IsEqual(Skin.String(ms_h8_layout),poster)">$LOCALIZE[31591]</value><value condition="String.IsEqual(Skin.String(ms_h8_layout),square)">$LOCALIZE[31593]</value><value>$LOCALIZE[31592]</value></variable>
 
     <variable name="HomeCardTitleVar">
         <value condition="!String.IsEmpty(ListItem.TVShowTitle) + String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle] · $INFO[ListItem.Season]×$INFO[ListItem.Episode]</value>
@@ -430,11 +416,18 @@
     </variable>
 
     <!-- Catene artwork avanzate con fallback sicuri -->
+    <variable name="ItemDisplayTitleVar">
+        <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
+
     <variable name="CardPosterVar">
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(icon))">$INFO[ListItem.Art(icon)]</value>
+        <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
         <value>colors/surface.png</value>
     </variable>
 
@@ -443,6 +436,17 @@
         <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(icon))">$INFO[ListItem.Art(icon)]</value>
+        <value>colors/surface.png</value>
+    </variable>
+
+    <variable name="CardSquareVar">
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(icon))">$INFO[ListItem.Art(icon)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
         <value>colors/surface.png</value>
     </variable>
 
@@ -564,27 +568,32 @@
         <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsGreater(Container(5501).NumItems,0) + Integer.IsEqual(Container(5501).NumItems,1)">$INFO[Container.NumItems] $LOCALIZE[31429] · $LOCALIZE[31430]</value>
         <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsGreater(Container(5501).NumItems,1)">$INFO[Container.NumItems] $LOCALIZE[31429] · $INFO[Container(5501).NumItems] $LOCALIZE[31531]</value>
         <value condition="String.Contains(Container.FolderPath,continue_watching) + Integer.IsEqual(Container.NumItems,1)">$LOCALIZE[31431]</value>
-        <value condition="String.Contains(Container.FolderPath,continue_watching)">$INFO[Container.NumItems,, contenuti in corso]</value>
+        <value condition="String.Contains(Container.FolderPath,continue_watching)">$INFO[Container.NumItems] $LOCALIZE[31565]</value>
         <value condition="Container.Content(movies) + Integer.IsEqual(Container.NumItems,1) + Integer.IsGreater(Container.TotalUnWatched,0)">$LOCALIZE[31432] · $INFO[Container.TotalUnWatched] $LOCALIZE[31433]</value>
         <value condition="Container.Content(movies) + Integer.IsGreater(Container.TotalUnWatched,0)">$INFO[Container.NumItems] $LOCALIZE[31429] · $INFO[Container.TotalUnWatched] $LOCALIZE[31433]</value>
         <value condition="Container.Content(movies)">$INFO[Container.NumItems] $LOCALIZE[31429] · $LOCALIZE[31434]</value>
         <value condition="Container.Content(tvshows) + Integer.IsEqual(Container.NumItems,1) + !String.IsEmpty(Window(Home).Property(Episodes.Count))">$LOCALIZE[31435] · $INFO[Window(Home).Property(Episodes.Count)] $LOCALIZE[31302]</value>
         <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(Home).Property(Episodes.Count))">$INFO[Container.NumItems] $LOCALIZE[31532] · $INFO[Window(Home).Property(Episodes.Count)] $LOCALIZE[31302]</value>
-        <value condition="Container.Content(tvshows)">$INFO[Container.NumItems,, serie]</value>
+        <value condition="Container.Content(tvshows)">$INFO[Container.NumItems] $LOCALIZE[31532]</value>
         <value condition="Container.Content(seasons) + !String.IsEmpty(Container(54).ListItem.Property(TotalEpisodes))">$INFO[Container(54).ListItem.Property(WatchedEpisodes)] $LOCALIZE[31414] $INFO[Container(54).ListItem.Property(TotalEpisodes)] $LOCALIZE[31415]</value>
         <value condition="Container.Content(seasons)">$LOCALIZE[31436]</value>
         <value condition="Container.Content(episodes) + String.Contains(Container.FolderPath,/-1/)">$LOCALIZE[31437] · $INFO[Container.TotalWatched] $LOCALIZE[31414] $INFO[Container.NumItems] $LOCALIZE[31416]</value>
         <value condition="Container.Content(episodes)">$INFO[Container.FolderName] · $INFO[Container.TotalWatched] $LOCALIZE[31414] $INFO[Container.NumItems] $LOCALIZE[31415]</value>
-        <value>$INFO[Container.NumItems,, contenuti]</value>
+        <value condition="Integer.IsEqual(Container.NumItems,1)">$LOCALIZE[31567]</value>
+        <value>$INFO[Container.NumItems] $LOCALIZE[31566]</value>
     </variable>
 
     <variable name="ListRowMidColVar">
+        <value condition="Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsGreater(ListItem.Property(inprogress),0)">$INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303] · $INFO[ListItem.Property(inprogress)] $LOCALIZE[31420]</value>
+        <value condition="Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0)">$INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303]</value>
         <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(TotalSeasons),1)">$LOCALIZE[31412] · $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31302]</value>
         <value condition="Container.Content(tvshows) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons)] $LOCALIZE[31413] · $INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31302]</value>
         <value>$INFO[ListItem.Genre]</value>
     </variable>
 
     <variable name="ListRowRightColVar">
+        <value condition="Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsEqual(ListItem.Property(unwatched),0)">$LOCALIZE[31301]</value>
+        <value condition="Container.Content(sets) + Integer.IsGreater(ListItem.Property(unwatched),0)">$INFO[ListItem.Property(unwatched)] $LOCALIZE[31433]</value>
         <value condition="Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),1)">$LOCALIZE[31438]</value>
         <value condition="Container.Content(tvshows) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),1)">$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31433]</value>
         <value condition="Container.Content(tvshows)">$LOCALIZE[31301]</value>
@@ -599,11 +608,12 @@
     </variable>
 
     <variable name="GridContextFooterVar">
-        <value condition="Container.Content(sets) + !String.IsEmpty(ListItem.Property(TotalEpisodes))">$INFO[ListItem.Title] · $INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31303]</value>
+        <value condition="Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsGreater(ListItem.Property(inprogress),0)">$INFO[ListItem.Title] · $INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303] · $INFO[ListItem.Property(inprogress)] $LOCALIZE[31420]</value>
+        <value condition="Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0)">$INFO[ListItem.Title] · $INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303]</value>
         <value condition="Container.Content(sets)">$INFO[ListItem.Title]$INFO[ListItem.Year, · ]</value>
         <value condition="Container.Content(tvshows)">$INFO[ListItem.Title] · $VAR[TVShowMetaSummaryVar]</value>
         <value condition="ListItem.IsResumable + Integer.IsGreater(ListItem.PercentPlayed,0)">$INFO[ListItem.Title]$INFO[ListItem.Year, · ]$INFO[ListItem.Genre, · ] · $VAR[ItemDurationHumanVar] · $LOCALIZE[31420] ($INFO[ListItem.PercentPlayed,,%])</value>
-        <value>$INFO[ListItem.Title]$INFO[ListItem.Year, · ]$INFO[ListItem.Genre, · ]$INFO[ListItem.Duration(mins), · , min]</value>
+        <value>$VAR[ItemDisplayTitleVar]$INFO[ListItem.Year, · ]$INFO[ListItem.Genre, · ]$INFO[ListItem.Duration(mins), · , min]</value>
     </variable>
 
     <!-- MS-10.3 P0.1 + P1.4: Real VideoOSD Source, Seek Target & Active Stream Variables (ZERO invented data!) -->
@@ -789,16 +799,69 @@
         <value>icons/phosphor/weather_cloud.png</value>
     </variable>
     <variable name="WatchRingPctVar">
-        <!-- Real circular progress arc (10%..90%) from ListItem.Property(WatchedEpisodePercent) for TV/Seasons/Sets or ListItem.PercentPlayed for Movies/Episodes -->
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),85)">ui/ring_pct_90.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),75)">ui/ring_pct_80.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),65)">ui/ring_pct_70.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),55)">ui/ring_pct_60.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),45)">ui/ring_pct_50.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),35)">ui/ring_pct_40.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),25)">ui/ring_pct_30.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),15)">ui/ring_pct_20.png</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection]">ui/ring_pct_10.png</value>
+        <!-- MS-13.5M.2: Real circular progress arc (10%..90%) from native ListItem.Property(watched/total) for Collections, WatchedEpisodePercent for TV/Seasons, and PercentPlayed for Movies/Episodes -->
+        <!-- Movie Collections (native GroupUtils::Group properties: total / watched / unwatched) -->
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),2)">ui/ring_pct_50.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),3) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_70.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),3)">ui/ring_pct_30.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),4) + Integer.IsEqual(ListItem.Property(watched),3)">ui/ring_pct_80.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),4) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_50.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),4)">ui/ring_pct_30.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),5) + Integer.IsEqual(ListItem.Property(watched),4)">ui/ring_pct_80.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),5) + Integer.IsEqual(ListItem.Property(watched),3)">ui/ring_pct_60.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),5) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_40.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),5)">ui/ring_pct_20.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),6) + Integer.IsEqual(ListItem.Property(watched),5)">ui/ring_pct_80.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),6) + Integer.IsEqual(ListItem.Property(watched),4)">ui/ring_pct_70.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),6) + Integer.IsEqual(ListItem.Property(watched),3)">ui/ring_pct_50.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),6) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_30.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),6)">ui/ring_pct_20.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),7) + Integer.IsEqual(ListItem.Property(watched),6)">ui/ring_pct_90.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),7) + Integer.IsEqual(ListItem.Property(watched),5)">ui/ring_pct_70.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),7) + Integer.IsEqual(ListItem.Property(watched),4)">ui/ring_pct_60.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),7) + Integer.IsEqual(ListItem.Property(watched),3)">ui/ring_pct_40.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),7) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_30.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),7)">ui/ring_pct_10.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),8) + Integer.IsEqual(ListItem.Property(watched),7)">ui/ring_pct_90.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),8) + Integer.IsEqual(ListItem.Property(watched),6)">ui/ring_pct_80.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),8) + Integer.IsEqual(ListItem.Property(watched),5)">ui/ring_pct_60.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),8) + Integer.IsEqual(ListItem.Property(watched),4)">ui/ring_pct_50.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),8) + Integer.IsEqual(ListItem.Property(watched),3)">ui/ring_pct_40.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),8) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_30.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),8)">ui/ring_pct_10.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9) + Integer.IsEqual(ListItem.Property(watched),8)">ui/ring_pct_90.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9) + Integer.IsEqual(ListItem.Property(watched),7)">ui/ring_pct_80.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9) + Integer.IsEqual(ListItem.Property(watched),6)">ui/ring_pct_70.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9) + Integer.IsEqual(ListItem.Property(watched),5)">ui/ring_pct_60.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9) + Integer.IsEqual(ListItem.Property(watched),4)">ui/ring_pct_40.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9) + Integer.IsEqual(ListItem.Property(watched),3)">ui/ring_pct_30.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_20.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),9)">ui/ring_pct_10.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),9)">ui/ring_pct_90.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),8)">ui/ring_pct_80.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),7)">ui/ring_pct_70.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),6)">ui/ring_pct_60.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),5)">ui/ring_pct_50.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),4)">ui/ring_pct_40.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),3)">ui/ring_pct_30.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10) + Integer.IsEqual(ListItem.Property(watched),2)">ui/ring_pct_20.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(total),10)">ui/ring_pct_10.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(unwatched),1)">ui/ring_pct_90.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsLess(ListItem.Property(unwatched),3)">ui/ring_pct_80.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsEqual(ListItem.Property(watched),1)">ui/ring_pct_10.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsLess(ListItem.Property(watched),3)">ui/ring_pct_20.png</value>
+        <value condition="ListItem.IsCollection + Integer.IsGreater(ListItem.Property(watched),5)">ui/ring_pct_60.png</value>
+        <value condition="ListItem.IsCollection">ui/ring_pct_40.png</value>
+        <!-- TV Shows & Seasons -->
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),85)">ui/ring_pct_90.png</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),75)">ui/ring_pct_80.png</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),65)">ui/ring_pct_70.png</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),55)">ui/ring_pct_60.png</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),45)">ui/ring_pct_50.png</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),35)">ui/ring_pct_40.png</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),25)">ui/ring_pct_30.png</value>
+        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),15)">ui/ring_pct_20.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)">ui/ring_pct_10.png</value>
         <value condition="Integer.IsGreater(ListItem.PercentPlayed,85)">ui/ring_pct_90.png</value>
         <value condition="Integer.IsGreater(ListItem.PercentPlayed,75)">ui/ring_pct_80.png</value>
         <value condition="Integer.IsGreater(ListItem.PercentPlayed,65)">ui/ring_pct_70.png</value>
@@ -836,18 +899,66 @@
     </variable>
 
     <variable name="HeroPlayLabelVar">
-        <value condition="Control.HasFocus(501) + Container(501).ListItem.IsResumable">$LOCALIZE[13404]</value>
-        <value condition="Container(502).ListItem.IsResumable">$LOCALIZE[13404]</value>
-        <value condition="Container(501).ListItem.IsResumable">$LOCALIZE[13404]</value>
+        <value condition="$EXP[MS_HomeRowFocused] + ListItem.IsResumable">$LOCALIZE[13404]</value>
+        <value condition="$EXP[MS_HomeRowFocused]">$LOCALIZE[208]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(ms_hero_play_label))">$INFO[Window(Home).Property(ms_hero_play_label)]</value>
         <value>$LOCALIZE[208]</value>
     </variable>
 
     <variable name="HeroPlayPathVar">
-        <value condition="Control.HasFocus(501) + !String.IsEmpty(Container(501).ListItem.FileNameAndPath)">$INFO[Container(501).ListItem.FileNameAndPath]</value>
-        <value condition="Control.HasFocus(502) + !String.IsEmpty(Container(502).ListItem.FileNameAndPath)">$INFO[Container(502).ListItem.FileNameAndPath]</value>
-        <value condition="!String.IsEmpty(Container(502).ListItem.FileNameAndPath)">$INFO[Container(502).ListItem.FileNameAndPath]</value>
-        <value condition="!String.IsEmpty(Container(512).ListItem.FileNameAndPath)">$INFO[Container(512).ListItem.FileNameAndPath]</value>
-        <value>$INFO[Container(501).ListItem.FileNameAndPath]</value>
+        <value condition="$EXP[MS_HomeRowFocused]">$INFO[ListItem.FileNameAndPath]</value>
+        <value>$INFO[Window(Home).Property(ms_hero_play_path)]</value>
+    </variable>
+
+    <!-- MS-13.5M.2: Context Menu Item Resolution (supports Media windows, Home widgets via Window(Home) properties, Collections & clean fallback!) -->
+    <variable name="ContextMenuTitleVar">
+        <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+        <value condition="!String.IsEmpty(ListItem.Label)">$INFO[ListItem.Label]</value>
+        <value condition="Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(ms_cm_title))">$INFO[Window(Home).Property(ms_cm_title)]</value>
+        <value condition="!String.IsEmpty(Container.ListItem.Label)">$INFO[Container.ListItem.Label]</value>
+        <value>$LOCALIZE[31313]</value>
+    </variable>
+
+    <variable name="ContextMenuArtVar">
+        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(icon))">$INFO[ListItem.Art(icon)]</value>
+        <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
+        <value condition="Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(ms_cm_art))">$INFO[Window(Home).Property(ms_cm_art)]</value>
+        <value/>
+    </variable>
+
+    <variable name="ContextMenuMetaVar">
+        <value condition="!String.IsEmpty(ListItem.Year) + Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Year] · $INFO[ListItem.Duration(mins),, min]</value>
+        <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
+        <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins),, min]</value>
+        <value condition="Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(ms_cm_meta))">$INFO[Window(Home).Property(ms_cm_meta)]</value>
+        <value/>
+    </variable>
+
+    <variable name="ContextMenuWatchStatusVar">
+        <value condition="ListItem.IsCollection + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsEqual(ListItem.Property(unwatched),0)">$LOCALIZE[31301] ($INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303])</value>
+        <value condition="ListItem.IsCollection + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsGreater(ListItem.Property(inprogress),0)">$INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303] · $INFO[ListItem.Property(inprogress)] $LOCALIZE[31420]</value>
+        <value condition="ListItem.IsCollection + Integer.IsGreater(ListItem.Property(total),0)">$INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303]</value>
+        <value condition="!String.IsEmpty(ListItem.DBType)">$VAR[VideoInfoWatchStatusVar]</value>
+        <value condition="Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(ms_cm_watch))">$INFO[Window(Home).Property(ms_cm_watch)]</value>
+        <value/>
+    </variable>
+
+    <variable name="ContextMenuFallbackIconVar">
+        <value condition="ListItem.IsCollection">icons/phosphor/layers.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)">icons/phosphor/tv.png</value>
+        <value condition="Window.IsActive(addonbrowser)">icons/phosphor/puzzle.png</value>
+        <value condition="ListItem.IsFolder">icons/phosphor/folder.png</value>
+        <value>icons/phosphor/movies.png</value>
+    </variable>
+
+    <variable name="ContextMenuBgTextureVar">
+        <value condition="Skin.HasSetting(ms_fx_no_glass)">ui/btn_dark.png</value>
+        <value>ui/glass_modal.png</value>
     </variable>
 
     <variable name="HomeHeroIconHintVar">

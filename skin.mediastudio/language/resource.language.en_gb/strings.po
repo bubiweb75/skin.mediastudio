@@ -570,8 +570,8 @@ msgid "CUSTOM COLOUR"
 msgstr "CUSTOM COLOUR"
 
 msgctxt "#31240"
-msgid "Enter HEX…"
-msgstr "Enter HEX…"
+msgid "Visual Color Picker…"
+msgstr "Visual Color Picker…"
 
 msgctxt "#31241"
 msgid "AMBIENT GLOW INTENSITY"
@@ -942,8 +942,8 @@ msgid "MEDIA Studio Customization"
 msgstr "MEDIA Studio Customization"
 
 msgctxt "#31333"
-msgid "Theme Engine with 8 palettes and custom HEX colour, Ambient Glow 2.0, Cinematic effects, customizable Sidebar and Home, spoiler guard and Kodi 22 add-on integrations."
-msgstr "Theme Engine with 8 palettes and custom HEX colour, Ambient Glow 2.0, Cinematic effects, customizable Sidebar and Home, spoiler guard and Kodi 22 add-on integrations."
+msgid "Theme Engine with 8 palettes and visual colour picker, Ambient Glow 2.0, Cinematic effects, customizable Sidebar and Home, spoiler guard and Kodi 22 add-on integrations."
+msgstr "Theme Engine with 8 palettes and visual colour picker, Ambient Glow 2.0, Cinematic effects, customizable Sidebar and Home, spoiler guard and Kodi 22 add-on integrations."
 
 msgctxt "#31334"
 msgid "Manage installed add-ons, check for updates, install packages from the official Kodi 22 repository or from ZIP files."
@@ -1014,8 +1014,8 @@ msgid "NETWORK & VERSION"
 msgstr "NETWORK & VERSION"
 
 msgctxt "#31351"
-msgid "Open Theme Engine (8 palettes, HEX colour, Ambient Glow 2.0)"
-msgstr "Open Theme Engine (8 palettes, HEX colour, Ambient Glow 2.0)"
+msgid "Open Theme Engine (8 palettes, visual colour picker, Ambient Glow 2.0)"
+msgstr "Open Theme Engine (8 palettes, visual colour picker, Ambient Glow 2.0)"
 
 msgctxt "#31352"
 msgid "Customize the 8 Home rows (order, sources, layout)"
@@ -1082,8 +1082,8 @@ msgid "ClearLogo Mode"
 msgstr "ClearLogo Mode"
 
 msgctxt "#31368"
-msgid "Custom HEX Colour (#RRGGBB)…"
-msgstr "Custom HEX Colour (#RRGGBB)…"
+msgid "Visual Color Picker…"
+msgstr "Visual Color Picker…"
 
 msgctxt "#31369"
 msgid "Dynamic Artwork Bias Light"
@@ -1868,3 +1868,323 @@ msgstr "Stop"
 msgctxt "#31564"
 msgid "Watch Now"
 msgstr "Watch Now"
+
+msgctxt "#31565"
+msgid "items in progress"
+msgstr "items in progress"
+
+msgctxt "#31566"
+msgid "items"
+msgstr "items"
+
+msgctxt "#31567"
+msgid "1 item"
+msgstr "1 item"
+
+msgctxt "#31568"
+msgid "CAPS"
+msgstr "CAPS"
+
+msgctxt "#31570"
+msgid "Select Source"
+msgstr "Select Source"
+
+msgctxt "#31571"
+msgid "Change Source"
+msgstr "Change Source"
+
+msgctxt "#31572"
+msgid "CONTENT PREVIEW"
+msgstr "CONTENT PREVIEW"
+
+msgctxt "#31573"
+msgid "Select this source"
+msgstr "Select this source"
+
+msgctxt "#31574"
+msgid "Parent folder"
+msgstr "Parent folder"
+
+msgctxt "#31575"
+msgid "Configure Widget"
+msgstr "Configure Widget"
+
+msgctxt "#31576"
+msgid "Customize title, artwork format, item limit and sort order before saving to Home."
+msgstr "Customize title, artwork format, item limit and sort order before saving to Home."
+
+msgctxt "#31577"
+msgid "WIDGET TITLE"
+msgstr "WIDGET TITLE"
+
+msgctxt "#31578"
+msgid "SELECTED SOURCE"
+msgstr "SELECTED SOURCE"
+
+msgctxt "#31579"
+msgid "IMAGE FORMAT"
+msgstr "IMAGE FORMAT"
+
+msgctxt "#31580"
+msgid "MAXIMUM ITEMS"
+msgstr "MAXIMUM ITEMS"
+
+msgctxt "#31581"
+msgid "SORT ORDER"
+msgstr "SORT ORDER"
+
+msgctxt "#31582"
+msgid "Loading…"
+msgstr "Loading…"
+
+msgctxt "#31583"
+msgid "Playlists"
+msgstr "Playlists"
+
+msgctxt "#31584"
+msgid "Video Add-ons"
+msgstr "Video Add-ons"
+
+msgctxt "#31585"
+msgid "Compatible Sources"
+msgstr "Compatible Sources"
+
+msgctxt "#31586"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "#31587"
+msgid "Unable to read installed add-ons."
+msgstr "Unable to read installed add-ons."
+
+msgctxt "#31588"
+msgid "No enabled video add-ons found."
+msgstr "No enabled video add-ons found."
+
+msgctxt "#31589"
+msgid "Timeout: the source did not respond in time."
+msgstr "Timeout: the source did not respond in time."
+
+msgctxt "#31590"
+msgid "Source unavailable or returned an error."
+msgstr "Source unavailable or returned an error."
+
+msgctxt "#31591"
+msgid "Poster (2:3)"
+msgstr "Poster (2:3)"
+
+msgctxt "#31592"
+msgid "Landscape (16:9)"
+msgstr "Landscape (16:9)"
+
+msgctxt "#31593"
+msgid "Square (1:1)"
+msgstr "Square (1:1)"
+
+msgctxt "#31594"
+msgid "SOURCE PATH"
+msgstr "SOURCE PATH"
+
+msgctxt "#31595"
+msgid "Original (add-on)"
+msgstr "Original (add-on)"
+
+msgctxt "#31596"
+msgid "Title (A–Z)"
+msgstr "Title (A–Z)"
+
+msgctxt "#31597"
+msgid "Date added (newest)"
+msgstr "Date added (newest)"
+
+msgctxt "#31598"
+msgid "Year (newest)"
+msgstr "Year (newest)"
+
+msgctxt "#31599"
+msgid "Rating (highest)"
+msgstr "Rating (highest)"
+
+msgctxt "#31600"
+msgid "Random"
+msgstr "Random"
+
+msgctxt "#31601"
+msgid "Recent, in progress, top rated, unwatched, genres"
+msgstr "Recent, in progress, top rated, unwatched, genres"
+
+msgctxt "#31602"
+msgid "Recent, in progress, top rated, genres"
+msgstr "Recent, in progress, top rated, genres"
+
+msgctxt "#31603"
+msgid "Next up, recently added, in progress"
+msgstr "Next up, recently added, in progress"
+
+msgctxt "#31604"
+msgid "Smart playlists and built-in playlists"
+msgstr "Smart playlists and built-in playlists"
+
+msgctxt "#31605"
+msgid "Browse installed and enabled video add-ons"
+msgstr "Browse installed and enabled video add-ons"
+
+msgctxt "#31606"
+msgid "Video sources, library nodes and custom paths"
+msgstr "Video sources, library nodes and custom paths"
+
+msgctxt "#31607"
+msgid "All Movies"
+msgstr "All Movies"
+
+msgctxt "#31608"
+msgid "In-Progress TV Shows"
+msgstr "In-Progress TV Shows"
+
+msgctxt "#31609"
+msgid "All TV Shows"
+msgstr "All TV Shows"
+
+msgctxt "#31610"
+msgid "TV Show Genres"
+msgstr "TV Show Genres"
+
+msgctxt "#31611"
+msgid "Video Library Nodes"
+msgstr "Video Library Nodes"
+
+msgctxt "#31612"
+msgid "Enter or edit a direct plugin:// or special:// path"
+msgstr "Enter or edit a direct plugin:// or special:// path"
+
+msgctxt "#31613"
+msgid "Folder — press OK to browse"
+msgstr "Folder — press OK to browse"
+
+msgctxt "#31614"
+msgid "Playable item (preview only)"
+msgstr "Playable item (preview only)"
+
+msgctxt "#31615"
+msgid "Press OK to explore this category."
+msgstr "Press OK to explore this category."
+
+msgctxt "#31616"
+msgid "This directory is empty."
+msgstr "This directory is empty."
+
+msgctxt "#31617"
+msgid "Playable item — press «Select this source» to use the current folder."
+msgstr "Playable item — press «Select this source» to use the current folder."
+
+msgctxt "#31618"
+msgid "Configure"
+msgstr "Configure"
+
+msgctxt "#31620"
+msgid "Visual Color Picker"
+msgstr "Visual Color Picker"
+
+msgctxt "#31621"
+msgid "Adjust hue, saturation and lightness or choose a preset palette. Changes apply only on confirmation."
+msgstr "Adjust hue, saturation and lightness or choose a preset palette. Changes apply only on confirmation."
+
+msgctxt "#31622"
+msgid "HUE"
+msgstr "HUE"
+
+msgctxt "#31623"
+msgid "SATURATION"
+msgstr "SATURATION"
+
+msgctxt "#31624"
+msgid "LIGHTNESS"
+msgstr "LIGHTNESS"
+
+msgctxt "#31625"
+msgid "LIVE PREVIEW"
+msgstr "LIVE PREVIEW"
+
+msgctxt "#31626"
+msgid "Focus Ring"
+msgstr "Focus Ring"
+
+msgctxt "#31627"
+msgid "Button"
+msgstr "Button"
+
+msgctxt "#31628"
+msgid "Progress"
+msgstr "Progress"
+
+msgctxt "#31629"
+msgid "Text contrast"
+msgstr "Text contrast"
+
+msgctxt "#31630"
+msgid "Auto-optimized for OLED"
+msgstr "Auto-optimized for OLED"
+
+msgctxt "#31631"
+msgid "Custom"
+msgstr "Custom"
+
+msgctxt "#31632"
+msgid "Apply"
+msgstr "Apply"
+
+msgctxt "#31633"
+msgid "Reset"
+msgstr "Reset"
+
+msgctxt "#31634"
+msgid "Sample Card"
+msgstr "Sample Card"
+
+msgctxt "#31635"
+msgid "Primary Action"
+msgstr "Primary Action"
+
+msgctxt "#31636"
+msgid "Focused Control"
+msgstr "Focused Control"
+
+msgctxt "#31637"
+msgid "1 category"
+msgstr "1 category"
+
+msgctxt "#31638"
+msgid "categories"
+msgstr "categories"
+
+msgctxt "#31639"
+msgid "1 folder"
+msgstr "1 folder"
+
+msgctxt "#31640"
+msgid "folders"
+msgstr "folders"
+
+msgctxt "#31641"
+msgid "available"
+msgstr "available"
+
+msgctxt "#31642"
+msgid "Max"
+msgstr "Max"
+
+msgctxt "#31643"
+msgid "Press Apply to save"
+msgstr "Press Apply to save"
+
+msgctxt "#31644"
+msgid "Contrast"
+msgstr "Contrast"
+
+msgctxt "#31645"
+msgid "Theme Engine"
+msgstr "Theme Engine"
+
+msgctxt "#31646"
+msgid "Glow"
+msgstr "Glow"

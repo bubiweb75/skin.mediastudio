@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1120">
+    <!-- MS-13.5M.3: Widget Configuration Dialog (Screen B — Title, Source, Artwork Format, Limit, Sort, Live Preview, Save/Cancel) -->
+    <defaultcontrol always="true">12010</defaultcontrol>
+    <controls>
+        <!-- Pure Black OLED Dimmer -->
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="e6000000">colors/white.png</texture>
+        </control>
+
+        <!-- Main OLED Glass Modal (1560x880 centered) -->
+        <control type="group">
+            <left>180</left><top>100</top><width>1560</width><height>880</height>
+            <include>MS_MotionDialogModal</include>
+            <control type="image"><width>1560</width><height>880</height><texture border="16">ui/glass_modal.png</texture><visible>!Skin.HasSetting(ms_fx_no_glass)</visible></control>
+            <control type="image"><width>1560</width><height>880</height><texture border="16" colordiffuse="ff0b0d14">ui/fill_r10.png</texture><visible>Skin.HasSetting(ms_fx_no_glass)</visible></control>
+
+            <!-- Header -->
+            <control type="image">
+                <left>44</left><top>34</top><width>32</width><height>32</height><aspectratio>keep</aspectratio>
+                <texture colordiffuse="ms_focus">icons/phosphor/sliders.png</texture>
+            </control>
+            <control type="label">
+                <left>88</left><top>28</top><width>800</width><height>44</height>
+                <font>ms_headline_lg</font><textcolor>ms_text_primary</textcolor>
+                <label>$LOCALIZE[31575]</label>
+            </control>
+            <control type="label">
+                <left>960</left><top>34</top><width>556</width><height>32</height>
+                <align>right</align><font>ms_label_lg</font><textcolor>ms_focus</textcolor>
+                <label>$INFO[Window.Property(ms_wc_slot_label)]</label>
+            </control>
+            <control type="label">
+                <left>44</left><top>78</top><width>1472</width><height>26</height>
+                <font>ms_body_md</font><textcolor>ms_text_secondary</textcolor>
+                <label>$LOCALIZE[31576]</label>
+            </control>
+            <control type="image"><left>44</left><top>116</top><width>1472</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- ==================== LEFT COLUMN: WIDGET OPTIONS (720px) ==================== -->
+            <control type="group">
+                <left>44</left><top>136</top><width>720</width><height>620</height>
+
+                <!-- 1. Titolo personalizzabile -->
+                <control type="group">
+                    <left>0</left><top>0</top><width>720</width><height>88</height>
+                    <control type="button" id="12010">
+                        <left>0</left><top>0</top><width>720</width><height>82</height>
+                        <label/>
+                        <texturefocus border="10">ui/cta_white.png</texturefocus>
+                        <texturenofocus border="10" colordiffuse="8810141e">ui/fill_r10.png</texturenofocus>
+                        <ondown>12011</ondown>
+                        <onright>12030</onright>
+                    </control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/info.png</texture><visible>Control.HasFocus(12010)</visible></control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/info.png</texture><visible>!Control.HasFocus(12010)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>cc090b10</textcolor><label>$LOCALIZE[31577]</label><visible>Control.HasFocus(12010)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31577]</label><visible>!Control.HasFocus(12010)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Window.Property(ms_wc_title)]</label><visible>Control.HasFocus(12010)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(ms_wc_title)]</label><visible>!Control.HasFocus(12010)</visible></control>
+                </control>
+
+                <!-- 2. Sorgente selezionata -->
+                <control type="group">
+                    <left>0</left><top>98</top><width>720</width><height>88</height>
+                    <control type="button" id="12011">
+                        <left>0</left><top>0</top><width>720</width><height>82</height>
+                        <label/>
+                        <texturefocus border="10">ui/cta_white.png</texturefocus>
+                        <texturenofocus border="10" colordiffuse="8810141e">ui/fill_r10.png</texturenofocus>
+                        <onup>12010</onup><ondown>12012</ondown><onright>12030</onright>
+                    </control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/folder.png</texture><visible>Control.HasFocus(12011)</visible></control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/folder.png</texture><visible>!Control.HasFocus(12011)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>cc090b10</textcolor><label>$LOCALIZE[31578]</label><visible>Control.HasFocus(12011)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31578]</label><visible>!Control.HasFocus(12011)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>610</width><height>30</height><font>ms_btn_md</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Window.Property(ms_wc_source_display)]</label><visible>Control.HasFocus(12011)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>610</width><height>30</height><font>ms_btn_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(ms_wc_source_display)]</label><visible>!Control.HasFocus(12011)</visible></control>
+                    <control type="image"><left>680</left><top>31</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/chevron_right.png</texture><visible>Control.HasFocus(12011)</visible></control>
+                    <control type="image"><left>680</left><top>31</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><texture colordiffuse="88ffffff">icons/phosphor/chevron_right.png</texture><visible>!Control.HasFocus(12011)</visible></control>
+                </control>
+
+                <!-- 3. Formato artwork (Locandine / Landscape / Quadrata) -->
+                <control type="group">
+                    <left>0</left><top>196</top><width>720</width><height>88</height>
+                    <control type="button" id="12012">
+                        <left>0</left><top>0</top><width>720</width><height>82</height>
+                        <label/>
+                        <texturefocus border="10">ui/cta_white.png</texturefocus>
+                        <texturenofocus border="10" colordiffuse="8810141e">ui/fill_r10.png</texturenofocus>
+                        <onup>12011</onup><ondown>12013</ondown><onright>12030</onright>
+                    </control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/grid.png</texture><visible>Control.HasFocus(12012)</visible></control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/grid.png</texture><visible>!Control.HasFocus(12012)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>cc090b10</textcolor><label>$LOCALIZE[31579]</label><visible>Control.HasFocus(12012)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31579]</label><visible>!Control.HasFocus(12012)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Window.Property(ms_wc_layout_label)]</label><visible>Control.HasFocus(12012)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(ms_wc_layout_label)]</label><visible>!Control.HasFocus(12012)</visible></control>
+                </control>
+
+                <!-- 4. Numero massimo elementi -->
+                <control type="group">
+                    <left>0</left><top>294</top><width>720</width><height>88</height>
+                    <control type="button" id="12013">
+                        <left>0</left><top>0</top><width>720</width><height>82</height>
+                        <label/>
+                        <texturefocus border="10">ui/cta_white.png</texturefocus>
+                        <texturenofocus border="10" colordiffuse="8810141e">ui/fill_r10.png</texturenofocus>
+                        <onup>12012</onup><ondown>12014</ondown><onright>12030</onright>
+                    </control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/list.png</texture><visible>Control.HasFocus(12013)</visible></control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/list.png</texture><visible>!Control.HasFocus(12013)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>cc090b10</textcolor><label>$LOCALIZE[31580]</label><visible>Control.HasFocus(12013)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31580]</label><visible>!Control.HasFocus(12013)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Window.Property(ms_wc_limit_label)]</label><visible>Control.HasFocus(12013)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(ms_wc_limit_label)]</label><visible>!Control.HasFocus(12013)</visible></control>
+                </control>
+
+                <!-- 5. Ordinamento -->
+                <control type="group">
+                    <left>0</left><top>392</top><width>720</width><height>88</height>
+                    <control type="button" id="12014">
+                        <left>0</left><top>0</top><width>720</width><height>82</height>
+                        <label/>
+                        <texturefocus border="10">ui/cta_white.png</texturefocus>
+                        <texturenofocus border="10" colordiffuse="8810141e">ui/fill_r10.png</texturenofocus>
+                        <onup>12013</onup><ondown>12030</ondown><onright>12030</onright>
+                    </control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_cta_fg">icons/phosphor/sort.png</texture><visible>Control.HasFocus(12014)</visible></control>
+                    <control type="image"><left>20</left><top>29</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/sort.png</texture><visible>!Control.HasFocus(12014)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>cc090b10</textcolor><label>$LOCALIZE[31581]</label><visible>Control.HasFocus(12014)</visible></control>
+                    <control type="label"><left>58</left><top>12</top><width>620</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$LOCALIZE[31581]</label><visible>!Control.HasFocus(12014)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_cta_fg</textcolor><label>$INFO[Window.Property(ms_wc_sort_label)]</label><visible>Control.HasFocus(12014)</visible></control>
+                    <control type="label"><left>58</left><top>40</top><width>620</width><height>30</height><font>ms_btn_lg</font><textcolor>ms_text_primary</textcolor><label>$INFO[Window.Property(ms_wc_sort_label)]</label><visible>!Control.HasFocus(12014)</visible></control>
+                </control>
+            </control>
+
+            <!-- Vertical Divider -->
+            <control type="image"><left>784</left><top>136</top><width>1</width><height>620</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- ==================== RIGHT COLUMN: LIVE FORMAT PREVIEW (712px) ==================== -->
+            <control type="group">
+                <left>804</left><top>136</top><width>712</width><height>620</height>
+                <control type="label">
+                    <left>0</left><top>0</top><width>440</width><height>26</height>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <label>$LOCALIZE[31572]</label>
+                </control>
+                <control type="label">
+                    <left>440</left><top>0</top><width>272</width><height>26</height>
+                    <align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <label>$INFO[Window.Property(ms_wc_preview_status)]</label>
+                </control>
+
+                <!-- Simulated Home Row Preview Frame -->
+                <control type="group">
+                    <left>0</left><top>36</top><width>712</width><height>558</height>
+                    <control type="image"><width>712</width><height>558</height><texture border="12" colordiffuse="7710141e">ui/fill_r10.png</texture></control>
+
+                    <!-- Widget Title preview -->
+                    <control type="label">
+                        <left>24</left><top>22</top><width>664</width><height>34</height>
+                        <font>ms_headline_md</font><textcolor>ms_text_primary</textcolor>
+                        <label>$INFO[Window.Property(ms_wc_title)]</label>
+                    </control>
+                    <control type="label">
+                        <left>24</left><top>58</top><width>664</width><height>24</height>
+                        <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                        <label>$INFO[Window.Property(ms_wc_meta_line)]</label>
+                    </control>
+
+                    <!-- Empty / Loading preview message -->
+                    <control type="label">
+                        <left>36</left><top>240</top><width>640</width><height>72</height>
+                        <align>center</align><aligny>center</aligny><wrapmultiline>true</wrapmultiline>
+                        <font>ms_body_md</font><textcolor>ms_text_muted</textcolor>
+                        <label>$INFO[Window.Property(ms_wc_preview_empty)]</label>
+                        <visible>!String.IsEmpty(Window.Property(ms_wc_preview_empty))</visible>
+                    </control>
+
+                    <!-- Format 1: Poster 2:3 Preview Panel (id=12020) -->
+                    <control type="panel" id="12020">
+                        <left>22</left><top>104</top><width>668</width><height>430</height>
+                        <orientation>vertical</orientation>
+                        <visible>String.IsEqual(Window.Property(ms_wc_layout),poster) + String.IsEmpty(Window.Property(ms_wc_preview_empty))</visible>
+                        <itemlayout width="167" height="260">
+                            <control type="image"><left>8</left><top>4</top><width>151</width><height>226</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
+                            <control type="image"><left>8</left><top>4</top><width>151</width><height>226</height><texture background="true" diffuse="ui/mask_2x3.png">$INFO[ListItem.Art(thumb)]</texture><aspectratio scalediffuse="false">scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control>
+                            <control type="image"><left>60</left><top>93</top><width>48</width><height>48</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_muted">$INFO[ListItem.Icon]</texture><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control>
+                            <control type="label"><left>8</left><top>232</top><width>151</width><height>24</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                        </itemlayout>
+                        <focusedlayout width="167" height="260">
+                            <control type="image"><left>8</left><top>4</top><width>151</width><height>226</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
+                        </focusedlayout>
+                    </control>
+
+                    <!-- Format 2: Landscape 16:9 Preview Panel (id=12021) -->
+                    <control type="panel" id="12021">
+                        <left>22</left><top>104</top><width>668</width><height>430</height>
+                        <orientation>vertical</orientation>
+                        <visible>String.IsEqual(Window.Property(ms_wc_layout),landscape) + String.IsEmpty(Window.Property(ms_wc_preview_empty))</visible>
+                        <itemlayout width="334" height="214">
+                            <control type="image"><left>8</left><top>4</top><width>318</width><height>179</height><texture diffuse="ui/mask_16x9.png">colors/surface.png</texture></control>
+                            <control type="image"><left>8</left><top>4</top><width>318</width><height>179</height><texture background="true" diffuse="ui/mask_16x9.png">$INFO[ListItem.Art(thumb)]</texture><aspectratio scalediffuse="false">scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control>
+                            <control type="image"><left>143</left><top>70</top><width>48</width><height>48</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_muted">$INFO[ListItem.Icon]</texture><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control>
+                            <control type="label"><left>8</left><top>186</top><width>318</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                        </itemlayout>
+                        <focusedlayout width="334" height="214">
+                            <control type="image"><left>8</left><top>4</top><width>318</width><height>179</height><texture diffuse="ui/mask_16x9.png">colors/surface.png</texture></control>
+                        </focusedlayout>
+                    </control>
+
+                    <!-- Format 3: Square 1:1 Preview Panel (id=12022) -->
+                    <control type="panel" id="12022">
+                        <left>22</left><top>104</top><width>668</width><height>430</height>
+                        <orientation>vertical</orientation>
+                        <visible>String.IsEqual(Window.Property(ms_wc_layout),square) + String.IsEmpty(Window.Property(ms_wc_preview_empty))</visible>
+                        <itemlayout width="222" height="214">
+                            <control type="image"><left>21</left><top>4</top><width>180</width><height>180</height><texture diffuse="ui/mask_square.png">colors/surface.png</texture></control>
+                            <control type="image"><left>21</left><top>4</top><width>180</width><height>180</height><texture background="true" diffuse="ui/mask_square.png">$INFO[ListItem.Art(thumb)]</texture><aspectratio scalediffuse="false">scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control>
+                            <control type="image"><left>87</left><top>70</top><width>48</width><height>48</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_muted">$INFO[ListItem.Icon]</texture><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control>
+                            <control type="label"><left>21</left><top>186</top><width>180</width><height>24</height><align>center</align><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Label]</label></control>
+                        </itemlayout>
+                        <focusedlayout width="222" height="214">
+                            <control type="image"><left>21</left><top>4</top><width>180</width><height>180</height><texture diffuse="ui/mask_square.png">colors/surface.png</texture></control>
+                        </focusedlayout>
+                    </control>
+                </control>
+            </control>
+
+            <!-- Footer Divider -->
+            <control type="image"><left>44</left><top>778</top><width>1472</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+
+            <!-- Footer Actions -->
+            <control type="grouplist" id="12029">
+                <left>44</left><top>800</top><width>1472</width><height>52</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <onup>12014</onup>
+                <control type="button" id="12030">
+                    <include>MS_BtnAdaptivePrimaryStyle</include>
+                    <label>$LOCALIZE[190]</label>
+                </control>
+                <control type="button" id="12031">
+                    <include>MS_BtnAdaptiveGlassStyle</include>
+                    <texturefocus border="8">ui/cta_white.png</texturefocus>
+                    <focusedcolor>ms_cta_fg</focusedcolor>
+                    <label>$LOCALIZE[31571]</label>
+                </control>
+                <control type="button" id="12032">
+                    <include>MS_BtnAdaptiveGlassStyle</include>
+                    <texturefocus border="8">ui/cta_white.png</texturefocus>
+                    <focusedcolor>ms_cta_fg</focusedcolor>
+                    <label>$LOCALIZE[222]</label>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -92,7 +92,7 @@
                 <control type="button" id="7001">
                     <visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible>
                     <include>MS_SettingsPrimaryActionStyle</include>
-                    <label>$LOCALIZE[31366]</label><label2>$VAR[ActiveThemeNameVar] · Glow $VAR[ActiveGlowIntensityVar]</label2>
+                    <label>$LOCALIZE[31366]</label><label2>$VAR[ActiveThemeNameVar] · $LOCALIZE[31646] $VAR[ActiveGlowIntensityVar]</label2>
                     <onclick>ActivateWindow(1116)</onclick>
                 </control>
                 <control type="button" id="7005">
@@ -111,7 +111,7 @@
                     <visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible>
                     <include>MS_SettingsActionBtnStyle</include>
                     <label>$LOCALIZE[31368]</label><label2>$VAR[ActiveThemeNameVar]</label2>
-                    <onclick>RunScript(special://skin/scripts/ms_actions.py,action=set_theme,theme=custom)</onclick>
+                    <onclick>RunScript(special://skin/scripts/ms_actions.py,action=color_picker)</onclick>
                 </control>
                 <control type="button" id="701"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible><include>MS_SettingsActionBtnStyle</include><label>$LOCALIZE[31208]</label><label2>$VAR[CanvasModeLabelVar]</label2><onclick>RunScript(special://skin/scripts/ms_actions.py,action=cycle_canvas_mode)</onclick></control>
                 <control type="radiobutton" id="702"><visible>String.IsEqual(Window(Home).Property(ms_set_cat),aspect) | String.IsEmpty(Window(Home).Property(ms_set_cat))</visible><include>MS_SettingsRadioStyle</include><label>$LOCALIZE[31369]</label><selected>Skin.HasSetting(ms_dynamic_artwork_accent)</selected><onclick>Skin.ToggleSetting(ms_dynamic_artwork_accent)</onclick></control>

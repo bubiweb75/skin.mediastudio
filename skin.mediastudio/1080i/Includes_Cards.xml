@@ -14,6 +14,16 @@
                     <aspectratio scalediffuse="false">scale</aspectratio>
                 </control>
                 <control type="image">
+                    <left>186</left><top>100</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/layers.png</texture>
+                    <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(icon))</visible>
+                </control>
+                <control type="image">
+                    <left>186</left><top>100</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/movies.png</texture>
+                    <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(icon))</visible>
+                </control>
+                <control type="image">
                     <left>12</left><top>165</top><width>396</width><height>70</height>
                     <texture diffuse="ui/mask_16x9.png">colors/scrim_hero_bottom.png</texture>
                     <aspectratio scalediffuse="false">stretch</aspectratio>
@@ -75,11 +85,11 @@
         </definition>
     </include>
 
-    <!-- Card Poster Verticale 2:3 — Griglia Libreria 7 colonne (7 x 244 = 1708px, poster 220x330 = 2:3 esatto, 2 righe = 836px! MS-13.5k: zero ghost card on empty/parent items!) -->
+    <!-- Card Poster Verticale 2:3 — Griglia Libreria 7 colonne (MS-13.5M.1: supports generic plugin:// folders & items via ListItem.Label + ItemDisplayTitleVar!) -->
     <include name="MS_CardPoster">
         <itemlayout width="244" height="418">
             <control type="group">
-                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label)</visible>
                 <control type="image"><left>12</left><top>12</top><width>220</width><height>330</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
                 <control type="image">
                     <left>12</left><top>12</top><width>220</width><height>330</height>
@@ -88,8 +98,13 @@
                 </control>
                 <control type="image">
                     <left>98</left><top>153</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/layers.png</texture>
+                    <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon))</visible>
+                </control>
+                <control type="image">
+                    <left>98</left><top>153</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
                     <texture colordiffuse="ms_text_muted">icons/phosphor_lg/movies.png</texture>
-                    <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+                    <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon))</visible>
                 </control>
                 <control type="group">
                     <visible>ListItem.IsCollection | Container.Content(sets)</visible>
@@ -100,19 +115,19 @@
                 <include content="MS_WatchIndicator"><param name="x" value="190"/><param name="y" value="20"/></include>
                 <control type="label">
                     <left>12</left><top>350</top><width>220</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-                    <label>$INFO[ListItem.Title]</label>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
+                    <label>$VAR[ItemDisplayTitleVar]</label>
                 </control>
                 <control type="label">
                     <left>12</left><top>380</top><width>220</width><height>24</height>
-                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
+                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[PosterSublineVar]</label>
                 </control>
             </control>
         </itemlayout>
         <focusedlayout width="244" height="418">
             <control type="group">
-                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label)</visible>
                 <control type="group">
                     <include>MS_MotionCardFocus</include>
                     <control type="image">
@@ -128,8 +143,13 @@
                     </control>
                     <control type="image">
                         <left>98</left><top>153</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_focus">icons/phosphor_lg/layers.png</texture>
+                        <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon))</visible>
+                    </control>
+                    <control type="image">
+                        <left>98</left><top>153</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
                         <texture colordiffuse="ms_focus">icons/phosphor_lg/movies.png</texture>
-                        <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+                        <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon))</visible>
                     </control>
                     <control type="group">
                         <visible>ListItem.IsCollection | Container.Content(sets)</visible>
@@ -151,12 +171,12 @@
                 </control>
                 <control type="label">
                     <left>12</left><top>350</top><width>220</width><height>30</height>
-                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor>
-                    <label>$INFO[ListItem.Title]</label>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
+                    <label>$VAR[ItemDisplayTitleVar]</label>
                 </control>
                 <control type="label">
                     <left>12</left><top>380</top><width>220</width><height>24</height>
-                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor><shadowcolor>ff000000</shadowcolor>
                     <label>$VAR[PosterSublineVar]</label>
                 </control>
             </control>
@@ -173,6 +193,16 @@
                     <left>11</left><top>12</top><width>218</width><height>327</height>
                     <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
                     <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>96</left><top>152</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/layers.png</texture>
+                    <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon))</visible>
+                </control>
+                <control type="image">
+                    <left>96</left><top>152</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/movies.png</texture>
+                    <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon))</visible>
                 </control>
                 <control type="group">
                     <visible>ListItem.IsCollection</visible>
@@ -228,11 +258,84 @@
         </definition>
     </include>
 
+    <!-- Card Quadrata 1:1 per Righe Home parametrizzabile (MS-13.5M.3: 6 x 280 = 1680px esatti, immagine 256x256 1:1 con micro-radius 4px!) -->
+    <include name="MS_CardSquareHome">
+        <param name="focus_id">521</param>
+        <definition>
+            <itemlayout width="280" height="318">
+                <control type="image"><left>12</left><top>12</top><width>256</width><height>256</height><texture diffuse="ui/mask_square.png">colors/surface.png</texture></control>
+                <control type="image">
+                    <left>12</left><top>12</top><width>256</width><height>256</height>
+                    <texture background="true" diffuse="ui/mask_square.png">$VAR[CardSquareVar]</texture>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                </control>
+                <control type="image">
+                    <left>116</left><top>116</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/layers.png</texture>
+                    <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon)) + String.IsEmpty(ListItem.Art(poster))</visible>
+                </control>
+                <control type="image">
+                    <left>116</left><top>116</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">icons/phosphor_lg/movies.png</texture>
+                    <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon)) + String.IsEmpty(ListItem.Art(poster))</visible>
+                </control>
+                <include content="MS_WatchIndicator"><param name="x" value="226"/><param name="y" value="20"/></include>
+                <control type="label">
+                    <left>12</left><top>276</top><width>256</width><height>30</height>
+                    <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor>
+                    <label>$VAR[HomeCardTitleVar]</label>
+                </control>
+            </itemlayout>
+            <focusedlayout width="280" height="318">
+                <control type="group">
+                    <include>MS_MotionCardFocus</include>
+                    <control type="image">
+                        <left>0</left><top>0</top><width>280</width><height>280</height>
+                        <texture border="36" colordiffuse="ms_glow_75">ui/glow_perimeter.png</texture>
+                        <visible>Control.HasFocus($PARAM[focus_id]) + !Skin.HasSetting(ms_fx_no_focus) + !Skin.HasSetting(ms_perf_light)</visible>
+                    </control>
+                    <control type="image"><left>12</left><top>12</top><width>256</width><height>256</height><texture diffuse="ui/mask_square.png">colors/surface.png</texture></control>
+                    <control type="image">
+                        <left>12</left><top>12</top><width>256</width><height>256</height>
+                        <texture background="true" diffuse="ui/mask_square.png">$VAR[CardSquareVar]</texture>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                    </control>
+                    <control type="image">
+                        <left>116</left><top>116</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_focus">icons/phosphor_lg/layers.png</texture>
+                        <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon)) + String.IsEmpty(ListItem.Art(poster))</visible>
+                    </control>
+                    <control type="image">
+                        <left>116</left><top>116</top><width>48</width><height>48</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_focus">icons/phosphor_lg/movies.png</texture>
+                        <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(icon)) + String.IsEmpty(ListItem.Art(poster))</visible>
+                    </control>
+                    <include content="MS_WatchIndicator"><param name="x" value="226"/><param name="y" value="20"/></include>
+                    <control type="image">
+                        <left>9</left><top>9</top><width>262</width><height>262</height>
+                        <texture border="20">ui/ring_square_sep.png</texture>
+                        <visible>Control.HasFocus($PARAM[focus_id])</visible>
+                    </control>
+                    <control type="image">
+                        <left>9</left><top>9</top><width>262</width><height>262</height>
+                        <texture border="20" colordiffuse="ms_focus">ui/ring_square.png</texture>
+                        <visible>Control.HasFocus($PARAM[focus_id])</visible>
+                    </control>
+                </control>
+                <control type="label">
+                    <left>12</left><top>276</top><width>256</width><height>30</height>
+                    <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
+                    <label>$VAR[HomeCardTitleVar]</label>
+                </control>
+            </focusedlayout>
+        </definition>
+    </include>
+
     <!-- Card Poster Ottimizzata per Vista Cinematica (51) — 7 x 240 = 1680px, poster 218x327 = 2:3 esatto, zero ghost card on empty/parent items! -->
     <include name="MS_CardPosterCinematic">
         <itemlayout width="240" height="422">
             <control type="group">
-                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label)</visible>
                 <control type="image"><left>11</left><top>14</top><width>218</width><height>327</height><texture diffuse="ui/mask_2x3.png">colors/surface.png</texture></control>
                 <control type="image">
                     <left>11</left><top>14</top><width>218</width><height>327</height>
@@ -249,7 +352,7 @@
                 <control type="label">
                     <left>11</left><top>351</top><width>218</width><height>30</height>
                     <font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><shadowcolor>ff000000</shadowcolor>
-                    <label>$INFO[ListItem.Title]</label>
+                    <label>$VAR[ItemDisplayTitleVar]</label>
                 </control>
                 <control type="label">
                     <left>11</left><top>381</top><width>218</width><height>24</height>
@@ -260,7 +363,7 @@
         </itemlayout>
         <focusedlayout width="240" height="422">
             <control type="group">
-                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label)</visible>
                 <control type="group">
                     <include>MS_MotionCardFocus</include>
                     <control type="image">
@@ -295,7 +398,7 @@
                 <control type="label">
                     <left>11</left><top>351</top><width>218</width><height>30</height>
                     <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
-                    <label>$INFO[ListItem.Title]</label>
+                    <label>$VAR[ItemDisplayTitleVar]</label>
                 </control>
                 <control type="label">
                     <left>11</left><top>381</top><width>218</width><height>24</height>

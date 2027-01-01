@@ -45,14 +45,14 @@
                 <pagecontrol>61</pagecontrol>
                 <onup>9901</onup><ondown>9001</ondown><onright>61</onright>
                 <itemlayout width="1060" height="60">
-                    <control type="label"><left>20</left><width>760</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><selectedcolor>ms_focus</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>790</left><width>246</width><height>54</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <control type="label"><left>20</left><width>760</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>790</left><width>246</width><height>54</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><selectedcolor>ms_text_secondary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label2]</label></control>
                     <control type="image"><left>16</left><top>58</top><width>1028</width><height>1</height><texture colordiffuse="16ffffff">colors/white.png</texture></control>
                 </itemlayout>
                 <focusedlayout width="1060" height="60">
-                    <control type="image"><width>1060</width><height>54</height><texture border="10">ui/row_focus.png</texture></control>
-                    <control type="label"><left>20</left><width>760</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_text_primary</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>790</left><width>246</width><height>54</height><align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <control type="image"><width>1060</width><height>54</height><texture border="12" colordiffuse="ms_focus">ui/btn_osd_focus.png</texture></control>
+                    <control type="label"><left>20</left><width>760</width><height>54</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_text_primary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>790</left><width>246</width><height>54</height><align>right</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label2]</label></control>
                 </focusedlayout>
             </control>
 
@@ -66,8 +66,8 @@
                 <itemlayout width="1060" height="82" condition="Window.IsActive(dialogselectaudio)">
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture><visible>ListItem.IsSelected</visible></control>
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_muted">icons/phosphor/audio.png</texture><visible>!ListItem.IsSelected</visible></control>
-                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_focus</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><label>$INFO[ListItem.Property(stream.codecdesc)]$INFO[ListItem.Property(stream.channels), · , ch]$INFO[ListItem.Property(stream.description), · ]</label></control>
+                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><selectedcolor>ms_text_secondary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Property(stream.codecdesc)]$INFO[ListItem.Property(stream.channels), · , ch]$INFO[ListItem.Property(stream.description), · ]</label></control>
                     <control type="button">
                         <visible>ListItem.IsSelected</visible>
                         <left>930</left><top>24</top><width>110</width><height>28</height><enable>false</enable>
@@ -78,11 +78,11 @@
                     <control type="image"><left>16</left><top>80</top><width>1028</width><height>1</height><texture colordiffuse="16ffffff">colors/white.png</texture></control>
                 </itemlayout>
                 <focusedlayout width="1060" height="82" condition="Window.IsActive(dialogselectaudio)">
-                    <control type="image"><width>1060</width><height>76</height><texture border="10">ui/row_focus.png</texture></control>
+                    <control type="image"><width>1060</width><height>76</height><texture border="12" colordiffuse="ms_focus">ui/btn_osd_focus.png</texture></control>
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture><visible>ListItem.IsSelected</visible></control>
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/audio.png</texture><visible>!ListItem.IsSelected</visible></control>
-                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Property(stream.codecdesc)]$INFO[ListItem.Property(stream.channels), · , ch]$INFO[ListItem.Property(stream.description), · ]</label></control>
+                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_text_primary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_focus</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Property(stream.codecdesc)]$INFO[ListItem.Property(stream.channels), · , ch]$INFO[ListItem.Property(stream.description), · ]</label></control>
                     <control type="button">
                         <visible>ListItem.IsSelected</visible>
                         <left>930</left><top>24</top><width>110</width><height>28</height><enable>false</enable>
@@ -96,8 +96,8 @@
                 <itemlayout width="1060" height="82" condition="Window.IsActive(dialogselectsubtitle)">
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture><visible>ListItem.IsSelected</visible></control>
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_text_muted">icons/phosphor/subtitles.png</texture><visible>!ListItem.IsSelected</visible></control>
-                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_focus</selectedcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><label>$INFO[ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.description), · ]</label></control>
+                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_text_muted</textcolor><selectedcolor>ms_text_secondary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.description), · ]</label></control>
                     <control type="button">
                         <visible>ListItem.IsSelected</visible>
                         <left>930</left><top>24</top><width>110</width><height>28</height><enable>false</enable>
@@ -108,11 +108,11 @@
                     <control type="image"><left>16</left><top>80</top><width>1028</width><height>1</height><texture colordiffuse="16ffffff">colors/white.png</texture></control>
                 </itemlayout>
                 <focusedlayout width="1060" height="82" condition="Window.IsActive(dialogselectsubtitle)">
-                    <control type="image"><width>1060</width><height>76</height><texture border="10">ui/row_focus.png</texture></control>
+                    <control type="image"><width>1060</width><height>76</height><texture border="12" colordiffuse="ms_focus">ui/btn_osd_focus.png</texture></control>
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture><visible>ListItem.IsSelected</visible></control>
                     <control type="image"><left>18</left><top>24</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor/subtitles.png</texture><visible>!ListItem.IsSelected</visible></control>
-                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.description), · ]</label></control>
+                    <control type="label"><left>62</left><top>10</top><width>820</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_text_primary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>62</left><top>44</top><width>820</width><height>24</height><font>ms_badge_bold</font><textcolor>ms_focus</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.description), · ]</label></control>
                     <control type="button">
                         <visible>ListItem.IsSelected</visible>
                         <left>930</left><top>24</top><width>110</width><height>28</height><enable>false</enable>
@@ -122,18 +122,20 @@
                     </control>
                 </focusedlayout>
 
-                <!-- Default Extended List Layout -->
+                <!-- Default Extended List Layout (MS-13.5M.2: explicit selectedcolor/disabledcolor + OSD-grade focus for AAA contrast on Add-on Versions & all palettes!) -->
                 <itemlayout width="1060" height="80" condition="!Window.IsActive(dialogselectaudio) + !Window.IsActive(dialogselectsubtitle)">
                     <control type="image"><left>14</left><top>10</top><width>54</width><height>54</height><texture background="true">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
-                    <control type="label"><left>84</left><top>10</top><width>956</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>84</left><top>44</top><width>956</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <control type="label"><left>84</left><top>10</top><width>916</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>84</left><top>44</top><width>916</width><height>24</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><selectedcolor>ms_text_secondary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <control type="image"><left>1016</left><top>26</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture><visible>ListItem.IsSelected</visible></control>
                     <control type="image"><left>16</left><top>78</top><width>1028</width><height>1</height><texture colordiffuse="16ffffff">colors/white.png</texture></control>
                 </itemlayout>
                 <focusedlayout width="1060" height="80" condition="!Window.IsActive(dialogselectaudio) + !Window.IsActive(dialogselectsubtitle)">
-                    <control type="image"><width>1060</width><height>74</height><texture border="10">ui/row_focus.png</texture></control>
+                    <control type="image"><width>1060</width><height>74</height><texture border="12" colordiffuse="ms_focus">ui/btn_osd_focus.png</texture></control>
                     <control type="image"><left>14</left><top>10</top><width>54</width><height>54</height><texture background="true">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control>
-                    <control type="label"><left>84</left><top>10</top><width>956</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$INFO[ListItem.Label]</label></control>
-                    <control type="label"><left>84</left><top>44</top><width>956</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <control type="label"><left>84</left><top>10</top><width>916</width><height>32</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><selectedcolor>ms_text_primary</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label]</label></control>
+                    <control type="label"><left>84</left><top>44</top><width>916</width><height>24</height><font>ms_label_sm</font><textcolor>ms_focus</textcolor><selectedcolor>ms_focus</selectedcolor><disabledcolor>ms_text_disabled</disabledcolor><label>$INFO[ListItem.Label2]</label></control>
+                    <control type="image"><left>1016</left><top>25</top><width>24</width><height>24</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_watched_green">icons/phosphor/check_circle.png</texture><visible>ListItem.IsSelected</visible></control>
                 </focusedlayout>
             </control>
 

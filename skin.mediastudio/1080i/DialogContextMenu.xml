@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-    <!-- MS-13.5c: Content-Fitted Floating OLED Glass Context Card (Zero dangling vertical line, auto-height id="999" matching id="996", unified OSD-grade focus!) -->
+    <!-- MS-13.5M.4: Context Menu Redesign — OLED Glass micro-radius card, item header with monochrome Phosphor icons, white focus + dark ink text, 100% native Kodi/add-on dynamic actions (id=999/996/1000) -->
     <defaultcontrol>996</defaultcontrol>
     <coordinates>
         <left>0</left>
@@ -8,10 +8,10 @@
         <origin x="1364" y="96">true</origin>
     </coordinates>
     <controls>
-        <!-- Dim backdrop scrim + click-outside close -->
+        <!-- Dim backdrop scrim + click-outside close (preserves background library scrollbar visibility) -->
         <control type="image">
             <left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
-            <texture colordiffuse="88000000">colors/white.png</texture>
+            <texture colordiffuse="78000000">colors/white.png</texture>
         </control>
         <control type="button">
             <left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
@@ -19,50 +19,82 @@
             <onclick>Action(close)</onclick>
         </control>
 
-        <!-- Content-Fitted Rounded OLED Glass Card (id="999" auto-resizes cleanly to grouplist id="996" + top header!) -->
+        <!-- Content-Fitted Micro-Radius OLED Glass Card (id="999" auto-resizes to grouplist id="996" in BOTH glass & opaque modes!) -->
         <control type="group">
             <left>0</left><top>0</top><width>520</width><height>900</height>
             <include>MS_MotionDialogDrawer</include>
 
             <control type="image" id="999">
                 <left>0</left><top>0</top><width>520</width><height>900</height>
-                <texture border="16">ui/glass_modal.png</texture>
+                <texture border="16">$VAR[ContextMenuBgTextureVar]</texture>
             </control>
 
-            <!-- Compact Selected-Item Header (Poster/Thumb + Title + Year/Duration + Watch Status) -->
+            <!-- Selected-Item Header: Poster/Artwork (4px micro-radius) + Title + Year/Duration + Watch Status + Monochrome Phosphor Icons -->
             <control type="group">
                 <left>24</left><top>22</top><width>472</width><height>110</height>
                 <control type="image">
                     <left>0</left><top>0</top><width>72</width><height>108</height>
-                    <texture diffuse="ui/mask_2x3.png">colors/surface.png</texture>
+                    <texture colordiffuse="ff141722" diffuse="ui/mask_2x3.png">colors/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>20</left><top>38</top><width>32</width><height>32</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="ms_text_muted">$VAR[ContextMenuFallbackIconVar]</texture>
+                    <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(season.poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(icon)) + String.IsEmpty(ListItem.Icon) + [!Window.IsActive(home) | String.IsEmpty(Window(Home).Property(ms_cm_art))]</visible>
                 </control>
                 <control type="image">
                     <left>0</left><top>0</top><width>72</width><height>108</height>
-                    <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
+                    <texture background="true" diffuse="ui/mask_2x3.png">$VAR[ContextMenuArtVar]</texture>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                 </control>
+
+                <!-- Item Title -->
                 <control type="label">
-                    <left>88</left><top>4</top><width>384</width><height>52</height>
+                    <left>88</left><top>2</top><width>384</width><height>54</height>
                     <font>ms_title_md</font><textcolor>ms_text_primary</textcolor><wrapmultiline>true</wrapmultiline>
-                    <label>$INFO[ListItem.Label]</label>
+                    <label>$VAR[ContextMenuTitleVar]</label>
                 </control>
-                <control type="label">
+
+                <!-- Year & Duration (when available) with monochrome Phosphor clock icon -->
+                <control type="group">
                     <left>88</left><top>58</top><width>384</width><height>24</height>
-                    <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
-                    <label>$INFO[ListItem.Year]$INFO[ListItem.Duration(mins), · , min]</label>
-                    <visible>!String.IsEmpty(ListItem.Year) | Integer.IsGreater(ListItem.Duration(mins),0)</visible>
+                    <visible>!String.IsEmpty(ListItem.Year) | Integer.IsGreater(ListItem.Duration(mins),0) | [Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(ms_cm_meta))]</visible>
+                    <control type="image">
+                        <left>0</left><top>4</top><width>16</width><height>16</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_text_muted">icons/phosphor/clock.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>22</left><top>0</top><width>362</width><height>24</height>
+                        <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+                        <label>$VAR[ContextMenuMetaVar]</label>
+                    </control>
                 </control>
-                <control type="label">
+
+                <!-- Watch Status (when available) with monochrome Phosphor eye icon -->
+                <control type="group">
                     <left>88</left><top>84</top><width>384</width><height>22</height>
-                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor>
-                    <label>$VAR[VideoInfoWatchStatusVar]</label>
-                    <visible>!String.IsEmpty(ListItem.DBType)</visible>
+                    <visible>!String.IsEmpty(ListItem.DBType) | ListItem.IsCollection | [Window.IsActive(home) + !String.IsEmpty(Window(Home).Property(ms_cm_watch))]</visible>
+                    <control type="image">
+                        <left>0</left><top>3</top><width>16</width><height>16</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="ms_text_muted">icons/phosphor/eye.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>22</left><top>0</top><width>362</width><height>22</height>
+                        <font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor>
+                        <label>$VAR[ContextMenuWatchStatusVar]</label>
+                    </control>
                 </control>
             </control>
 
-            <control type="image"><left>24</left><top>146</top><width>472</width><height>1</height><texture colordiffuse="ms_divider">colors/white.png</texture></control>
+            <!-- Discrete 1px OLED Hairline Separator -->
+            <control type="image">
+                <left>24</left><top>146</top><width>472</width><height>1</height>
+                <texture colordiffuse="ms_divider">colors/white.png</texture>
+            </control>
 
-            <!-- Native Kodi + Add-on Action List (id="996", content-fitted auto height up to 712px with smooth scroll!) -->
+            <!-- Native Kodi + Add-on Dynamic Action List (id="996", content-fitted auto height up to 712px) -->
             <control type="grouplist" id="996">
                 <left>20</left><top>160</top><width>480</width><height max="712">auto</height>
                 <orientation>vertical</orientation>
@@ -72,16 +104,16 @@
             </control>
         </control>
 
-        <!-- Template button id="1000" (MS-13.5c: Unified OSD-Grade theme focus border + high-contrast text!) -->
+        <!-- Template button id="1000" (MS-13.5M.4: Micro-radius 8px pure white focus + dark ink ms_cta_fg AAA 19.8:1 contrast!) -->
         <control type="button" id="1000">
             <width>480</width>
-            <height>48</height>
+            <height>46</height>
             <align>left</align>
-            <textoffsetx>18</textoffsetx>
+            <textoffsetx>20</textoffsetx>
             <font>ms_btn_md</font>
             <textcolor>ms_text_primary</textcolor>
-            <focusedcolor>ms_text_primary</focusedcolor>
-            <texturefocus border="12" colordiffuse="ms_focus">ui/btn_osd_focus.png</texturefocus>
+            <focusedcolor>ms_cta_fg</focusedcolor>
+            <texturefocus border="8">ui/cta_white.png</texturefocus>
             <texturenofocus/>
         </control>
     </controls>

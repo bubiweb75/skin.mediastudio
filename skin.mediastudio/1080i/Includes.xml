@@ -299,32 +299,32 @@
         </control>
     </include>
 
-    <!-- MS-10.3 P1.3: Unified Watch Status System 3.0 -->
+    <!-- MS-10.3 P1.3 + MS-13.5M.1 + MS-13.5M.2: Unified Watch Status System 3.0 (native total/watched/unwatched for Collections, hidden on generic plugin folders!) -->
     <include name="MS_WatchIndicator">
         <control type="group">
             <left>$PARAM[x]</left><top>$PARAM[y]</top><width>34</width><height>34</height>
-            <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+            <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label) + ![ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + !ListItem.IsCollection]</visible>
             <control type="image"><width>34</width><height>34</height><texture>ui/watch_glass.png</texture></control>
 
-            <!-- 1. IN CORSO: Anello progressivo nel colore del tema -->
+            <!-- 1. IN CORSO / PARZIALMENTE COMPLETATO: Anello progressivo nel colore del tema -->
             <control type="image">
                 <left>0</left><top>0</top><width>34</width><height>34</height>
                 <texture colordiffuse="ms_focus">$VAR[WatchRingPctVar]</texture>
-                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,95)]]] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)]</visible>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,95)]]] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)] | [ListItem.IsCollection + Integer.IsGreater(ListItem.Property(watched),0) + Integer.IsGreater(ListItem.Property(unwatched),0)]</visible>
             </control>
 
             <!-- 2. VISTO / COMPLETATO: Anello completo verde #22C55E con spunta interna (identico diametro/spessore!) -->
             <control type="image">
                 <left>0</left><top>0</top><width>34</width><height>34</height>
                 <texture colordiffuse="ms_watched_green">ui/ring_watched.png</texture>
-                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(ListItem.PlayCount,0)] + !ListItem.IsResumable] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)]</visible>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(ListItem.PlayCount,0)] + !ListItem.IsResumable] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)] | [ListItem.IsCollection + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsEqual(ListItem.Property(unwatched),0)]</visible>
             </control>
 
             <!-- 3. NON VISTO: Anello neutro discreto (identico diametro/spessore!) -->
             <control type="image">
                 <left>0</left><top>0</top><width>34</width><height>34</height>
                 <texture colordiffuse="99ffffff">ui/ring_pct_0.png</texture>
-                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + !String.IsEqual(ListItem.Overlay,OverlayWatched.png) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable + Integer.IsEqual(ListItem.PercentPlayed,0)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + Integer.IsEqual(ListItem.Property(WatchedEpisodes),0)]</visible>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + !String.IsEqual(ListItem.Overlay,OverlayWatched.png) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable + Integer.IsEqual(ListItem.PercentPlayed,0)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(WatchedEpisodes),0)] | [ListItem.IsCollection + Integer.IsEqual(ListItem.Property(watched),0)]</visible>
             </control>
         </control>
     </include>
@@ -367,25 +367,25 @@
         </control>
     </include>
 
-    <!-- Variante inline 24x24 per righe Elenco / Episodi (uniformata agli stessi 3 stati!) -->
+    <!-- Variante inline 24x24 per righe Elenco / Episodi (uniformata agli stessi 3 stati incluse Collezioni, nascosta su cartelle plugin generiche!) -->
     <include name="MS_WatchIndicatorRow">
         <control type="group">
             <left>$PARAM[x]</left><top>$PARAM[y]</top><width>24</width><height>24</height>
-            <visible>!ListItem.IsParentFolder</visible>
+            <visible>!ListItem.IsParentFolder + ![ListItem.IsFolder + !String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + !ListItem.IsCollection]</visible>
             <control type="image">
                 <width>24</width><height>24</height>
                 <texture colordiffuse="ms_focus">$VAR[WatchRingPctVar]</texture>
-                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + [ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,95)]]] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)]</visible>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,95)]]] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)] | [ListItem.IsCollection + Integer.IsGreater(ListItem.Property(watched),0) + Integer.IsGreater(ListItem.Property(unwatched),0)]</visible>
             </control>
             <control type="image">
                 <width>24</width><height>24</height>
                 <texture colordiffuse="ms_watched_green">ui/ring_watched.png</texture>
-                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(ListItem.PlayCount,0)] + !ListItem.IsResumable] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)]</visible>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreater(ListItem.PlayCount,0)] + !ListItem.IsResumable] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)] | [ListItem.IsCollection + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsEqual(ListItem.Property(unwatched),0)]</visible>
             </control>
             <control type="image">
                 <width>24</width><height>24</height>
                 <texture colordiffuse="99ffffff">ui/ring_pct_0.png</texture>
-                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEqual(ListItem.Overlay,OverlayWatched.png) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable + Integer.IsEqual(ListItem.PercentPlayed,0)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(WatchedEpisodes),0)]</visible>
+                <visible>[![String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsCollection] + !String.IsEqual(ListItem.Overlay,OverlayWatched.png) + Integer.IsEqual(ListItem.PlayCount,0) + !ListItem.IsResumable + Integer.IsEqual(ListItem.PercentPlayed,0)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + Integer.IsEqual(ListItem.Property(WatchedEpisodes),0)] | [ListItem.IsCollection + Integer.IsEqual(ListItem.Property(watched),0)]</visible>
             </control>
         </control>
     </include>

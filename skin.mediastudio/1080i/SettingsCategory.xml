@@ -101,10 +101,10 @@
                 <font>ms_btn_md</font><align>left</align><textoffsetx>20</textoffsetx>
                 <textcolor>ms_text_secondary</textcolor><focusedcolor>ms_text_primary</focusedcolor>
                 <radioposx>1272</radioposx><radiowidth>54</radiowidth><radioheight>28</radioheight>
-                <textureradioonfocus colordiffuse="ms_accent_light">ui/toggle_on.png</textureradioonfocus>
+                <textureradioonfocus colordiffuse="ms_accent">ui/toggle_on_focus.png</textureradioonfocus>
                 <textureradioonnofocus colordiffuse="ms_accent">ui/toggle_on.png</textureradioonnofocus>
-                <textureradioofffocus>ui/toggle_off.png</textureradioofffocus>
-                <textureradiooffnofocus>ui/toggle_off.png</textureradiooffnofocus>
+                <textureradioofffocus colordiffuse="ffffffff">ui/toggle_off.png</textureradioofffocus>
+                <textureradiooffnofocus colordiffuse="bbffffff">ui/toggle_off.png</textureradiooffnofocus>
                 <texturefocus border="10">ui/row_focus.png</texturefocus>
                 <texturenofocus/>
             </control>

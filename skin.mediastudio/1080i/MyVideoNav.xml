@@ -156,9 +156,9 @@
                 <texture colordiffuse="ms_text_primary">icons/phosphor/eye.png</texture>
             </control>
 
-            <!-- MS-13.5L §1: Transparent Cinematic Header Jump Bar Button (nofocus: borderless white + clock shadow; focus: white pill + dark ink!) -->
+            <!-- MS-13.5L §1 + MS-13.5M.1: Transparent Cinematic Header Jump Bar Button (ONLY in compatible local library views, disabled on plugin:// & addons://!) -->
             <control type="button" id="9596">
-                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + Integer.IsGreater(Container.NumItems,1)</visible>
+                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + !String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,addons://) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(Container.NumItems,1)</visible>
                 <left>1608</left><top>40</top><width>80</width><height>48</height>
                 <align>center</align><font>ms_btn_sm</font><scroll>false</scroll>
                 <textcolor>00ffffff</textcolor><focusedcolor>00ffffff</focusedcolor>
@@ -175,14 +175,14 @@
                 <onclick>RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onclick>
             </control>
             <control type="label">
-                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + Integer.IsGreater(Container.NumItems,1) + !Control.HasFocus(9596)</visible>
+                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + !String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,addons://) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(Container.NumItems,1) + !Control.HasFocus(9596)</visible>
                 <left>1608</left><top>40</top><width>80</width><height>48</height>
                 <align>center</align><aligny>center</aligny><font>ms_btn_sm</font><scroll>false</scroll>
                 <textcolor>ms_text_primary</textcolor><shadowcolor>ff000000</shadowcolor>
                 <label>$VAR[JumpBarHeaderLabelVar]</label>
             </control>
             <control type="label">
-                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + Integer.IsGreater(Container.NumItems,1) + Control.HasFocus(9596)</visible>
+                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + !String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,addons://) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(Container.NumItems,1) + Control.HasFocus(9596)</visible>
                 <left>1608</left><top>40</top><width>80</width><height>48</height>
                 <align>center</align><aligny>center</aligny><font>ms_btn_sm</font><scroll>false</scroll>
                 <textcolor>ms_cta_fg</textcolor>
@@ -196,7 +196,7 @@
                 <texturefocus border="8">ui/cta_white.png</texturefocus>
                 <texturenofocus/>
                 <onleft condition="Control.IsVisible(53) | Control.IsVisible(54) | Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)">9597</onleft>
-                <onleft condition="[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + Integer.IsGreater(Container.NumItems,1)">9596</onleft>
+                <onleft condition="[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + !String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,addons://) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(Container.NumItems,1)">9596</onleft>
                 <onleft condition="Control.IsVisible(55)">55</onleft>
                 <onleft condition="Control.IsVisible(51)">51</onleft>
                 <onleft condition="Control.IsVisible(52)">52</onleft>
@@ -248,17 +248,24 @@
                 <orientation>vertical</orientation>
                 <pagecontrol>60</pagecontrol>
                 <scrolltime tween="cubic" easing="out">220</scrolltime>
-                <onfocus condition="Integer.IsEqual(Container.NumItems,0)">SetFocus(5591)</onfocus>
+                <onfocus condition="Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating">SetFocus(5591)</onfocus>
                 <include>MS_OnLeftSidebar</include><onup>9599</onup>
-                <onright condition="Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onright>
+                <onright condition="!String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,addons://) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onright>
                 <onright>9500</onright>
                 <include>MS_CardPoster</include>
             </control>
+            <!-- MS-13.5M.2: Sort-aware indicator above scrollbar (A-Z letter on alphabetical sort, full 4-digit Year on Year sort, hidden on other sorts to prevent isolated '2'/'1' digits!) -->
             <control type="group">
-                <visible>Control.IsVisible(50) + !String.IsEmpty(ListItem.SortLetter) + !ControlGroup(5600).HasFocus</visible>
+                <visible>Control.IsVisible(50) + !ControlGroup(5600).HasFocus + [Container.SortMethod(1) | Container.SortMethod(7) | Container.SortMethod(28) | Container.SortMethod(29)] + !String.IsEmpty(ListItem.SortLetter)</visible>
                 <left>1840</left><top>122</top><width>34</width><height>34</height>
                 <control type="image"><width>34</width><height>34</height><texture border="6">ui/badge_subtle.png</texture></control>
                 <control type="label"><width>34</width><height>34</height><align>center</align><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.SortLetter]</label></control>
+            </control>
+            <control type="group">
+                <visible>Control.IsVisible(50) + !ControlGroup(5600).HasFocus + Container.SortMethod(16) + !String.IsEmpty(ListItem.Year)</visible>
+                <left>1812</left><top>122</top><width>62</width><height>34</height>
+                <control type="image"><width>62</width><height>34</height><texture border="6">ui/badge_subtle.png</texture></control>
+                <control type="label"><width>62</width><height>34</height><align>center</align><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Year]</label></control>
             </control>
             <control type="scrollbar" id="60">
                 <visible>Control.IsVisible(50) + !ControlGroup(5600).HasFocus</visible>
@@ -267,7 +274,7 @@
                 <showonepage>false</showonepage>
             </control>
             <control type="label">
-                <visible>Control.IsVisible(50) + !String.IsEmpty(ListItem.Title)</visible>
+                <visible>Control.IsVisible(50) + !String.IsEmpty(ListItem.Label)</visible>
                 <include>MS_SafeAreaHeaderAlign</include><top>1032</top><width>1680</width><height>28</height>
                 <font>ms_label_sm</font><textcolor>ms_text_muted</textcolor>
                 <label>$VAR[GridContextFooterVar]</label>
@@ -339,9 +346,9 @@
                     <label>$VAR[PlotSpoilerSafeVar]</label>
                 </control>
 
-                <!-- MS-13.5d §10: OBBLIGATORIO Serie TV Progress System 3.0 (barra avanzamento + percentuale + episodi visti + completata verde!) -->
+                <!-- MS-13.5d §10 + MS-13.5M.2: Serie TV & Collezioni Progress System 3.0 (native WatchedEpisodePercent for TV, native total/watched/unwatched/inprogress for Collections!) -->
                 <control type="progress">
-                    <visible>[Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),0) + Integer.IsLess(ListItem.Property(WatchedEpisodePercent),100)</visible>
+                    <visible>Container.Content(tvshows) + Integer.IsGreater(ListItem.Property(WatchedEpisodePercent),0) + Integer.IsLess(ListItem.Property(WatchedEpisodePercent),100)</visible>
                     <include>MS_SafeAreaHeaderAlign</include><top>482</top><width>420</width><height>6</height>
                     <texturebg border="3">ui/prog_track.png</texturebg>
                     <midtexture border="3" colordiffuse="ms_progress">ui/prog_fill.png</midtexture>
@@ -354,7 +361,7 @@
                     <label>$VAR[TVShowProgressFullVar]</label>
                 </control>
                 <control type="progress">
-                    <visible>[Container.Content(tvshows) | Container.Content(sets)] + Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)</visible>
+                    <visible>Container.Content(tvshows) + Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)</visible>
                     <include>MS_SafeAreaHeaderAlign</include><top>482</top><width>420</width><height>6</height>
                     <texturebg border="3">ui/prog_track.png</texturebg>
                     <midtexture border="3" colordiffuse="ms_watched_green">ui/prog_fill.png</midtexture>
@@ -367,10 +374,22 @@
                     <label>$LOCALIZE[31301] · 100% ($INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31302])</label>
                 </control>
                 <control type="label">
-                    <visible>Container.Content(sets) + Integer.IsGreater(ListItem.Property(TotalEpisodes),0)</visible>
-                    <left>584</left><top>473</top><width>360</width><height>24</height>
+                    <visible>Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsEqual(ListItem.Property(unwatched),0)</visible>
+                    <include>MS_SafeAreaHeaderAlign</include><top>473</top><width>520</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_watched_green</textcolor><shadowcolor>ff000000</shadowcolor><scroll>false</scroll>
+                    <label>$LOCALIZE[31301] · $INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303]</label>
+                </control>
+                <control type="label">
+                    <visible>Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsGreater(ListItem.Property(unwatched),0) + Integer.IsGreater(ListItem.Property(inprogress),0)</visible>
+                    <include>MS_SafeAreaHeaderAlign</include><top>473</top><width>520</width><height>24</height>
                     <font>ms_label_sm</font><textcolor>ms_focus</textcolor><shadowcolor>ff000000</shadowcolor><scroll>false</scroll>
-                    <label>$INFO[ListItem.Property(WatchedEpisodes)]/$INFO[ListItem.Property(TotalEpisodes)] $LOCALIZE[31303] · $INFO[ListItem.Property(WatchedEpisodePercent),,%]</label>
+                    <label>$INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303] · $INFO[ListItem.Property(inprogress)] $LOCALIZE[31420]</label>
+                </control>
+                <control type="label">
+                    <visible>Container.Content(sets) + Integer.IsGreater(ListItem.Property(total),0) + Integer.IsGreater(ListItem.Property(unwatched),0) + Integer.IsEqual(ListItem.Property(inprogress),0)</visible>
+                    <include>MS_SafeAreaHeaderAlign</include><top>473</top><width>520</width><height>24</height>
+                    <font>ms_label_sm</font><textcolor>ms_focus</textcolor><shadowcolor>ff000000</shadowcolor><scroll>false</scroll>
+                    <label>$INFO[ListItem.Property(watched)]/$INFO[ListItem.Property(total)] $LOCALIZE[31303]</label>
                 </control>
             </control>
             <!-- MS-13.5h §2 & §4: Centralized lowered Cinematic Poster Strip (top=614, +60px more fanart!) + coherent Down Jump Bar access without interrupting horizontal Left/Right scrolling! -->
@@ -382,9 +401,9 @@
                 <animation effect="slide" start="0,0" end="-44,0" time="0" condition="ControlGroup(5600).HasFocus + [Skin.HasSetting(ms_fx_no_transitions) | Skin.HasSetting(ms_perf_light) | Skin.HasSetting(ms_reduce_motion)]" reversible="true">Conditional</animation>
                 <orientation>horizontal</orientation>
                 <scrolltime tween="cubic" easing="out">220</scrolltime>
-                <onfocus condition="Integer.IsEqual(Container.NumItems,0)">SetFocus(5591)</onfocus>
+                <onfocus condition="Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating">SetFocus(5591)</onfocus>
                 <include>MS_OnLeftSidebar</include><onup>9599</onup>
-                <ondown condition="Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</ondown>
+                <ondown condition="!String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,addons://) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</ondown>
                 <include>MS_CardPosterCinematic</include>
             </control>
             <control type="group">
@@ -392,21 +411,21 @@
             </control>
 
             <!-- ====================================================================== -->
-            <!-- VIEW 52: APPLE TV BORDERLESS LIST + CLEAN PREVIEW (ZERO BOX ANNIDATI!) -->
+            <!-- VIEW 52: APPLE TV BORDERLESS LIST + CLEAN PREVIEW (MS-13.5M.1: supports generic plugin:// directories & folders!) -->
             <!-- ====================================================================== -->
             <control type="list" id="52">
                 <viewtype label="$LOCALIZE[31529]">list</viewtype>
-                <visible>[Container.Content(movies) + !String.Contains(Container.FolderPath,continue_watching)] | Container.Content(tvshows) | Container.Content(sets)</visible>
+                <visible>!String.Contains(Container.FolderPath,continue_watching) + !Container.Content(episodes) + !Container.Content(seasons)</visible>
                 <left>152</left><top>124</top><width>1000</width><height>904</height>
                 <scrolltime tween="cubic" easing="out">200</scrolltime>
-                <onfocus condition="Integer.IsEqual(Container.NumItems,0)">SetFocus(5591)</onfocus>
+                <onfocus condition="Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating">SetFocus(5591)</onfocus>
                 <include>MS_OnLeftSidebar</include><onup>9599</onup>
-                <onright condition="Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onright>
+                <onright condition="!String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,addons://) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + Integer.IsGreater(Container.NumItems,1)">RunScript(special://skin/scripts/ms_actions.py,action=jump_open)</onright>
                 <onright>9500</onright>
                 <!-- MS-13.5b NEXT: Automatic Overlap Prevention (CGUILabel::CheckAndCorrectOverlap — title claims full unused room left of right-aligned metadata!) -->
                 <itemlayout width="1000" height="62">
                     <control type="group">
-                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label)</visible>
                         <include content="MS_WatchIndicatorRow"><param name="x" value="16"/><param name="y" value="18"/></include>
                         <control type="label"><left>54</left><top>0</top><width>710</width><height>60</height><font>ms_title_md</font><textcolor>ms_text_secondary</textcolor><label>$VAR[ListRowLabelVar]</label></control>
                         <control type="label"><left>520</left><top>0</top><width>246</width><height>60</height><align>right</align><font>ms_label_sm</font><textcolor>ms_text_muted</textcolor><label>   $VAR[ListRowMidColVar]</label></control>
@@ -416,7 +435,7 @@
                 </itemlayout>
                 <focusedlayout width="1000" height="62">
                     <control type="group">
-                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Title)</visible>
+                        <visible>!ListItem.IsParentFolder + !String.IsEmpty(ListItem.Label)</visible>
                         <control type="image"><width>1000</width><height>58</height><texture border="10">ui/row_focus.png</texture></control>
                         <include content="MS_WatchIndicatorRow"><param name="x" value="16"/><param name="y" value="18"/></include>
                         <control type="label"><left>54</left><top>0</top><width>710</width><height>58</height><font>ms_title_md</font><textcolor>ms_text_primary</textcolor><label>$VAR[ListRowLabelVar]</label></control>
@@ -437,7 +456,7 @@
                     <texture background="true" diffuse="ui/mask_2x3.png">$VAR[CardPosterVar]</texture>
                     <aspectratio scalediffuse="false">scale</aspectratio>
                 </control>
-                <control type="label"><left>268</left><top>10</top><width>392</width><height>86</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><wrapmultiline>true</wrapmultiline><label>$INFO[ListItem.Title]</label></control>
+                <control type="label"><left>268</left><top>10</top><width>392</width><height>86</height><font>ms_headline_md</font><textcolor>ms_text_primary</textcolor><wrapmultiline>true</wrapmultiline><label>$VAR[ItemDisplayTitleVar]</label></control>
                 <control type="label"><left>268</left><top>104</top><width>392</width><height>28</height><font>ms_label_md</font><textcolor>ms_focus</textcolor><label>$INFO[ListItem.Year] · $VAR[ItemDurationHumanVar]</label></control>
                 <control type="label"><left>268</left><top>136</top><width>392</width><height>26</height><font>ms_label_sm</font><textcolor>ms_text_secondary</textcolor><label>$INFO[ListItem.Genre]</label></control>
 
@@ -527,7 +546,7 @@
             <!-- MS-13.5k §1: Clean Empty State for Movies / TV Shows / Collections (ZERO ghost posters, ZERO Bias Light, valid CTA + Sidebar focus!) -->
             <!-- ====================================================================== -->
             <control type="group">
-                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + !String.Contains(Container.FolderPath,continue_watching) + Integer.IsEqual(Container.NumItems,0)</visible>
+                <visible>[Control.IsVisible(50) | Control.IsVisible(51) | Control.IsVisible(52)] + !String.Contains(Container.FolderPath,continue_watching) + Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
                 <left>560</left><top>340</top><width>800</width><height>320</height>
                 <control type="image"><visible>Container.Content(tvshows)</visible><left>364</left><top>16</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/tv.png</texture></control>
                 <control type="image"><visible>Container.Content(sets)</visible><left>364</left><top>16</top><width>72</width><height>72</height><aspectratio>keep</aspectratio><texture colordiffuse="ms_focus">icons/phosphor_empty/layers.png</texture></control>
@@ -1182,9 +1201,9 @@
                 <onup>9500</onup><ondown>9500</ondown>
 
                 <!-- MS-13.5c: VISUALIZZAZIONE FILM, SERIE TV & COLLEZIONI (Checkmark-only active view + white focus w/ dark text/icon + explicit child-level MS_OptionsOnBack!) -->
-                <control type="label" id="9551"><visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>30</height><textoffsetx>14</textoffsetx><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[31541]</label></control>
+                <control type="label" id="9551"><visible>!Container.Content(episodes) + !Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)</visible><width>420</width><height>30</height><textoffsetx>14</textoffsetx><font>ms_label_sm</font><textcolor>ms_focus</textcolor><label>$LOCALIZE[31541]</label></control>
                 <control type="group" id="91010">
-                    <visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)</visible>
+                    <visible>!Container.Content(episodes) + !Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)</visible>
                     <width>420</width><height>48</height>
                     <control type="button" id="9101">
                         <width>420</width><height>48</height><label/>
@@ -1228,7 +1247,7 @@
                     <control type="image"><left>382</left><top>14</top><width>20</width><height>20</height><texture colordiffuse="ms_cta_fg">icons/phosphor/check_bold.png</texture><visible>Control.IsVisible(51) + Control.HasFocus(9102)</visible></control>
                 </control>
                 <control type="group" id="91030">
-                    <visible>[Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets)] + !String.Contains(Container.FolderPath,continue_watching)</visible>
+                    <visible>!Container.Content(episodes) + !Container.Content(seasons) + !String.Contains(Container.FolderPath,continue_watching)</visible>
                     <width>420</width><height>48</height>
                     <control type="button" id="9103">
                         <width>420</width><height>48</height><label/>
