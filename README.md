@@ -62,16 +62,22 @@
 
 > Stable repository users will **never** receive automatic beta updates; `repository.mediastudio` continues serving `v1.0.0` until `v1.1.0` is declared stable.
 
-### Public Beta Channel (`v1.1.0-beta.11` / `1.1.0~beta11` — Opt-In ZIP)
-1. Download `skin.mediastudio-1.1.0~beta11.zip` (and optional `.sha256`) from the [v1.1.0-beta.11 Pre-release](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.11).
-2. In Kodi 22, open **Add-ons → Install from zip file** and select `skin.mediastudio-1.1.0~beta11.zip`.
-3. Confirm switching to **MEDIA Studio**. Existing `v1.0.0` or `beta.10` skin settings are preserved automatically.
-4. **Upgrading to future stable `v1.1.0`:** Version `1.1.0~beta11` uses official Kodi prerelease ordering (`1.0.0 < 1.1.0~beta10 < 1.1.0~beta11 < 1.1.0`). If you also have `repository.mediastudio` installed with automatic updates enabled in Kodi, Kodi will offer the automatic upgrade once final stable `v1.1.0` is published; ZIP-only testers can simply install the future `v1.1.0` release ZIP manually.
+### Public Beta Channel (`v1.1.0-beta.11` / `1.1.0~beta11` — Independent Beta Repository)
+Install and receive automatic Beta updates directly inside Kodi 22 (ideal for Android TV / Google TV — no manual ZIP transfers needed):
+1. In Kodi 22, open **Settings → File Manager → Add source** and add:
+   `https://bubiweb75.github.io/repository.mediastudio/beta/`
+2. Enable **Unknown sources** in **Settings → System → Add-ons**.
+3. Open **Add-ons → Install from zip file** → select your Beta source → install `repository.mediastudio.beta-1.0.0.zip`.
+4. Open **Install from repository → MEDIA Studio Beta Repository → Look and feel → Skin → MEDIA Studio → Install**.
 
-### Returning to Stable (`v1.0.0`)
-1. Switch temporarily to **Estuary** (**Settings → Interface → Skin**).
-2. Reinstall `skin.mediastudio-1.0.0.zip` from **Install from repository → MEDIA Studio Repository** (or download `v1.0.0` ZIP from [Releases](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.0.0)).
-3. Switch back to **MEDIA Studio**. Your customizations in `userdata/addon_data/skin.mediastudio/settings.xml` remain preserved.
+> Both `MEDIA Studio Repository` (Stable) and `MEDIA Studio Beta Repository` (Beta) can coexist safely. Kodi binds automatic updates to the selected origin repository — Stable-only users never receive beta builds.
+>
+> *(Optional manual install)* You can also download `skin.mediastudio-1.1.0~beta11.zip` (and `.sha256`) directly from the [v1.1.0-beta.11 Pre-release](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.11) and install via **Add-ons → Install from zip file**.
+
+### Switching Between Stable and Beta / Returning to Stable (`v1.0.0`)
+1. Open **Add-ons → My add-ons → Look and feel → Skin → MEDIA Studio → Versions**.
+2. Select **`1.0.0` (`MEDIA Studio Repository`)** to return to Stable, or **`1.1.0~beta11` (`MEDIA Studio Beta Repository`)** to switch to Beta.
+3. Confirm the repository switch. Your customizations in `userdata/addon_data/skin.mediastudio/settings.xml` are preserved automatically, and Kodi updates the add-on's automatic update origin to the selected channel.
 
 ---
 

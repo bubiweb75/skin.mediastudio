@@ -19,15 +19,25 @@ Download `skin.mediastudio-1.0.0.zip` from [GitHub Releases](https://github.com/
 
 ---
 
-## 2. Public Beta Channel (`v1.1.0-beta.10` / `1.1.0~beta10`) — Opt-In Testing
+## 2. Public Beta Channel (`v1.1.0-beta.11` / `1.1.0~beta11`) — Opt-In Beta Repository
 
-Beta releases are distributed exclusively via GitHub Pre-releases so that stable `v1.0.0` repository users never receive involuntary beta updates.
+Beta releases are distributed on an **independent Beta repository** (`repository.mediastudio.beta`) completely isolated from the Stable channel, so stable `v1.0.0` users never receive involuntary beta updates.
 
-1. Download `skin.mediastudio-1.1.0~beta10.zip` from the [v1.1.0-beta.10 Pre-release](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.10).
+### Option A — Direct Install & Automatic Beta Updates (Recommended for Android TV)
+1. Open Kodi 22 → **Settings → File Manager → Add source**.
+2. Enter URL: `https://bubiweb75.github.io/repository.mediastudio/beta/` and name it `MEDIA Studio Beta`.
+3. Go to **Settings → System → Add-ons** and enable **Unknown sources**.
+4. Go to **Add-ons → Install from zip file → MEDIA Studio Beta** and select `repository.mediastudio.beta-1.0.0.zip`.
+5. Wait for the confirmation notification, then open **Install from repository → MEDIA Studio Beta Repository → Look and feel → Skin → MEDIA Studio → Install**.
+6. Accept the prompt to switch skins. Future beta updates (`beta.11 → beta.12 → …`) will be delivered automatically by Kodi.
+
+> **Already on Stable `v1.0.0`?** After installing `repository.mediastudio.beta-1.0.0.zip`, open **Add-ons → My add-ons → Look and feel → Skin → MEDIA Studio → Versions** and select **`1.1.0~beta11` (`MEDIA Studio Beta Repository`)**. Kodi preserves all settings and switches automatic updates to the Beta channel.
+
+### Option B — Manual Beta ZIP
+1. Download `skin.mediastudio-1.1.0~beta11.zip` from the [v1.1.0-beta.11 Pre-release](https://github.com/bubiweb75/skin.mediastudio/releases/tag/v1.1.0-beta.11).
 2. *(Optional)* Verify integrity using the matching `.sha256` checksum file.
-3. In Kodi 22, open **Add-ons → Install from zip file** and select `skin.mediastudio-1.1.0~beta10.zip`.
-4. If upgrading from `v1.0.0`, all user preferences (`settings.xml`, Home rows, theme palette, view modes) are preserved automatically.
-5. **Upgrading to future stable `v1.1.0`:** Version `1.1.0~beta10` uses official Kodi prerelease ordering (`1.0.0 < 1.1.0~beta10 < 1.1.0`). To receive the automatic upgrade when final stable `v1.1.0` is published, install `repository.mediastudio-1.0.0.zip` (Section 1A above) and ensure automatic updates are enabled for MEDIA Studio in Kodi. Without the repository installed, you can simply install the future stable `v1.1.0` ZIP manually.
+3. In Kodi 22, open **Add-ons → Install from zip file** and select `skin.mediastudio-1.1.0~beta11.zip`.
+4. All existing user preferences (`settings.xml`, Home rows, theme palette, view modes) are preserved automatically.
 
 ---
 
@@ -35,9 +45,8 @@ Beta releases are distributed exclusively via GitHub Pre-releases so that stable
 
 You can return to stable `v1.0.0` at any time without losing your Kodi library or skin settings:
 
-1. Open **Settings → Interface → Skin** and switch temporarily to **Estuary**.
-2. Reinstall `v1.0.0` via **Install from repository → MEDIA Studio Repository → Look and feel → Skin → MEDIA Studio → Install**, OR install `skin.mediastudio-1.0.0.zip` via **Add-ons → Install from zip file**.
-3. Switch back to **MEDIA Studio** in **Settings → Interface → Skin**.
+1. If both repositories are installed, open **Add-ons → My add-ons → Look and feel → Skin → MEDIA Studio → Versions** and select **`1.0.0` (`MEDIA Studio Repository`)**. Confirm the origin switch — Kodi downgrades cleanly to `v1.0.0` and locks automatic updates back to the Stable channel.
+2. *(Alternative without Stable repository)* Switch temporarily to **Estuary** (**Settings → Interface → Skin**), install `skin.mediastudio-1.0.0.zip` via **Add-ons → Install from zip file**, and switch back to **MEDIA Studio**.
 
 ---
 
